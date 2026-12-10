@@ -2,15 +2,13 @@ import discord
 from discord import app_commands, ButtonStyle
 from discord.ext import commands, tasks
 from discord.ui import ChannelSelect
-import json
 import time
 import aiosqlite
-from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Any, Optional, Set, Tuple
-from collections import defaultdict
 from settings import logger, BASE_DIR, WWM_UID, WWM_FULL_GUILD_URL, CLUB_ID, WWM_REDIS_PLAYER_URL
 from utility.wwm import _wwm_api_post
 from utility.api_constants import BOSS_NAMES
+from utility.guild_event_display import format_event, iter_event_rows, lookup_player
 
 # -----------------------------------------------------------------------------
 # Database path
@@ -18,102 +16,18 @@ from utility.api_constants import BOSS_NAMES
 DB_PATH = BASE_DIR / "data" / "event_log.db"
 
 # -----------------------------------------------------------------------------
-# Event type constants
+# Discord display helpers
 # -----------------------------------------------------------------------------
 
 
-ROLE_NAMES = {
-    1: "Guild Leader", 2: "Vice Leader", 5: "Command",
-    7: "Half Time Performer", 10000: "䨻䨻䨻䨻䨻", 10001: "䨻䨻䨻䨻",
-    10002: "䨻䨻䨻", 10003: "䨻䨻", 10004: "Construction", 10005: "Absent",
-}
-
-RANK_ORDER = [1, 2, 5, 7, 10000, 10001, 10002, 10003, 10004, 10005]
-LADDER_RANKS = {10000, 10001, 10002, 10003}
-ASSIGNMENT_RANKS = {1, 2, 5, 7, 10004, 10005}
-
-GMT8 = timezone(timedelta(hours=8))
-
-
-def get_boss_name(bid: int) -> str:
-    return BOSS_NAMES.get(bid, f"Boss#{bid}")
-
-
-def get_role_name(rid: int) -> str:
-    return ROLE_NAMES.get(rid, f"Role#{rid}")
-
-
-def format_schedule_day(dhm: list) -> str:
-    if len(dhm) >= 3:
-        return f"Day{dhm[0]} {dhm[1]:02d}:{dhm[2]:02d}"
-    return str(dhm)
+def timestamp_line(ts: int) -> str:
+    return f"\n<t:{ts}:F> (<t:{ts}:R>)"
 
 
 def truncate_pid(pid: str) -> str:
     if isinstance(pid, str) and len(pid) >= 8:
         return pid[:8] + "..."
     return str(pid)
-
-
-def decode_event_type(cat: int, ev: int) -> str:
-    names = {1: "Player Event", 2: "Rank Management", 3: "Player Left",
-             4: "Stats Update", 5: "Guild Schedule", 6: "Role Changed",
-             7: "Message Received", 8: "Transfer", 13: "System Event", 15: "Guild Stats"}
-    overrides = {(2, 8): "Transfer", (4, 13): "Guild Party Time",
-                 (4, 14): "Showdown Change", (4, 15): "Schedule Change",
-                 (5, 20): "Notification", (5, 21): "Schedule",
-                 (5, 22): "Raid Timer", (5, 23): "Objective Update"}
-    return overrides.get((cat, ev), names.get(cat, f"Type {cat}"))
-
-
-def timestamp_line(ts: int) -> str:
-    """Discord timestamp formatting: full datetime + relative."""
-    return f"\n<t:{ts}:F> (<t:{ts}:R>)"
-
-
-def decode_extra(cat: int, ev: int, extra: list) -> str:
-    """Decode extra data into human-readable text (fallback for unknown events)."""
-    if not extra:
-        return ""
-    if cat == 4 and ev == 15 and len(extra) >= 4:
-        actor = extra[0]; actor_hostnum = extra[1]
-        parts = []
-        for i in range(2, len(extra) - 1, 2):
-            bid = extra[i]; sched = extra[i + 1]
-            if isinstance(bid, int) and isinstance(sched, list) and len(sched) == 3:
-                parts.append(f"{get_boss_name(bid)} ({format_schedule_day(sched)})")
-        if parts:
-            return f"👤 {truncate_pid(actor)} @{actor_hostnum} | " + " | ".join(parts)
-        return str(extra)
-    if cat == 4 and ev == 13 and len(extra) >= 3:
-        actor, actor_hostnum, vl = extra[0], extra[1], extra[2]
-        if isinstance(vl, list) and len(vl) >= 1:
-            return f"👤 {truncate_pid(actor)} @{actor_hostnum} | 🎉 Guild Party time changed to {vl[0]}:00"
-        return str(extra)
-    if cat == 4 and ev == 14 and len(extra) >= 4:
-        actor, actor_hostnum = extra[0], extra[1]
-        sparts = [f"📅 {format_schedule_day(item)}" for i in range(2, len(extra)) if isinstance((item := extra[i]), list) and len(item) == 3]
-        if sparts:
-            return f"👤 {truncate_pid(actor)} @{actor_hostnum} | 🎪 Showdown changed to " + " and ".join(sparts)
-        return str(extra)
-    if cat == 5 and len(extra) >= 2 and isinstance(extra[0], int) and isinstance(extra[1], int):
-        return f"🐉 {get_boss_name(extra[0])} | Day {extra[1]}"
-    parts = []
-    for item in extra:
-        if isinstance(item, list) and len(item) == 3:
-            parts.append(f"📅 {format_schedule_day(item)}")
-        elif isinstance(item, list) and len(item) == 2:
-            parts.append(f"⚔️ Lv:{item[0]}+Rarity:{item[1]}")
-        elif isinstance(item, int):
-            parts.append(get_boss_name(item) if item in BOSS_NAMES else
-                         get_role_name(item) if item in ROLE_NAMES else
-                         f"📦 Item:{item}" if 10000 <= item <= 19999 else
-                         f"🏅 Rank:{item}" if 1 <= item <= 7 else str(item))
-        elif isinstance(item, str) and len(item) == 16:
-            parts.append(f"👤 {truncate_pid(item)}")
-        else:
-            parts.append(str(item))
-    return " | ".join(parts)
 
 
 # -----------------------------------------------------------------------------
@@ -266,17 +180,7 @@ class EventLogCog(commands.Cog):
         if not event_log:
             return 0
 
-        # Flatten ALL events
-        all_events: List[Dict] = []
-        for cat_int, raw_events in event_log.items():
-            for raw_ev in raw_events:
-                ev_id = raw_ev[0]
-                ts = raw_ev[1]
-                extra = raw_ev[2] if len(raw_ev) > 2 else []
-                all_events.append({
-                    "timestamp": ts, "category_id": cat_int,
-                    "event_id": ev_id, "extra": extra,
-                })
+        all_events = list(iter_event_rows(event_log))
 
         if not all_events:
             return 0
@@ -297,159 +201,42 @@ class EventLogCog(commands.Cog):
             try:
                 await self._post_event(channel, event)
             except Exception as e:
-                logger.error(f"Failed to post event {event}: {e}")
+                logger.error(
+                    "Guild event post failed (%s, %s): %s",
+                    event["category_id"], event["event_id"], type(e).__name__,
+                )
 
         max_ts = max(e["timestamp"] for e in new_events)
         await set_last_timestamp(max_ts)
         return len(new_events)
 
     async def _post_event(self, channel: discord.TextChannel, event: Dict):
-        """Route event to the appropriate handler based on category."""
-        cat, ev, ts = event["category_id"], event["event_id"], event["timestamp"]
+        cat, ev, extra = event["category_id"], event["event_id"], event["extra"]
+        display = format_event(cat, ev, extra, boss_names=BOSS_NAMES)
+        if display.visibility == "diagnostic":
+            logger.debug("Unmapped or unsupported guild event details (%s, %s)", cat, ev)
+        if display.visibility != "channel":
+            return  # No staff or digest destination has been configured.
 
-        if cat == 1:
-            await self._post_player_event(channel, event)
-        elif cat == 2:
-            await self._post_rank_event(channel, event)
-        else:
-            await self._post_other_event(channel, event)
-
-    # --- Category 1: Player Events (join, leave, kick, approve, invite) ---
-
-    async def _post_player_event(self, channel: discord.TextChannel, event: Dict):
-        cat, ev, ts, extra = event["category_id"], event["event_id"], event["timestamp"], event["extra"]
-        ts_str = timestamp_line(ts)
-
-        # Player left (ev=2): [pid, hostnum]
-        if ev == 2 and len(extra) >= 2:
-            pid, hostnum = extra[0], extra[1]
-            name = await self._resolve_name(pid, hostnum)
-            embed = discord.Embed(
-                title="👋 Player Left Guild",
-                description=f"**{name}**{ts_str}",
-                color=discord.Color.orange(),
+        player = lookup_player(cat, ev, extra)
+        if player:
+            display = format_event(
+                cat, ev, extra, actor=await self._resolve_name(*player), boss_names=BOSS_NAMES,
             )
-            await channel.send(embed=embed)
-            return
-
-        # Two-player interactions: [actor_pid, actor_hostnum, target_pid, target_hostnum]
-        if ev in (3, 4, 5) and len(extra) >= 4:
-            actor, actor_hn, target, target_hn = extra[0], extra[1], extra[2], extra[3]
-            actor_name = await self._resolve_name(actor, actor_hn)
-            target_name = await self._resolve_name(target, target_hn)
-
-            if ev == 3:
-                title = "🚫 Player Kicked"
-                desc = f"**{actor_name}** kicked **{target_name}**{ts_str}"
-                color = discord.Color.red()
-            elif ev == 4:
-                title = "✅ Join Approved"
-                desc = f"**{actor_name}** approved **{target_name}**'s application{ts_str}"
-                color = discord.Color.green()
-            else:  # ev == 5
-                title = "📥 Invited + Joined"
-                desc = f"**{actor_name}** invited **{target_name}** (they joined){ts_str}"
-                color = discord.Color.blue()
-
-            embed = discord.Embed(title=title, description=desc, color=color)
-            await channel.send(embed=embed)
-            return
-
-        # Fallback for unknown category 1
+        icon, color = {
+            "Members": ("👥", discord.Color.green),
+            "Construction": ("🏗️", discord.Color.orange),
+            "Guild War": ("⚔️", discord.Color.gold),
+            "Fun Competition": ("🏆", discord.Color.gold),
+            "Wall of Glory": ("🏆", discord.Color.gold),
+        }.get(display.category, ("📋", discord.Color.blue))
         embed = discord.Embed(
-            title="👤 Player Event",
-            description=f"event_id={ev}, extra={extra}{ts_str}",
-            color=discord.Color.light_gray(),
+            title=f"{icon} {display.title}",
+            description=(display.body + timestamp_line(event["timestamp"])).lstrip("\n"),
+            color=color(),
         )
-        await channel.send(embed=embed)
-
-    # --- Category 2: Rank Management ---
-
-    async def _post_rank_event(self, channel: discord.TextChannel, event: Dict):
-        ev, ts, extra = event["event_id"], event["timestamp"], event["extra"]
-        ts_str = timestamp_line(ts)
-
-        # Transfer (ev=8): [from_pid, from_hn, to_pid, to_hn]
-        if ev == 8 and len(extra) >= 4:
-            from_pid, from_hn, to_pid, to_hn = extra[0], extra[1], extra[2], extra[3]
-            from_name = await self._resolve_name(from_pid, from_hn)
-            to_name = await self._resolve_name(to_pid, to_hn)
-            desc = f"**{from_name}** → **{to_name}**{ts_str}"
-            embed = discord.Embed(title="🔄 Guild Transfer", description=desc, color=discord.Color.purple())
-            await channel.send(embed=embed)
-            return
-
-        # Promote (ev=6) / Demote (ev=7): [actor_pid, actor_hn, target_pid, target_hn, rank_code]
-        if ev in (6, 7) and len(extra) >= 5:
-            actor, actor_hn, target, target_hn, rank_code = extra[0], extra[1], extra[2], extra[3], extra[4]
-            role_name = get_role_name(rank_code)
-            actor_name = await self._resolve_name(actor, actor_hn)
-            target_name = await self._resolve_name(target, target_hn)
-
-            if rank_code in LADDER_RANKS:
-                if ev == 6:
-                    title, desc = "⬆️ Promotion", f"**{actor_name}** promoted **{target_name}** → 🏅 {role_name}"
-                else:
-                    title, desc = "⬇️ Demotion", f"**{actor_name}** demoted **{target_name}** (was 🏅 {role_name})"
-            elif rank_code in ASSIGNMENT_RANKS:
-                if ev == 6:
-                    title, desc = "📝 Role Mark", f"**{actor_name}** marked **{target_name}** as 🏅 {role_name}"
-                else:
-                    title, desc = "🗑️ Role Unmark", f"**{actor_name}** unmarked **{target_name}** (was 🏅 {role_name})"
-            else:
-                title, desc = "🎖️ Rank Change", f"**{actor_name}** changed **{target_name}** → 🏅 {role_name}"
-
-            desc += ts_str
-            embed = discord.Embed(title=title, description=desc, color=discord.Color.gold())
-            await channel.send(embed=embed)
-            return
-
-        # Fallback for unknown rank events
-        embed = discord.Embed(
-            title=f"🎖️ {decode_event_type(2, ev)}",
-            description=f"{str(extra)}{ts_str}",
-            color=discord.Color.blue(),
-        )
-        await channel.send(embed=embed)
-
-    # --- Other Categories (3, 4, 5, etc.) ---
-
-    async def _post_other_event(self, channel: discord.TextChannel, event: Dict):
-        cat, ev, ts, extra = event["category_id"], event["event_id"], event["timestamp"], event["extra"]
-        ts_str = timestamp_line(ts)
-
-        # Category 4 events (schedule/party/showdown changes) — resolve actor name
-        if cat == 4 and extra and len(extra) >= 2 and isinstance(extra[0], str):
-            actor_pid, actor_hn = extra[0], extra[1]
-            resolved = await self._resolve_name(actor_pid, actor_hn)
-            if resolved:
-                if ev == 13:
-                    hour = extra[2][0] if len(extra) > 2 and isinstance(extra[2], list) and len(extra[2]) >= 1 else "?"
-                    desc = f"👤 **{resolved}** changed 🎉 Guild Party time to **{hour}:00**"
-                elif ev == 14:
-                    parts = [f"📅 {format_schedule_day(extra[i])}" for i in range(2, len(extra)) if isinstance(extra[i], list) and len(extra[i]) == 3]
-                    desc = f"👤 **{resolved}** changed 🎪 Showdown to " + " and ".join(parts)
-                elif ev == 15:
-                    parts = []
-                    for i in range(2, len(extra) - 1, 2):
-                        bid, sched = extra[i], extra[i + 1]
-                        if isinstance(bid, int) and isinstance(sched, list) and len(sched) == 3:
-                            parts.append(f"{get_boss_name(bid)} ({format_schedule_day(sched)})")
-                    desc = f"👤 **{resolved}** changed | " + " | ".join(parts)
-                else:
-                    desc = decode_extra(cat, ev, extra)
-            else:
-                desc = decode_extra(cat, ev, extra)
-            desc += ts_str
-        else:
-            desc = (decode_extra(cat, ev, extra) if extra else "(no data)") + ts_str
-
-        embed = discord.Embed(
-            title=f"📋 {decode_event_type(cat, ev)}",
-            description=desc,
-            color=discord.Color.blue(),
-        )
-        await channel.send(embed=embed)
+        embed.set_footer(text=display.category)
+        await channel.send(embed=embed, allowed_mentions=discord.AllowedMentions.none())
 
     # --- Name Resolution ---
 
