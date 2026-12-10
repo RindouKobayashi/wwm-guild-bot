@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import secrets
 import socket
+import sys
 import time
 import uuid
 import tempfile
@@ -167,7 +168,8 @@ class Panel:
 
     def auth_mode(self):
         from dotenv import dotenv_values
-        return dotenv_values(BOT/'.env').get('WWM_AUTH_MODE', 'legacy')
+        configured = os.environ.get('WWM_AUTH_MODE', dotenv_values(BOT/'.env').get('WWM_AUTH_MODE'))
+        return (configured or 'legacy').strip().lower()
 
     def enqueue(self, event):
         try:
@@ -252,6 +254,25 @@ class Panel:
             if not all(path.is_file() and path.stat().st_size for path in required):
                 raise RuntimeError('Required runtime asset missing or empty.')
             return 'Activity catalogue, frontend and panel bundle are present.'
+        if check == 'refresh-auth':
+            env = dict(self.supervisor.env, WWM_PANEL_SOURCE='diagnostic', PYTHONIOENCODING='utf-8')
+            proc = await asyncio.create_subprocess_exec(
+                sys.executable, '-B', '-m', 'wwm_auth', '--refresh',
+                cwd=BOT, env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+            )
+            # Let the provider release its lock even if the panel is shutting down.
+            result = asyncio.create_task(proc.communicate())
+            try:
+                output, _ = await asyncio.shield(result)
+            except asyncio.CancelledError:
+                await result
+                raise
+            message = output.decode('utf-8', errors='replace').strip()
+            if not message or len(message) > 800 or len(message.splitlines()) != 1:
+                raise RuntimeError('Authentication refresh failed. Check the local saved-login setup.')
+            if proc.returncode:
+                raise RuntimeError(message)
+            return message
         if check == 'api':
             # Existing CLI performs a bounded login and protected own-character lookup.
             env = dict(self.supervisor.env, WWM_PANEL_SOURCE='diagnostic')
@@ -429,7 +450,7 @@ def create_app(panel):
             target = service + '/' + action
         else:
             check = request.match_info['check']
-            if check not in ('configuration', 'assets', 'api','storage','auth','checklist'):
+            if check not in ('configuration', 'assets', 'api','storage','auth','checklist','refresh-auth'):
                 raise web.HTTPNotFound()
             work = lambda: panel.diagnostic(check)
             target = 'diagnostic/' + check

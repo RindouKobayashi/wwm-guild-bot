@@ -4,13 +4,13 @@ import base64
 import hashlib
 import json
 import os
-from pathlib import Path
 import threading
 import secrets
 import struct
 import time
 from .context import context_path, load, write_private
 from .diagnostics import STAGES, label, safe_details
+from .locking import provider_lock
 
 _mutex = threading.Lock()
 
@@ -78,80 +78,79 @@ def read_cache(path, identity, ttl):
     return None
 
 
+class TokenFetchError(RuntimeError):
+    """Only fixed, sanitized provider failure messages."""
+
+
+def cache_seconds():
+    ttl = int(os.environ.get('WWM_AUTH_CACHE_SECONDS', '240'))
+    if not 60 <= ttl <= 600:
+        raise ValueError('WWM_AUTH_CACHE_SECONDS must be 60..600')
+    return ttl
+
+
 def get_token(force=False, rejected_token=None, renew_login=False):
     with _mutex:
         path = context_path()
-        context = load(path)
-        identity = fingerprint(context)
-        ttl = int(os.environ.get('WWM_AUTH_CACHE_SECONDS', '240'))
-        if not 60 <= ttl <= 600:
-            raise ValueError('WWM_AUTH_CACHE_SECONDS must be 60..600')
-        cache, lock, failure = (path.parent / name for name in ('token-cache.json', 'provider.lock', 'failure.json'))
-        token = read_cache(cache, identity, ttl)
+        ttl = cache_seconds()
+        token = read_cache(path.parent / 'token-cache.json', fingerprint(load(path)), ttl)
         if token and not renew_login and (not force or (rejected_token is not None and rejected_token != token)):
             return token
-        deadline = time.monotonic() + 180
-        while True:
-            try:
-                descriptor = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-                with os.fdopen(descriptor, 'w') as handle:
-                    json.dump({'pid': os.getpid(), 'started_at': time.time()}, handle)
-                break
-            except FileExistsError:
-                if time.monotonic() > deadline:
-                    raise RuntimeError('Saved-login provider locked; check the other process or stale lock')
-                time.sleep(0.2)
+        with provider_lock(path, timeout=180):
+            return get_token_locked(path, ttl, force, rejected_token, renew_login)
+
+
+def get_token_locked(path, ttl, force=False, rejected_token=None, renew_login=False):
+    """Retrieve under the caller's provider lock, rechecking context and cache."""
+    cache = path.parent / 'token-cache.json'
+    failure = path.parent / 'failure.json'
+    context = load(path)
+    identity = fingerprint(context)
+    token = read_cache(cache, identity, ttl)
+    if token and not renew_login and (not force or (rejected_token is not None and rejected_token != token)):
+        return token
+    if failure.exists():
+        last = json.loads(failure.read_text())
+        if last.get('context_sha256') == identity and time.time() < last.get('retry_after', 0):
+            remaining = max(1, int(last['retry_after'] - time.time()) + 1)
+            reason = last.get('reason')
+            if not safe_failure_reason(reason):
+                reason = 'Earlier failure reason was not recorded'
+            raise TokenFetchError(f'Saved-login retry available in {remaining}s. {reason}')
+    try:
+        from .provider import retrieve_token, SavedLoginExpired
         try:
-            # Another process may have renewed the context while we waited.
-            context = load(path)
+            if renew_login:
+                raise SavedLoginExpired('Saved login rejected or continuation unsupported')
+            token, report = retrieve_token(context)
+        except SavedLoginExpired:
+            if not ((path.parent / 'steam-headless.json').is_file()
+                    and (path.parent / 'sdk-renewal.json').is_file()):
+                raise
+            from .renewal import renew
+            candidate = renew(context)
+            # No recursive retry: validate the new login once before installing it.
+            token, report = retrieve_token(candidate)
+            if load(path) != context:
+                raise ValueError('Context changed during renewal')
+            backup = path.parent / 'backups' / ('context-' + str(time.time_ns()) + '.json')
+            write_private(backup, context)
+            write_private(path, candidate)
+            context = candidate
             identity = fingerprint(context)
-            token = read_cache(cache, identity, ttl)
-            if token and not renew_login and (not force or (rejected_token is not None and rejected_token != token)):
-                return token
-            if failure.exists():
-                last = json.loads(failure.read_text())
-                if last.get('context_sha256') == identity and time.time() < last.get('retry_after', 0):
-                    remaining = max(1, int(last['retry_after'] - time.time()) + 1)
-                    reason = last.get('reason')
-                    if not safe_failure_reason(reason):
-                        reason = 'Earlier failure reason was not recorded'
-                    raise RuntimeError(f'Saved-login retry available in {remaining}s. {reason}')
-            try:
-                from .provider import retrieve_token, SavedLoginExpired
-                try:
-                    if renew_login:
-                        raise SavedLoginExpired('Saved login rejected or continuation unsupported')
-                    token, report = retrieve_token(context)
-                except SavedLoginExpired:
-                    if not ((path.parent / 'steam-headless.json').is_file()
-                            and (path.parent / 'sdk-renewal.json').is_file()):
-                        raise
-                    from .renewal import renew
-                    candidate = renew(context)
-                    # No recursive retry: validate the new login once before installing it.
-                    token, report = retrieve_token(candidate)
-                    if load(path) != context:
-                        raise ValueError('Context changed during renewal')
-                    backup = path.parent / 'backups' / ('context-' + str(time.time_ns()) + '.json')
-                    write_private(backup, context)
-                    write_private(path, candidate)
-                    context = candidate
-                    identity = fingerprint(context)
-                    report.update(headless_login_renewed=True, steam_calls=1, sdk_requests=1)
-            except Exception as error:
-                reason = failure_reason(error)
-                detail = safe_details(getattr(error, 'auth_diagnostic', None))
-                write_private(failure, {'context_sha256': identity, 'retry_after': time.time() + 60,
-                                        'reason': reason, 'stage': label(error), 'diagnostic': detail})
-                result = RuntimeError(f'Saved-login token retrieval failed: {reason}. Retry in 60s.')
-                result.auth_diagnostic = detail
-                raise result from None
-            write_private(cache, {'context_sha256': identity, 'obtained_at': time.time(), 'token': token})
-            write_private(path.parent / 'last-result.json', report)
-            failure.unlink(missing_ok=True)
-            return token
-        finally:
-            lock.unlink(missing_ok=True)
+            report.update(headless_login_renewed=True, steam_calls=1, sdk_requests=1)
+    except Exception as error:
+        reason = failure_reason(error)
+        detail = safe_details(getattr(error, 'auth_diagnostic', None))
+        write_private(failure, {'context_sha256': identity, 'retry_after': time.time() + 60,
+                                'reason': reason, 'stage': label(error), 'diagnostic': detail})
+        result = TokenFetchError(f'Saved-login token retrieval failed: {reason}. Retry in 60s.')
+        result.auth_diagnostic = detail
+        raise result from None
+    write_private(cache, {'context_sha256': identity, 'obtained_at': time.time(), 'token': token})
+    write_private(path.parent / 'last-result.json', report)
+    failure.unlink(missing_ok=True)
+    return token
 
 
 async def get_token_async(force=False, rejected_token=None):

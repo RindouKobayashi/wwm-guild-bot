@@ -15,7 +15,16 @@ def main():
     actions.add_argument('--fetch', action='store_true')
     actions.add_argument('--renew-login', action='store_true', help='Renew the configured TEST SDK login through headless Steam and validate it')
     actions.add_argument('--refresh-routing', action='store_true', help='Read both public server lists and back up/update production connection addresses; no account login')
+    actions.add_argument('--refresh', action='store_true', help='Refresh routing, then retrieve and validate a fresh token')
     args = parser.parse_args()
+    if args.refresh:
+        from .refresh import RefreshError, refresh_routing_and_token
+        try:
+            print(refresh_routing_and_token())
+            return 0
+        except RefreshError as exc:
+            print(exc)
+            return 1
     try:
         mode = os.environ.get('WWM_AUTH_MODE', 'legacy').strip().lower()
         if mode not in ('legacy', 'saved_login'):

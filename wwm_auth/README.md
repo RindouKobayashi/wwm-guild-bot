@@ -6,6 +6,12 @@ research-output or Windows DPAPI runtime dependency. The saved context is still
 a private TEST-account game login, not anonymous access or a locally generated
 API signature. It may replace a lingering session of that configured test account.
 
+## Refresh routing and token together
+
+Use the owner-only Discord `/refresh_token` command or **Diagnostics → Authentication & telemetry → Refresh routing and token** on the host's control panel. From the same host's bot folder, `python -m wwm_auth --refresh` through its virtual environment runs the same operation.
+
+The action checks production routing first, then retrieves and validates a new token for that host's configured TEST character. A routing failure skips login. If routing was updated and token validation fails, the new routing is kept and the result reports which step failed. Both steps share the same lock as the running bot. This can replace a session of the configured account, and the bot can stay running. The panel button also works while the bot is stopped.
+
 ## After the November 26 update: request signing
 
 A successful saved TEST-game recording now shows request-specific

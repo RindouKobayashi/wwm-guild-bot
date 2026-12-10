@@ -10,6 +10,7 @@ import time
 import urllib.request
 
 from .context import context_path, load, validate, write_private
+from .locking import ProviderBusy, provider_lock
 
 HOST = 'h72naxx2gb.update.easebar.com'
 PRODUCTION_API = 'h72naxx2gb-ms-prod.easebar.com'
@@ -95,31 +96,28 @@ def fetch_public_lists():
 def install(snapshots, path=None):
     """Atomic local routing-only update under the existing provider lock."""
     path = Path(path or context_path())
-    lock = path.parent / 'provider.lock'
     try:
-        descriptor = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    except FileExistsError:
+        with provider_lock(path):
+            return install_locked(snapshots, path)
+    except ProviderBusy:
         raise RuntimeError('Provider is busy; routing refresh did not change context') from None
-    try:
-        with os.fdopen(descriptor, 'w') as handle:
-            json.dump({'pid': os.getpid(), 'started_at': time.time()}, handle)
-        old = load(path)
-        raw = path.read_bytes()
-        if json.loads(raw) != old:
-            raise ValueError('Context changed during routing refresh')
-        value, report = candidate(old, snapshots)
-        if value == old:
-            return dict(report, context_changed=False, account_requests=0)
-        if path.read_bytes() != raw:
-            raise ValueError('Context changed during routing refresh')
-        backup = path.parent / 'backups' / ('context-routing-' + str(time.time_ns()) + '-' + secrets.token_hex(3) + '.json')
-        backup.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        backup_fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        with os.fdopen(backup_fd, 'wb') as handle:
-            handle.write(raw)
-        write_private(path, value)
-        # Leave token-cache/failure evidence intact. Its context fingerprint makes
-        # the old cache/cooldown inapplicable to this newly selected route.
-        return dict(report, context_changed=True, previous_context_backed_up=True, account_requests=0)
-    finally:
-        lock.unlink(missing_ok=True)
+
+
+def install_locked(snapshots, path):
+    """Install routes while the caller holds the provider lock."""
+    old = load(path)
+    raw = path.read_bytes()
+    if json.loads(raw) != old:
+        raise ValueError('Context changed during routing refresh')
+    value, report = candidate(old, snapshots)
+    if value == old:
+        return dict(report, context_changed=False, account_requests=0)
+    if path.read_bytes() != raw:
+        raise ValueError('Context changed during routing refresh')
+    backup = path.parent / 'backups' / ('context-routing-' + str(time.time_ns()) + '-' + secrets.token_hex(3) + '.json')
+    backup.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    backup_fd = os.open(backup, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(backup_fd, 'wb') as handle:
+        handle.write(raw)
+    write_private(path, value)
+    return dict(report, context_changed=True, previous_context_backed_up=True, account_requests=0)

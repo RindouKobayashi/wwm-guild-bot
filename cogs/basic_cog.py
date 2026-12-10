@@ -106,6 +106,19 @@ class BasicCog(commands.Cog):
         await self.bot.tree.sync()
         await interaction.edit_original_response(content="Commands have been synced with the server.")
 
+    @app_commands.command(name="refresh_token", description="Refresh WWM routing and the bot's saved-login token")
+    async def refresh_token(self, interaction: discord.Interaction):
+        if interaction.user.id != BOT_OWNER_ID:
+            await interaction.response.send_message("Only the bot owner can refresh authentication.", ephemeral=True)
+            return
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        from wwm_auth.refresh import RefreshError, refresh_routing_and_token
+        try:
+            message = await asyncio.to_thread(refresh_routing_and_token)
+        except RefreshError as exc:
+            message = str(exc)
+        await interaction.edit_original_response(content=message)
+
     @app_commands.command(name="logs", description="View the last N lines of the log file.")
     @app_commands.describe(lines="Number of lines to show (default: 20)")
     async def logs(self, interaction: discord.Interaction, lines: int = 20):

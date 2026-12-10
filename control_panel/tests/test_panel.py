@@ -226,6 +226,25 @@ class HTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status,400)
         response=await self.client.post('/api/services/bot/stop',headers=self.post_headers,json={'confirmation':'pc.test.ts.net production'})
         self.assertEqual(response.status,202)
+    async def test_auth_refresh_requires_owner_and_csrf_and_records_result(self):
+        path = '/api/diagnostics/refresh-auth'
+        response = await self.client.post(path, headers=self.headers, json={})
+        self.assertEqual(response.status, 403)
+        other = dict(self.post_headers, **{'Tailscale-User-Login': 'other@example.test'})
+        response = await self.client.post(path, headers=other, json={})
+        self.assertEqual(response.status, 403)
+        output = b'Routing already current. Token refreshed and the configured character lookup passed.\n'
+        worker = SimpleNamespace(communicate=AsyncMock(return_value=(output, None)), returncode=0)
+        with patch('control_panel.server.asyncio.create_subprocess_exec', return_value=worker) as spawn:
+            response = await self.client.post(path, headers=self.post_headers, json={})
+            self.assertEqual(response.status, 202)
+            record = await response.json()
+            await self.panel.operation_task
+        self.assertEqual(spawn.call_args.args[-3:], ('-m', 'wwm_auth', '--refresh'))
+        response = await self.client.get('/api/operations/' + record['id'], headers=self.headers)
+        result = await response.json()
+        self.assertEqual(result['state'], 'succeeded')
+        self.assertEqual(result['message'], output.decode().strip())
     async def test_ingestion_secret_and_environment_isolation(self):
         response=await self.client.post('/internal/ingest',json={'events':[]},headers=self.post_headers)
         self.assertEqual(response.status,403)
