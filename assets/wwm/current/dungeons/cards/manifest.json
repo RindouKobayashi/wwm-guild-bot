@@ -1,11 +1,11 @@
 {
   "source_sha256": {
-    "dungeons\\trial_rank_ids.csv": "4ec7ee85d743f619842c40403cebdd906754e8785072dbd62347d628feca0ec5",
-    "dungeons\\trial_dungeons.csv": "042abecf59193bfba07f5bd113ece7a657557c9e4d434906f6fa54a5d224036c",
-    "dungeon_library\\art_manifest.json": "ee6fbddcc53c033d3679daf86ed3792ca3008f0e39afd0762a5a02382b1d3b90",
-    "dungeon_library\\dungeon_catalogue.json": "2b2c352ee1902811ed3e49a8646b66c42b805dad5f5480ff69a25fcd69495b24",
-    "bindings.json": "6ea79a281417a700545b17b05ea7f6fca6607e26d9e0a62941b1408a85904778",
-    "art_manifest.json": "bcf145a6bad140fe4d7a76b7cf3b1c63702442162a778c86f50ecc56b30f9944",
+    "dungeons\\trial_rank_ids.csv": "2a2861c652390582a007a4cf5f47a37960f05dc351db2a671a5447ea0899fcfa",
+    "dungeons\\trial_dungeons.csv": "8905226b89f9b4a68ecba253be4301359c90c3f498d9a14fbdc14590688a9ec9",
+    "dungeon_library\\art_manifest.json": "39babd5341e41f10f7c214842802043ef0359388469113d8d31405c5e434ea93",
+    "dungeon_library\\dungeon_catalogue.json": "1f8cc9445e87482a3ad281da2fff8bdc27d94015a14130843dd0b3b882c46dcf",
+    "bindings.json": "cfb1a3354ad64dab22d8d833ac2a230caab72eca22c24043e7d3a7beb0a44810",
+    "art_manifest.json": "6b323b55b68422722943a289b7e5e80063bc52377285fbf313c5e09b35ab3fb8",
     "dungeon_card_reviews.json": "229685607b41a387a5b0d5901e477d39d8d018076019ffdfef05317788146098",
     "art_selection_policy": "readable-dungeon-artwork-paths-v10"
   },
@@ -20,36 +20,36 @@
           "resource": "wulinlu_tongyou_pic_xj_09",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 63,
-              "locator": "0a00ac01e4003000",
+              "locator": "0300c012c6021800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_1",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:9901",
-              "key": 11,
-              "locator": "0a00af015c003000",
-              "name": "Dream Jinming Pool",
-              "rank_id": "rank_team10_dungeon_1",
-              "rank_id_replace": [],
-              "game_list_image": "wulinlu_tongyou_pic_xj_09"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32000,
-              "locator": "0a00b20156023000",
+              "locator": "0300c81250031800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_1",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314223,
-              "locator": "0900610bfe063000",
+              "source": "base:index1:22337",
+              "key": 11,
+              "locator": "0300c4128e021800",
+              "name": "Dream Jinming Pool",
+              "rank_id": "rank_team10_dungeon_1",
+              "rank_id_replace": [],
+              "game_list_image": "wulinlu_tongyou_pic_xj_09"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_1",
+              "locator": "0300000b90001800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_1",
               "rank_id_replace": [],
@@ -85,27 +85,27 @@
           "resource": "wulinlu_tongyou_pic_xj_08",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 60,
-              "locator": "0a00ac015d002d00",
+              "locator": "0300c01281021700",
               "name": "The Void King Ye Wanshan",
               "rank_id": "rank_team_dungeon_1",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_08"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 12,
-              "locator": "0a00af018c002d00",
+              "locator": "0300c412a6021700",
               "name": "The Void King Ye Wanshan",
               "rank_id": "rank_team_dungeon_1",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_08"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379526,
-              "locator": "0900620be8022d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_1",
+              "locator": "0300000b20031700",
               "name": "The Void King Ye Wanshan",
               "rank_id": "rank_team_dungeon_1",
               "rank_id_replace": [],
@@ -139,36 +139,36 @@
           "resource": "wulinlu_tongyou_pic_xj_09",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 64,
-              "locator": "0a00ac0114012f00",
+              "locator": "0300c012de021800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_2",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32001,
-              "locator": "0a00b20186022f00",
+              "locator": "0300c81268031800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_2",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 15,
-              "locator": "0a00af0113012f00",
+              "locator": "0300c412eb021800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_2",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314242,
-              "locator": "0900620b36002f00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_2",
+              "locator": "0300000b11011800",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team10_dungeon_2",
               "rank_id_replace": [],
@@ -204,27 +204,27 @@
           "resource": "wulinlu_tongyou_pic_xj_07",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 61,
-              "locator": "0a00ac018a002d00",
+              "locator": "0300c01298021700",
               "name": "Ye Wanshan Lucky Seventeen",
               "rank_id": "rank_team_dungeon_2",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_07"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 13,
-              "locator": "0a00af01b9002d00",
+              "locator": "0300c412bd021700",
               "name": "Ye Wanshan Lucky Seventeen",
               "rank_id": "rank_team_dungeon_2",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_07"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379661,
-              "locator": "0900620bc1032d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_2",
+              "locator": "0300000b8e031700",
               "name": "Ye Wanshan Lucky Seventeen",
               "rank_id": "rank_team_dungeon_2",
               "rank_id_replace": [],
@@ -263,36 +263,36 @@
           "resource": "wulinlu_tongyou_pic_xj_11",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 67,
-              "locator": "0a00ac0166012f00",
+              "locator": "0300c01208031800",
               "name": "Blazing Gale Dance",
               "rank_id": "rank_team10_dungeon_3",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_11"
             },
             {
-              "source": "base:index4:9901",
-              "key": 32002,
-              "locator": "0a00b201b5022f00",
-              "name": "Blazing Gale Dance",
-              "rank_id": "rank_team10_dungeon_3",
-              "rank_id_replace": [],
-              "game_list_image": "wulinlu_tongyou_pic_xj_11"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 26,
-              "locator": "0a00af010f022f00",
+              "locator": "0300c4126c031800",
               "name": "Blazing Gale Dance",
               "rank_id": "rank_team10_dungeon_3",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_11"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314263,
-              "locator": "0900620b49012f00",
+              "source": "base:index1:22337",
+              "key": 32002,
+              "locator": "0300c81280031800",
+              "name": "Blazing Gale Dance",
+              "rank_id": "rank_team10_dungeon_3",
+              "rank_id_replace": [],
+              "game_list_image": "wulinlu_tongyou_pic_xj_11"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_3",
+              "locator": "0300000b9c011800",
               "name": "Blazing Gale Dance",
               "rank_id": "rank_team10_dungeon_3",
               "rank_id_replace": [],
@@ -328,27 +328,27 @@
           "resource": "wulinlu_tongyou_pic_xj_01",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 62,
-              "locator": "0a00ac01b7002d00",
+              "locator": "0300c012af021700",
               "name": "The Void King Ye Wanshan Lucky Seventeen",
               "rank_id": "rank_team_dungeon_3",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_01"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 14,
-              "locator": "0a00af01e6002d00",
+              "locator": "0300c412d4021700",
               "name": "The Void King Ye Wanshan Lucky Seventeen",
               "rank_id": "rank_team_dungeon_3",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_01"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379670,
-              "locator": "0900620bd3042d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_3",
+              "locator": "0300010b1e001700",
               "name": "The Void King Ye Wanshan Lucky Seventeen",
               "rank_id": "rank_team_dungeon_3",
               "rank_id_replace": [],
@@ -387,36 +387,36 @@
           "resource": "wulinlu_tongyou_pic_xj_10",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 71,
-              "locator": "0a00ac01ff012f00",
+              "locator": "0300c01256031800",
               "name": "Sorrow of Mortalbound",
               "rank_id": "rank_team10_dungeon_4",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:9901",
-              "key": 302,
-              "locator": "0a00af012f052f00",
-              "name": "Sorrow of Mortalbound",
-              "rank_id": "rank_team10_dungeon_4",
-              "rank_id_replace": [],
-              "game_list_image": "wulinlu_tongyou_pic_xj_10"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32003,
-              "locator": "0a00b201e4022f00",
+              "locator": "0300c81298031800",
               "name": "Sorrow of Mortalbound",
               "rank_id": "rank_team10_dungeon_4",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314258,
-              "locator": "0900620b25022f00",
+              "source": "base:index1:22337",
+              "key": 302,
+              "locator": "0300c51207011800",
+              "name": "Sorrow of Mortalbound",
+              "rank_id": "rank_team10_dungeon_4",
+              "rank_id_replace": [],
+              "game_list_image": "wulinlu_tongyou_pic_xj_10"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_4",
+              "locator": "0300000b0b021800",
               "name": "Sorrow of Mortalbound",
               "rank_id": "rank_team10_dungeon_4",
               "rank_id_replace": [],
@@ -452,27 +452,27 @@
           "resource": "wulinlu_tongyou_pic_xj_09",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 70,
-              "locator": "0a00ac01d2012d00",
+              "locator": "0300c0123f031700",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team_dungeon_4",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 23,
-              "locator": "0a00af01c7012d00",
+              "locator": "0300c41247031700",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team_dungeon_4",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379622,
-              "locator": "0900620bab052d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_4",
+              "locator": "0300010b8b001700",
               "name": "Dream Jinming Pool",
               "rank_id": "rank_team_dungeon_4",
               "rank_id_replace": [],
@@ -511,27 +511,27 @@
           "resource": "wulinlu_tongyou_pic_xj_09",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 72,
-              "locator": "0a00ac012e022d00",
+              "locator": "0300c0126e031700",
               "name": "Crimson Dream - Supreme",
               "rank_id": "rank_team_dungeon_5",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 19,
-              "locator": "0a00af0142012d00",
+              "locator": "0300c41203031700",
               "name": "Crimson Dream - Supreme",
               "rank_id": "rank_team_dungeon_5",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_09"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379533,
-              "locator": "0900620bd8052d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_5",
+              "locator": "0300010bdf001700",
               "name": "Crimson Dream - Supreme",
               "rank_id": "rank_team_dungeon_5",
               "rank_id_replace": [],
@@ -567,9 +567,9 @@
           "resource": "wulinlu_tongyou_pic_xj_10",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 77,
-              "locator": "0a00ac01e3023600",
+              "locator": "0300c012ca031b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -578,9 +578,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 304,
-              "locator": "0a00af0196053600",
+              "locator": "0300c5123b011b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -589,9 +589,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32004,
-              "locator": "0a00b20113033600",
+              "locator": "0300c812b0031b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -600,9 +600,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314113,
-              "locator": "0900620b54023600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_6",
+              "locator": "0300000b61021b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -638,36 +638,36 @@
           "resource": "wulinlu_tongyou_pic_xj_13",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 75,
-              "locator": "0a00ac01b4022f00",
+              "locator": "0300c012b2031800",
               "name": "Yama's Seal",
               "rank_id": "rank_team10_dungeon_7",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_13"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 87,
-              "locator": "0a00af0162042f00",
+              "locator": "0300c5129f001800",
               "name": "Yama's Seal",
               "rank_id": "rank_team10_dungeon_7",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_13"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32005,
-              "locator": "0a00b20149032f00",
+              "locator": "0300c812cb031800",
               "name": "Yama's Seal",
               "rank_id": "rank_team10_dungeon_7",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_13"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314266,
-              "locator": "0900620b8a022f00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_7",
+              "locator": "0300000bb6021800",
               "name": "Yama's Seal",
               "rank_id": "rank_team10_dungeon_7",
               "rank_id_replace": [],
@@ -703,36 +703,36 @@
           "resource": "wulinlu_tongyou_pic_xj_13",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 91,
-              "locator": "0a00ac0160052f00",
+              "locator": "0300c11212011800",
               "name": "Yama's Seal - Supreme",
               "rank_id": "rank_team10_dungeon_8",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_13"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 331,
-              "locator": "0a00b001e8002f00",
+              "locator": "0300c512dc021800",
               "name": "Yama's Seal - Supreme",
               "rank_id": "rank_team10_dungeon_8",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_13"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32007,
-              "locator": "0a00b201a7032f00",
+              "locator": "0300c91200001800",
               "name": "Yama's Seal - Supreme",
               "rank_id": "rank_team10_dungeon_8",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_13"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314247,
-              "locator": "0900620bb9022f00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_8",
+              "locator": "0300000b08031800",
               "name": "Yama's Seal - Supreme",
               "rank_id": "rank_team10_dungeon_8",
               "rank_id_replace": [],
@@ -768,9 +768,9 @@
           "resource": "wulinlu_tongyou_pic_xj_12",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 73,
-              "locator": "0a00ac015b023800",
+              "locator": "0300c01285031c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -780,9 +780,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_12"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 303,
-              "locator": "0a00af015e053800",
+              "locator": "0300c5121f011c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -792,9 +792,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_12"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379638,
-              "locator": "0900620b05063800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_8",
+              "locator": "0300010b66011c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -831,36 +831,36 @@
           "resource": "wulinlu_tongyou_pic_xj_16",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 89,
-              "locator": "0a00ac01f8042f00",
+              "locator": "0300c112dd001800",
               "name": "Bloodstained Sands",
               "rank_id": "rank_team10_dungeon_10",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:9901",
-              "key": 311,
-              "locator": "0a00af01cb062f00",
-              "name": "Bloodstained Sands",
-              "rank_id": "rank_team10_dungeon_10",
-              "rank_id_replace": [],
-              "game_list_image": "wulinlu_tongyou_pic_xj_16"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32006,
-              "locator": "0a00b20178032f00",
+              "locator": "0300c812e3031800",
               "name": "Bloodstained Sands",
               "rank_id": "rank_team10_dungeon_10",
               "rank_id_replace": [],
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281513,
-              "locator": "0900610b2e072f00",
+              "source": "base:index1:22337",
+              "key": 311,
+              "locator": "0300c512d8011800",
+              "name": "Bloodstained Sands",
+              "rank_id": "rank_team10_dungeon_10",
+              "rank_id_replace": [],
+              "game_list_image": "wulinlu_tongyou_pic_xj_16"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_10",
+              "locator": "0300000ba8001800",
               "name": "Bloodstained Sands",
               "rank_id": "rank_team10_dungeon_10",
               "rank_id_replace": [],
@@ -896,9 +896,9 @@
           "resource": "wulinlu_tongyou_pic_xj_16",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 100,
-              "locator": "0a00ac010a073600",
+              "locator": "0300c112ea011b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -907,9 +907,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 348,
-              "locator": "0a00b0016b023600",
+              "locator": "0300c512a0031b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -918,9 +918,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32008,
-              "locator": "0a00b201d6033600",
+              "locator": "0300c91218001b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -929,9 +929,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281573,
-              "locator": "0900610b5d073600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_11",
+              "locator": "0300000bc0001b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -969,9 +969,9 @@
           "resource": "wulinlu_tongyou_pic_xj_15",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 90,
-              "locator": "0a00ac0127053900",
+              "locator": "0300c112f5001d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -981,9 +981,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_15"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 305,
-              "locator": "0a00af01cc053900",
+              "locator": "0300c51256011d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -993,9 +993,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_15"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346837,
-              "locator": "0900620b15033900",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_11",
+              "locator": "0300000b37031d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -1036,9 +1036,9 @@
           "resource": "wulinlu_tongyou_pic_xj_16",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 100,
-              "locator": "0a00ac010a073600",
+              "locator": "0300c112ea011b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -1047,9 +1047,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 348,
-              "locator": "0a00b0016b023600",
+              "locator": "0300c512a0031b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -1058,9 +1058,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32008,
-              "locator": "0a00b201d6033600",
+              "locator": "0300c91218001b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -1069,9 +1069,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_16"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281573,
-              "locator": "0900610b5d073600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_11",
+              "locator": "0300000bc0001b00",
               "name": "Bloodstained Sands - Supreme",
               "rank_id": "rank_team10_dungeon_11",
               "rank_id_replace": [
@@ -1109,9 +1109,9 @@
           "resource": "wulinlu_tongyou_pic_xj_15",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 90,
-              "locator": "0a00ac0127053900",
+              "locator": "0300c112f5001d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -1121,9 +1121,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_15"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 305,
-              "locator": "0a00af01cc053900",
+              "locator": "0300c51256011d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -1133,9 +1133,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_15"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346837,
-              "locator": "0900620b15033900",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_11",
+              "locator": "0300000b37031d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -1176,9 +1176,9 @@
           "resource": "wulinlu_tongyou_pic_xj_18",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 92,
-              "locator": "0a00ac018f053600",
+              "locator": "0300c1122a011b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1187,9 +1187,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_18"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 336,
-              "locator": "0a00b00117013600",
+              "locator": "0300c512f4021b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1198,9 +1198,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_18"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32009,
-              "locator": "0a00b2010c043600",
+              "locator": "0300c91233001b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1209,9 +1209,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_18"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281513,
-              "locator": "0900610b93073600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_13",
+              "locator": "0300000bdb001b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1249,9 +1249,9 @@
           "resource": "wulinlu_tongyou_pic_xj_17",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 93,
-              "locator": "0a00ac01c5053800",
+              "locator": "0300c11245011c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1261,9 +1261,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_17"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 338,
-              "locator": "0a00b0014d013800",
+              "locator": "0300c5120f031c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1273,9 +1273,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_17"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346816,
-              "locator": "0900620b4e033800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_13",
+              "locator": "0300000b54031c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1316,9 +1316,9 @@
           "resource": "wulinlu_tongyou_pic_xj_18",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 92,
-              "locator": "0a00ac018f053600",
+              "locator": "0300c1122a011b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1327,9 +1327,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_18"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 336,
-              "locator": "0a00b00117013600",
+              "locator": "0300c512f4021b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1338,9 +1338,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_18"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32009,
-              "locator": "0a00b2010c043600",
+              "locator": "0300c91233001b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1349,9 +1349,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_18"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281513,
-              "locator": "0900610b93073600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_13",
+              "locator": "0300000bdb001b00",
               "name": "Resounding Majesty",
               "rank_id": "rank_team10_dungeon_13",
               "rank_id_replace": [
@@ -1389,9 +1389,9 @@
           "resource": "wulinlu_tongyou_pic_xj_17",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 93,
-              "locator": "0a00ac01c5053800",
+              "locator": "0300c11245011c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1401,9 +1401,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_17"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 338,
-              "locator": "0a00b0014d013800",
+              "locator": "0300c5120f031c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1413,9 +1413,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_17"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346816,
-              "locator": "0900620b4e033800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_13",
+              "locator": "0300000b54031c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1456,9 +1456,9 @@
           "resource": "wulinlu_tongyou_pic_xj_17",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 93,
-              "locator": "0a00ac01c5053800",
+              "locator": "0300c11245011c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1468,9 +1468,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_17"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 338,
-              "locator": "0a00b0014d013800",
+              "locator": "0300c5120f031c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1480,9 +1480,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_17"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346816,
-              "locator": "0900620b4e033800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_13",
+              "locator": "0300000b54031c00",
               "name": "Serpent's Fang",
               "rank_id": "rank_team_dungeon_13",
               "rank_id_replace": [
@@ -1523,9 +1523,9 @@
           "resource": "wulinlu_tongyou_pic_xj_20",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 132,
-              "locator": "0a00ad01b6013600",
+              "locator": "0300c11242031b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1534,9 +1534,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 351,
-              "locator": "0a00b001fb023600",
+              "locator": "0300c61200001b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1545,9 +1545,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32010,
-              "locator": "0a00b20142043600",
+              "locator": "0300c9124e001b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1556,9 +1556,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281423,
-              "locator": "0900620b00003600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_17",
+              "locator": "0300000bf6001b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1596,9 +1596,9 @@
           "resource": "wulinlu_tongyou_pic_xj_19",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 144,
-              "locator": "0a00ad0170023b00",
+              "locator": "0300c1129f031e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1608,9 +1608,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 352,
-              "locator": "0a00b00131033b00",
+              "locator": "0300c6121b001e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1620,9 +1620,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346829,
-              "locator": "0900620b86033b00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_17",
+              "locator": "0300000b70031e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1663,9 +1663,9 @@
           "resource": "wulinlu_tongyou_pic_xj_20",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 132,
-              "locator": "0a00ad01b6013600",
+              "locator": "0300c11242031b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1674,9 +1674,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 351,
-              "locator": "0a00b001fb023600",
+              "locator": "0300c61200001b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1685,9 +1685,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32010,
-              "locator": "0a00b20142043600",
+              "locator": "0300c9124e001b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1696,9 +1696,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281423,
-              "locator": "0900620b00003600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_17",
+              "locator": "0300000bf6001b00",
               "name": "Ravening Banes",
               "rank_id": "rank_team10_dungeon_17",
               "rank_id_replace": [
@@ -1736,9 +1736,9 @@
           "resource": "wulinlu_tongyou_pic_xj_19",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 144,
-              "locator": "0a00ad0170023b00",
+              "locator": "0300c1129f031e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1748,9 +1748,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 352,
-              "locator": "0a00b00131033b00",
+              "locator": "0300c6121b001e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1760,9 +1760,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346829,
-              "locator": "0900620b86033b00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_17",
+              "locator": "0300000b70031e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1803,9 +1803,9 @@
           "resource": "wulinlu_tongyou_pic_xj_19",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 144,
-              "locator": "0a00ad0170023b00",
+              "locator": "0300c1129f031e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1815,9 +1815,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 352,
-              "locator": "0a00b00131033b00",
+              "locator": "0300c6121b001e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1827,9 +1827,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346829,
-              "locator": "0900620b86033b00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_17",
+              "locator": "0300000b70031e00",
               "name": "Landscourge Thunder",
               "rank_id": "rank_team_dungeon_17",
               "rank_id_replace": [
@@ -1870,9 +1870,9 @@
           "resource": "wulinlu_tongyou_pic_xj_20",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 149,
-              "locator": "0a00ad017c033200",
+              "locator": "0300c21239001900",
               "name": "Ravening Banes: Challenge",
               "rank_id": "rank_team10_dungeon_20",
               "rank_id_replace": [
@@ -1881,9 +1881,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 369,
-              "locator": "0a00b00165043200",
+              "locator": "0300c612b6001900",
               "name": "Ravening Banes: Challenge",
               "rank_id": "rank_team10_dungeon_20",
               "rank_id_replace": [
@@ -1892,9 +1892,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281528,
-              "locator": "0900620b65003200",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_20",
+              "locator": "0300000b29011900",
               "name": "Ravening Banes: Challenge",
               "rank_id": "rank_team10_dungeon_20",
               "rank_id_replace": [
@@ -1932,9 +1932,9 @@
           "resource": "wulinlu_tongyou_pic_xj_19",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 147,
-              "locator": "0a00ad010a033a00",
+              "locator": "0300c21200001d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -1944,9 +1944,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 367,
-              "locator": "0a00b0012b043a00",
+              "locator": "0300c61299001d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -1956,9 +1956,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346953,
-              "locator": "0900620bee033a00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_20",
+              "locator": "0300000ba5031d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -1997,9 +1997,9 @@
           "resource": "wulinlu_tongyou_pic_xj_20",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 149,
-              "locator": "0a00ad017c033200",
+              "locator": "0300c21239001900",
               "name": "Ravening Banes: Challenge",
               "rank_id": "rank_team10_dungeon_20",
               "rank_id_replace": [
@@ -2008,9 +2008,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 369,
-              "locator": "0a00b00165043200",
+              "locator": "0300c612b6001900",
               "name": "Ravening Banes: Challenge",
               "rank_id": "rank_team10_dungeon_20",
               "rank_id_replace": [
@@ -2019,9 +2019,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_20"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281528,
-              "locator": "0900620b65003200",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_20",
+              "locator": "0300000b29011900",
               "name": "Ravening Banes: Challenge",
               "rank_id": "rank_team10_dungeon_20",
               "rank_id_replace": [
@@ -2059,9 +2059,9 @@
           "resource": "wulinlu_tongyou_pic_xj_19",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 147,
-              "locator": "0a00ad010a033a00",
+              "locator": "0300c21200001d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -2071,9 +2071,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 367,
-              "locator": "0a00b0012b043a00",
+              "locator": "0300c61299001d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -2083,9 +2083,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346953,
-              "locator": "0900620bee033a00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_20",
+              "locator": "0300000ba5031d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -2124,9 +2124,9 @@
           "resource": "wulinlu_tongyou_pic_xj_22",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 146,
-              "locator": "0a00ad01cf023b00",
+              "locator": "0300c112cf031e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2136,21 +2136,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:9901",
-              "key": 32011,
-              "locator": "0a00b20178043b00",
-              "name": "Carnival Voyage",
-              "rank_id": "rank_team10_dungeon_22",
-              "rank_id_replace": [
-                "rank_team10_dungeon_23",
-                "rank_team10_dungeon_24"
-              ],
-              "game_list_image": "wulinlu_tongyou_pic_xj_22"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 363,
-              "locator": "0a00b001cc033b00",
+              "locator": "0300c61269001e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2160,9 +2148,21 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281412,
-              "locator": "0900620b97003b00",
+              "source": "base:index1:22337",
+              "key": 32011,
+              "locator": "0300c91269001e00",
+              "name": "Carnival Voyage",
+              "rank_id": "rank_team10_dungeon_22",
+              "rank_id_replace": [
+                "rank_team10_dungeon_23",
+                "rank_team10_dungeon_24"
+              ],
+              "game_list_image": "wulinlu_tongyou_pic_xj_22"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_22",
+              "locator": "0300000b42011e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2201,9 +2201,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 148,
-              "locator": "0a00ad0144033800",
+              "locator": "0300c2121d001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2213,9 +2213,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 370,
-              "locator": "0a00b00197043800",
+              "locator": "0300c612cf001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2225,9 +2225,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346825,
-              "locator": "0900620b28043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_22",
+              "locator": "0300000bc2031c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2267,9 +2267,9 @@
           "resource": "wulinlu_tongyou_pic_xj_22",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 146,
-              "locator": "0a00ad01cf023b00",
+              "locator": "0300c112cf031e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2279,21 +2279,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:9901",
-              "key": 32011,
-              "locator": "0a00b20178043b00",
-              "name": "Carnival Voyage",
-              "rank_id": "rank_team10_dungeon_22",
-              "rank_id_replace": [
-                "rank_team10_dungeon_23",
-                "rank_team10_dungeon_24"
-              ],
-              "game_list_image": "wulinlu_tongyou_pic_xj_22"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 363,
-              "locator": "0a00b001cc033b00",
+              "locator": "0300c61269001e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2303,9 +2291,21 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281412,
-              "locator": "0900620b97003b00",
+              "source": "base:index1:22337",
+              "key": 32011,
+              "locator": "0300c91269001e00",
+              "name": "Carnival Voyage",
+              "rank_id": "rank_team10_dungeon_22",
+              "rank_id_replace": [
+                "rank_team10_dungeon_23",
+                "rank_team10_dungeon_24"
+              ],
+              "game_list_image": "wulinlu_tongyou_pic_xj_22"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_22",
+              "locator": "0300000b42011e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2344,9 +2344,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 148,
-              "locator": "0a00ad0144033800",
+              "locator": "0300c2121d001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2356,9 +2356,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 370,
-              "locator": "0a00b00197043800",
+              "locator": "0300c612cf001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2368,9 +2368,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346825,
-              "locator": "0900620b28043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_22",
+              "locator": "0300000bc2031c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2410,9 +2410,9 @@
           "resource": "wulinlu_tongyou_pic_xj_22",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 146,
-              "locator": "0a00ad01cf023b00",
+              "locator": "0300c112cf031e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2422,21 +2422,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:9901",
-              "key": 32011,
-              "locator": "0a00b20178043b00",
-              "name": "Carnival Voyage",
-              "rank_id": "rank_team10_dungeon_22",
-              "rank_id_replace": [
-                "rank_team10_dungeon_23",
-                "rank_team10_dungeon_24"
-              ],
-              "game_list_image": "wulinlu_tongyou_pic_xj_22"
-            },
-            {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 363,
-              "locator": "0a00b001cc033b00",
+              "locator": "0300c61269001e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2446,9 +2434,21 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281412,
-              "locator": "0900620b97003b00",
+              "source": "base:index1:22337",
+              "key": 32011,
+              "locator": "0300c91269001e00",
+              "name": "Carnival Voyage",
+              "rank_id": "rank_team10_dungeon_22",
+              "rank_id_replace": [
+                "rank_team10_dungeon_23",
+                "rank_team10_dungeon_24"
+              ],
+              "game_list_image": "wulinlu_tongyou_pic_xj_22"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_22",
+              "locator": "0300000b42011e00",
               "name": "Carnival Voyage",
               "rank_id": "rank_team10_dungeon_22",
               "rank_id_replace": [
@@ -2487,9 +2487,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 148,
-              "locator": "0a00ad0144033800",
+              "locator": "0300c2121d001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2499,9 +2499,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 370,
-              "locator": "0a00b00197043800",
+              "locator": "0300c612cf001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2511,9 +2511,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346825,
-              "locator": "0900620b28043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_22",
+              "locator": "0300000bc2031c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2553,9 +2553,9 @@
           "resource": "wulinlu_tongyou_pic_xj_22",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 168,
-              "locator": "0a00ad0172053900",
+              "locator": "0300c21237011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2565,9 +2565,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 386,
-              "locator": "0a00b00151063900",
+              "locator": "0300c612af011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2577,9 +2577,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281519,
-              "locator": "0900620bd2003900",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_25",
+              "locator": "0300000b60011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2618,9 +2618,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 169,
-              "locator": "0a00ad01ab053800",
+              "locator": "0300c21254011c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -2630,9 +2630,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 385,
-              "locator": "0a00b00119063800",
+              "locator": "0300c61293011c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -2642,9 +2642,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346942,
-              "locator": "0900620b60043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_25",
+              "locator": "0300000bde031c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -2683,9 +2683,9 @@
           "resource": "wulinlu_tongyou_pic_xj_22",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 168,
-              "locator": "0a00ad0172053900",
+              "locator": "0300c21237011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2695,9 +2695,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 386,
-              "locator": "0a00b00151063900",
+              "locator": "0300c612af011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2707,9 +2707,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281519,
-              "locator": "0900620bd2003900",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_25",
+              "locator": "0300000b60011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2748,9 +2748,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 169,
-              "locator": "0a00ad01ab053800",
+              "locator": "0300c21254011c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -2760,9 +2760,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 385,
-              "locator": "0a00b00119063800",
+              "locator": "0300c61293011c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -2772,9 +2772,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346942,
-              "locator": "0900620b60043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_25",
+              "locator": "0300000bde031c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -2813,9 +2813,9 @@
           "resource": "wulinlu_tongyou_pic_xj_22",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 168,
-              "locator": "0a00ad0172053900",
+              "locator": "0300c21237011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2825,9 +2825,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 386,
-              "locator": "0a00b00151063900",
+              "locator": "0300c612af011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2837,9 +2837,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_22"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281519,
-              "locator": "0900620bd2003900",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_25",
+              "locator": "0300000b60011d00",
               "name": "Carnival Voyage: Challenge",
               "rank_id": "rank_team10_dungeon_25",
               "rank_id_replace": [
@@ -2878,9 +2878,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 148,
-              "locator": "0a00ad0144033800",
+              "locator": "0300c2121d001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2890,9 +2890,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 370,
-              "locator": "0a00b00197043800",
+              "locator": "0300c612cf001c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2902,9 +2902,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346825,
-              "locator": "0900620b28043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_22",
+              "locator": "0300000bc2031c00",
               "name": "Dragonscale Tamer",
               "rank_id": "rank_team_dungeon_22",
               "rank_id_replace": [
@@ -2944,9 +2944,9 @@
           "resource": "wulinlu_tongyou_pic_xj_24",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 170,
-              "locator": "0a00ad01e3053e00",
+              "locator": "0300c21270011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -2956,9 +2956,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 388,
-              "locator": "0a00b001c5063e00",
+              "locator": "0300c612ea011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -2968,9 +2968,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32012,
-              "locator": "0a00b201b3043e00",
+              "locator": "0300c91287001f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -2980,9 +2980,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281548,
-              "locator": "0900620b0b013e00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_28",
+              "locator": "0300000b7d011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3021,9 +3021,9 @@
           "resource": "wulinlu_tongyou_pic_xj_21",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 169,
-              "locator": "0a00ad01ab053800",
+              "locator": "0300c21254011c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -3033,9 +3033,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 385,
-              "locator": "0a00b00119063800",
+              "locator": "0300c61293011c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -3045,9 +3045,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_21"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346942,
-              "locator": "0900620b60043800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_25",
+              "locator": "0300000bde031c00",
               "name": "Dragonscale Tamer - Challenge",
               "rank_id": "rank_team_dungeon_25",
               "rank_id_replace": [
@@ -3086,9 +3086,9 @@
           "resource": "wulinlu_tongyou_pic_xj_24",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 170,
-              "locator": "0a00ad01e3053e00",
+              "locator": "0300c21270011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3098,9 +3098,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 388,
-              "locator": "0a00b001c5063e00",
+              "locator": "0300c612ea011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3110,9 +3110,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32012,
-              "locator": "0a00b201b3043e00",
+              "locator": "0300c91287001f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3122,9 +3122,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281548,
-              "locator": "0900620b0b013e00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_28",
+              "locator": "0300000b7d011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3163,9 +3163,9 @@
           "resource": "wulinlu_tongyou_pic_xj_23",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 171,
-              "locator": "0a00ad0121063b00",
+              "locator": "0300c2128f011e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3175,9 +3175,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 387,
-              "locator": "0a00b0018a063b00",
+              "locator": "0300c612cc011e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3187,9 +3187,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346987,
-              "locator": "0900620b98043b00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_29",
+              "locator": "0300010b00001e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3211,7 +3211,8 @@
       "dungeon_family": "segmented puppets",
       "mode": "normal",
       "dungeon_rows": [
-        "62"
+        "62",
+        "74"
       ],
       "resource": "wulinlu_tongyou_pic_xj_23",
       "sha256": "9bd97111c8b9d8ffef56f793464154021171f9d79b2f8e600e72f82a9755f967",
@@ -3228,9 +3229,9 @@
           "resource": "wulinlu_tongyou_pic_xj_24",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 170,
-              "locator": "0a00ad01e3053e00",
+              "locator": "0300c21270011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3240,9 +3241,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 388,
-              "locator": "0a00b001c5063e00",
+              "locator": "0300c612ea011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3252,9 +3253,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32012,
-              "locator": "0a00b201b3043e00",
+              "locator": "0300c91287001f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3264,9 +3265,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281548,
-              "locator": "0900620b0b013e00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_28",
+              "locator": "0300000b7d011f00",
               "name": "Snowfall's Reckoning",
               "rank_id": "rank_team10_dungeon_28",
               "rank_id_replace": [
@@ -3305,9 +3306,9 @@
           "resource": "wulinlu_tongyou_pic_xj_23",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 171,
-              "locator": "0a00ad0121063b00",
+              "locator": "0300c2128f011e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3317,9 +3318,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 387,
-              "locator": "0a00b0018a063b00",
+              "locator": "0300c612cc011e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3329,9 +3330,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346987,
-              "locator": "0900620b98043b00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_29",
+              "locator": "0300010b00001e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3353,7 +3354,8 @@
       "dungeon_family": "segmented puppets",
       "mode": "normal",
       "dungeon_rows": [
-        "62"
+        "62",
+        "74"
       ],
       "resource": "wulinlu_tongyou_pic_xj_23",
       "sha256": "9bd97111c8b9d8ffef56f793464154021171f9d79b2f8e600e72f82a9755f967",
@@ -3370,9 +3372,9 @@
           "resource": "wulinlu_tongyou_pic_xj_24",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 172,
-              "locator": "0a00ad015c063a00",
+              "locator": "0300c212ad011d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3382,9 +3384,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 403,
-              "locator": "0a00b10100003a00",
+              "locator": "0300c61274021d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3394,9 +3396,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281520,
-              "locator": "0900620b78013a00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_31",
+              "locator": "0300000bb4011d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3435,9 +3437,9 @@
           "resource": "wulinlu_tongyou_pic_xj_23",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 171,
-              "locator": "0a00ad0121063b00",
+              "locator": "0300c2128f011e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3447,9 +3449,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 387,
-              "locator": "0a00b0018a063b00",
+              "locator": "0300c612cc011e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3459,9 +3461,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346987,
-              "locator": "0900620b98043b00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_29",
+              "locator": "0300010b00001e00",
               "name": "Segmented Puppets",
               "rank_id": "rank_team_dungeon_29",
               "rank_id_replace": [
@@ -3483,7 +3485,8 @@
       "dungeon_family": "segmented puppets",
       "mode": "normal",
       "dungeon_rows": [
-        "62"
+        "62",
+        "74"
       ],
       "resource": "wulinlu_tongyou_pic_xj_23",
       "sha256": "9bd97111c8b9d8ffef56f793464154021171f9d79b2f8e600e72f82a9755f967",
@@ -3500,9 +3503,9 @@
           "resource": "wulinlu_tongyou_pic_xj_24",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 172,
-              "locator": "0a00ad015c063a00",
+              "locator": "0300c212ad011d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3512,9 +3515,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 403,
-              "locator": "0a00b10100003a00",
+              "locator": "0300c61274021d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3524,9 +3527,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281520,
-              "locator": "0900620b78013a00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_31",
+              "locator": "0300000bb4011d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3565,9 +3568,9 @@
           "resource": "wulinlu_tongyou_pic_xj_23",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 173,
-              "locator": "0a00ad0196063a00",
+              "locator": "0300c212ca011d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3577,9 +3580,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 402,
-              "locator": "0a00b0019f073a00",
+              "locator": "0300c61257021d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3589,9 +3592,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346951,
-              "locator": "0900620b00053a00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_32",
+              "locator": "0300010b35001d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3630,9 +3633,9 @@
           "resource": "wulinlu_tongyou_pic_xj_24",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 172,
-              "locator": "0a00ad015c063a00",
+              "locator": "0300c212ad011d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3642,9 +3645,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 403,
-              "locator": "0a00b10100003a00",
+              "locator": "0300c61274021d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3654,9 +3657,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_24"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281520,
-              "locator": "0900620b78013a00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_31",
+              "locator": "0300000bb4011d00",
               "name": "Snowfall's Reckoning - Challenge",
               "rank_id": "rank_team10_dungeon_31",
               "rank_id_replace": [
@@ -3695,9 +3698,9 @@
           "resource": "wulinlu_tongyou_pic_xj_23",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 173,
-              "locator": "0a00ad0196063a00",
+              "locator": "0300c212ca011d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3707,9 +3710,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 402,
-              "locator": "0a00b0019f073a00",
+              "locator": "0300c61257021d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3719,9 +3722,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346951,
-              "locator": "0900620b00053a00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_32",
+              "locator": "0300010b35001d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3760,9 +3763,9 @@
           "resource": "wulinlu_tongyou_pic_xj_25",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 175,
-              "locator": "0a00ad0109073c00",
+              "locator": "0300c21204021e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3772,9 +3775,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32013,
-              "locator": "0a00b201f1043c00",
+              "locator": "0300c912a6001e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3784,9 +3787,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 405,
-              "locator": "0a00b10173003c00",
+              "locator": "0300c612ae021e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3796,9 +3799,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281552,
-              "locator": "0900620bb2013c00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_34",
+              "locator": "0300000bd1011e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3820,7 +3823,7 @@
       "dungeon_family": "liminal ascension",
       "mode": "normal",
       "dungeon_rows": [
-        "67"
+        "66"
       ],
       "resource": "wulinlu_tongyou_pic_xj_25",
       "sha256": "f6b6dd68882458993ad084e024598c2df19a10f0ca0e0180083ad6446de4f287",
@@ -3837,9 +3840,9 @@
           "resource": "wulinlu_tongyou_pic_xj_23",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 173,
-              "locator": "0a00ad0196063a00",
+              "locator": "0300c212ca011d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3849,9 +3852,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 402,
-              "locator": "0a00b0019f073a00",
+              "locator": "0300c61257021d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3861,9 +3864,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_23"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346951,
-              "locator": "0900620b00053a00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_32",
+              "locator": "0300010b35001d00",
               "name": "Segmented Puppets - Challenge",
               "rank_id": "rank_team_dungeon_32",
               "rank_id_replace": [
@@ -3902,9 +3905,9 @@
           "resource": "wulinlu_tongyou_pic_xj_25",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 175,
-              "locator": "0a00ad0109073c00",
+              "locator": "0300c21204021e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3914,9 +3917,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32013,
-              "locator": "0a00b201f1043c00",
+              "locator": "0300c912a6001e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3926,9 +3929,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 405,
-              "locator": "0a00b10173003c00",
+              "locator": "0300c612ae021e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3938,9 +3941,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281552,
-              "locator": "0900620bb2013c00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_34",
+              "locator": "0300000bd1011e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -3962,7 +3965,7 @@
       "dungeon_family": "liminal ascension",
       "mode": "normal",
       "dungeon_rows": [
-        "67"
+        "66"
       ],
       "resource": "wulinlu_tongyou_pic_xj_25",
       "sha256": "f6b6dd68882458993ad084e024598c2df19a10f0ca0e0180083ad6446de4f287",
@@ -3979,9 +3982,9 @@
           "resource": "wulinlu_tongyou_pic_xj_26",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 174,
-              "locator": "0a00ad01d0063900",
+              "locator": "0300c212e7011d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -3991,9 +3994,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 404,
-              "locator": "0a00b1013a003900",
+              "locator": "0300c61291021d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4003,9 +4006,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346841,
-              "locator": "0900620b3a053900",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_35",
+              "locator": "0300010b52001d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4045,9 +4048,9 @@
           "resource": "wulinlu_tongyou_pic_xj_25",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 175,
-              "locator": "0a00ad0109073c00",
+              "locator": "0300c21204021e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -4057,9 +4060,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32013,
-              "locator": "0a00b201f1043c00",
+              "locator": "0300c912a6001e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -4069,9 +4072,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 405,
-              "locator": "0a00b10173003c00",
+              "locator": "0300c612ae021e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -4081,9 +4084,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281552,
-              "locator": "0900620bb2013c00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_34",
+              "locator": "0300000bd1011e00",
               "name": "Liminal Ascension",
               "rank_id": "rank_team10_dungeon_34",
               "rank_id_replace": [
@@ -4105,7 +4108,7 @@
       "dungeon_family": "liminal ascension",
       "mode": "normal",
       "dungeon_rows": [
-        "67"
+        "66"
       ],
       "resource": "wulinlu_tongyou_pic_xj_25",
       "sha256": "f6b6dd68882458993ad084e024598c2df19a10f0ca0e0180083ad6446de4f287",
@@ -4122,9 +4125,9 @@
           "resource": "wulinlu_tongyou_pic_xj_26",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 174,
-              "locator": "0a00ad01d0063900",
+              "locator": "0300c212e7011d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4134,9 +4137,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 404,
-              "locator": "0a00b1013a003900",
+              "locator": "0300c61291021d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4146,9 +4149,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346841,
-              "locator": "0900620b3a053900",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_35",
+              "locator": "0300010b52001d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4188,9 +4191,9 @@
           "resource": "wulinlu_tongyou_pic_xj_25",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 176,
-              "locator": "0a00ad0145073700",
+              "locator": "0300c21222021c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4200,9 +4203,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 409,
-              "locator": "0a00b101e6003700",
+              "locator": "0300c612e8021c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4212,9 +4215,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281567,
-              "locator": "0900620bee013700",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_37",
+              "locator": "0300000bef011c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4235,7 +4238,9 @@
       "alias_used": false,
       "dungeon_family": "liminal ascension",
       "mode": "challenge",
-      "dungeon_rows": [],
+      "dungeon_rows": [
+        "67"
+      ],
       "resource": "wulinlu_tongyou_pic_xj_25",
       "sha256": "f6b6dd68882458993ad084e024598c2df19a10f0ca0e0180083ad6446de4f287",
       "art_scope": "whole_dungeon_activity_card",
@@ -4251,9 +4256,9 @@
           "resource": "wulinlu_tongyou_pic_xj_26",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 174,
-              "locator": "0a00ad01d0063900",
+              "locator": "0300c212e7011d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4263,9 +4268,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 404,
-              "locator": "0a00b1013a003900",
+              "locator": "0300c61291021d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4275,9 +4280,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346841,
-              "locator": "0900620b3a053900",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_35",
+              "locator": "0300010b52001d00",
               "name": "Compass & Chime",
               "rank_id": "rank_team_dungeon_35",
               "rank_id_replace": [
@@ -4317,9 +4322,9 @@
           "resource": "wulinlu_tongyou_pic_xj_25",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 176,
-              "locator": "0a00ad0145073700",
+              "locator": "0300c21222021c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4329,9 +4334,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 409,
-              "locator": "0a00b101e6003700",
+              "locator": "0300c612e8021c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4341,9 +4346,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281567,
-              "locator": "0900620bee013700",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_37",
+              "locator": "0300000bef011c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4364,7 +4369,9 @@
       "alias_used": false,
       "dungeon_family": "liminal ascension",
       "mode": "challenge",
-      "dungeon_rows": [],
+      "dungeon_rows": [
+        "67"
+      ],
       "resource": "wulinlu_tongyou_pic_xj_25",
       "sha256": "f6b6dd68882458993ad084e024598c2df19a10f0ca0e0180083ad6446de4f287",
       "art_scope": "whole_dungeon_activity_card",
@@ -4380,9 +4387,9 @@
           "resource": "wulinlu_tongyou_pic_xj_26",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 177,
-              "locator": "0a00ad017c073800",
+              "locator": "0300c2123e021c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4392,9 +4399,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 410,
-              "locator": "0a00b1011d013800",
+              "locator": "0300c61204031c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4404,9 +4411,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346930,
-              "locator": "0900620b73053800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_38",
+              "locator": "0300010b6f001c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4445,9 +4452,9 @@
           "resource": "wulinlu_tongyou_pic_xj_25",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 176,
-              "locator": "0a00ad0145073700",
+              "locator": "0300c21222021c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4457,9 +4464,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 409,
-              "locator": "0a00b101e6003700",
+              "locator": "0300c612e8021c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4469,9 +4476,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_25"
             },
             {
-              "source": "base:index4:7262",
-              "key": 94489281567,
-              "locator": "0900620bee013700",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_37",
+              "locator": "0300000bef011c00",
               "name": "Liminal Ascension - Challenge",
               "rank_id": "rank_team10_dungeon_37",
               "rank_id_replace": [
@@ -4492,7 +4499,9 @@
       "alias_used": false,
       "dungeon_family": "liminal ascension",
       "mode": "challenge",
-      "dungeon_rows": [],
+      "dungeon_rows": [
+        "67"
+      ],
       "resource": "wulinlu_tongyou_pic_xj_25",
       "sha256": "f6b6dd68882458993ad084e024598c2df19a10f0ca0e0180083ad6446de4f287",
       "art_scope": "whole_dungeon_activity_card",
@@ -4508,9 +4517,9 @@
           "resource": "wulinlu_tongyou_pic_xj_26",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 177,
-              "locator": "0a00ad017c073800",
+              "locator": "0300c2123e021c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4520,9 +4529,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 410,
-              "locator": "0a00b1011d013800",
+              "locator": "0300c61204031c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4532,9 +4541,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346930,
-              "locator": "0900620b73053800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_38",
+              "locator": "0300010b6f001c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4573,9 +4582,9 @@
           "resource": "wulinlu_tongyou_pic_xj_28",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 218,
-              "locator": "ea03ce01e2014000",
+              "locator": "0300c31200002000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4585,21 +4594,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:9396",
-              "key": 435,
-              "locator": "ea03ce01fc044000",
-              "name": "Horizon's Chart",
-              "rank_id": "rank_team10_dungeon_40",
-              "rank_id_replace": [
-                "rank_team10_dungeon_41",
-                "rank_team10_dungeon_42"
-              ],
-              "game_list_image": "wulinlu_tongyou_pic_xj_28"
-            },
-            {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 32014,
-              "locator": "ea03ce01ee064000",
+              "locator": "0300c912c4002000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4609,9 +4606,21 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 94489280639,
-              "locator": "ea03b801b4014000",
+              "source": "base:index1:22337",
+              "key": 435,
+              "locator": "0300c612da032000",
+              "name": "Horizon's Chart",
+              "rank_id": "rank_team10_dungeon_40",
+              "rank_id_replace": [
+                "rank_team10_dungeon_41",
+                "rank_team10_dungeon_42"
+              ],
+              "game_list_image": "wulinlu_tongyou_pic_xj_28"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_40",
+              "locator": "0300000b23022000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4633,7 +4642,7 @@
       "dungeon_family": "horizon s chart",
       "mode": "normal",
       "dungeon_rows": [
-        "80"
+        "78"
       ],
       "resource": "wulinlu_tongyou_pic_xj_28",
       "sha256": "f16a7574efb48c86360c46ed63aa42113ac563b0cd348753521b2fd4603e26da",
@@ -4650,9 +4659,9 @@
           "resource": "wulinlu_tongyou_pic_xj_26",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 177,
-              "locator": "0a00ad017c073800",
+              "locator": "0300c2123e021c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4662,9 +4671,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 410,
-              "locator": "0a00b1011d013800",
+              "locator": "0300c61204031c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4674,9 +4683,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_26"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346930,
-              "locator": "0900620b73053800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_38",
+              "locator": "0300010b6f001c00",
               "name": "Compass & Chime - Challenge",
               "rank_id": "rank_team_dungeon_38",
               "rank_id_replace": [
@@ -4715,9 +4724,9 @@
           "resource": "wulinlu_tongyou_pic_xj_28",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 218,
-              "locator": "ea03ce01e2014000",
+              "locator": "0300c31200002000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4727,21 +4736,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:9396",
-              "key": 435,
-              "locator": "ea03ce01fc044000",
-              "name": "Horizon's Chart",
-              "rank_id": "rank_team10_dungeon_40",
-              "rank_id_replace": [
-                "rank_team10_dungeon_41",
-                "rank_team10_dungeon_42"
-              ],
-              "game_list_image": "wulinlu_tongyou_pic_xj_28"
-            },
-            {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 32014,
-              "locator": "ea03ce01ee064000",
+              "locator": "0300c912c4002000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4751,9 +4748,21 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 94489280639,
-              "locator": "ea03b801b4014000",
+              "source": "base:index1:22337",
+              "key": 435,
+              "locator": "0300c612da032000",
+              "name": "Horizon's Chart",
+              "rank_id": "rank_team10_dungeon_40",
+              "rank_id_replace": [
+                "rank_team10_dungeon_41",
+                "rank_team10_dungeon_42"
+              ],
+              "game_list_image": "wulinlu_tongyou_pic_xj_28"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_40",
+              "locator": "0300000b23022000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4775,7 +4784,7 @@
       "dungeon_family": "horizon s chart",
       "mode": "normal",
       "dungeon_rows": [
-        "80"
+        "78"
       ],
       "resource": "wulinlu_tongyou_pic_xj_28",
       "sha256": "f16a7574efb48c86360c46ed63aa42113ac563b0cd348753521b2fd4603e26da",
@@ -4792,9 +4801,9 @@
           "resource": "wulinlu_tongyou_pic_xj_27",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 215,
-              "locator": "ea03ce01a5013d00",
+              "locator": "0300c212d5031f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -4804,9 +4813,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 433,
-              "locator": "ea03ce01bf043d00",
+              "locator": "0300c612bb031f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -4816,9 +4825,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 85899346038,
-              "locator": "ea03b80130023d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_41",
+              "locator": "0300010ba2001f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -4858,9 +4867,9 @@
           "resource": "wulinlu_tongyou_pic_xj_28",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 218,
-              "locator": "ea03ce01e2014000",
+              "locator": "0300c31200002000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4870,21 +4879,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:9396",
-              "key": 435,
-              "locator": "ea03ce01fc044000",
-              "name": "Horizon's Chart",
-              "rank_id": "rank_team10_dungeon_40",
-              "rank_id_replace": [
-                "rank_team10_dungeon_41",
-                "rank_team10_dungeon_42"
-              ],
-              "game_list_image": "wulinlu_tongyou_pic_xj_28"
-            },
-            {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 32014,
-              "locator": "ea03ce01ee064000",
+              "locator": "0300c912c4002000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4894,9 +4891,21 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 94489280639,
-              "locator": "ea03b801b4014000",
+              "source": "base:index1:22337",
+              "key": 435,
+              "locator": "0300c612da032000",
+              "name": "Horizon's Chart",
+              "rank_id": "rank_team10_dungeon_40",
+              "rank_id_replace": [
+                "rank_team10_dungeon_41",
+                "rank_team10_dungeon_42"
+              ],
+              "game_list_image": "wulinlu_tongyou_pic_xj_28"
+            },
+            {
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_40",
+              "locator": "0300000b23022000",
               "name": "Horizon's Chart",
               "rank_id": "rank_team10_dungeon_40",
               "rank_id_replace": [
@@ -4918,7 +4927,7 @@
       "dungeon_family": "horizon s chart",
       "mode": "normal",
       "dungeon_rows": [
-        "80"
+        "78"
       ],
       "resource": "wulinlu_tongyou_pic_xj_28",
       "sha256": "f16a7574efb48c86360c46ed63aa42113ac563b0cd348753521b2fd4603e26da",
@@ -4935,9 +4944,9 @@
           "resource": "wulinlu_tongyou_pic_xj_27",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 215,
-              "locator": "ea03ce01a5013d00",
+              "locator": "0300c212d5031f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -4947,9 +4956,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 433,
-              "locator": "ea03ce01bf043d00",
+              "locator": "0300c612bb031f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -4959,9 +4968,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 85899346038,
-              "locator": "ea03b80130023d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_41",
+              "locator": "0300010ba2001f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -5001,9 +5010,9 @@
           "resource": "wulinlu_tongyou_pic_xj_28",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 219,
-              "locator": "ea03ce0122023c00",
+              "locator": "0300c31220001e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5013,9 +5022,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 437,
-              "locator": "ea03ce0178053c00",
+              "locator": "0300c7121e001e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5025,9 +5034,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 94489280624,
-              "locator": "ea03b801f4013c00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_43",
+              "locator": "0300000b43021e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5048,7 +5057,9 @@
       "alias_used": false,
       "dungeon_family": "horizon s chart",
       "mode": "challenge",
-      "dungeon_rows": [],
+      "dungeon_rows": [
+        "80"
+      ],
       "resource": "wulinlu_tongyou_pic_xj_28",
       "sha256": "f16a7574efb48c86360c46ed63aa42113ac563b0cd348753521b2fd4603e26da",
       "art_scope": "whole_dungeon_activity_card",
@@ -5064,9 +5075,9 @@
           "resource": "wulinlu_tongyou_pic_xj_27",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 215,
-              "locator": "ea03ce01a5013d00",
+              "locator": "0300c212d5031f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -5076,9 +5087,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 433,
-              "locator": "ea03ce01bf043d00",
+              "locator": "0300c612bb031f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -5088,9 +5099,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 85899346038,
-              "locator": "ea03b80130023d00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_41",
+              "locator": "0300010ba2001f00",
               "name": "Rouge & Rite",
               "rank_id": "rank_team_dungeon_41",
               "rank_id_replace": [
@@ -5130,9 +5141,9 @@
           "resource": "wulinlu_tongyou_pic_xj_28",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 219,
-              "locator": "ea03ce0122023c00",
+              "locator": "0300c31220001e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5142,9 +5153,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 437,
-              "locator": "ea03ce0178053c00",
+              "locator": "0300c7121e001e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5154,9 +5165,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 94489280624,
-              "locator": "ea03b801f4013c00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_43",
+              "locator": "0300000b43021e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5177,7 +5188,9 @@
       "alias_used": false,
       "dungeon_family": "horizon s chart",
       "mode": "challenge",
-      "dungeon_rows": [],
+      "dungeon_rows": [
+        "80"
+      ],
       "resource": "wulinlu_tongyou_pic_xj_28",
       "sha256": "f16a7574efb48c86360c46ed63aa42113ac563b0cd348753521b2fd4603e26da",
       "art_scope": "whole_dungeon_activity_card",
@@ -5193,9 +5206,9 @@
           "resource": "wulinlu_tongyou_pic_xj_27",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 220,
-              "locator": "ea03ce015e023c00",
+              "locator": "0300c3123e001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5205,9 +5218,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 436,
-              "locator": "ea03ce013c053c00",
+              "locator": "0300c71200001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5217,9 +5230,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 85899346042,
-              "locator": "ea03b8016d023c00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_44",
+              "locator": "0300010bc1001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5258,9 +5271,9 @@
           "resource": "wulinlu_tongyou_pic_xj_28",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 219,
-              "locator": "ea03ce0122023c00",
+              "locator": "0300c31220001e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5270,9 +5283,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 437,
-              "locator": "ea03ce0178053c00",
+              "locator": "0300c7121e001e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5282,9 +5295,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_28"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 94489280624,
-              "locator": "ea03b801f4013c00",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_43",
+              "locator": "0300000b43021e00",
               "name": "Horizon's Chart - Challenge",
               "rank_id": "rank_team10_dungeon_43",
               "rank_id_replace": [
@@ -5305,7 +5318,9 @@
       "alias_used": false,
       "dungeon_family": "horizon s chart",
       "mode": "challenge",
-      "dungeon_rows": [],
+      "dungeon_rows": [
+        "80"
+      ],
       "resource": "wulinlu_tongyou_pic_xj_28",
       "sha256": "f16a7574efb48c86360c46ed63aa42113ac563b0cd348753521b2fd4603e26da",
       "art_scope": "whole_dungeon_activity_card",
@@ -5321,9 +5336,9 @@
           "resource": "wulinlu_tongyou_pic_xj_27",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 220,
-              "locator": "ea03ce015e023c00",
+              "locator": "0300c3123e001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5333,9 +5348,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 436,
-              "locator": "ea03ce013c053c00",
+              "locator": "0300c71200001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5345,9 +5360,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 85899346042,
-              "locator": "ea03b8016d023c00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_44",
+              "locator": "0300010bc1001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5386,9 +5401,9 @@
           "resource": "wulinlu_tongyou_pic_xj_27",
           "evidence_by_difficulty": [
             {
-              "source": "patch:index1001:9394",
+              "source": "base:index1:22332",
               "key": 220,
-              "locator": "ea03ce015e023c00",
+              "locator": "0300c3123e001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5398,9 +5413,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:9396",
+              "source": "base:index1:22337",
               "key": 436,
-              "locator": "ea03ce013c053c00",
+              "locator": "0300c71200001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5410,9 +5425,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_27"
             },
             {
-              "source": "patch:index1001:8167",
-              "key": 85899346042,
-              "locator": "ea03b8016d023c00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_44",
+              "locator": "0300010bc1001e00",
               "name": "Rouge & Rite - Challenge",
               "rank_id": "rank_team_dungeon_44",
               "rank_id_replace": [
@@ -5451,9 +5466,9 @@
           "resource": "wulinlu_tongyou_pic_xj_12",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 73,
-              "locator": "0a00ac015b023800",
+              "locator": "0300c01285031c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -5463,9 +5478,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_12"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 303,
-              "locator": "0a00af015e053800",
+              "locator": "0300c5121f011c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -5475,9 +5490,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_12"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379638,
-              "locator": "0900620b05063800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_8",
+              "locator": "0300010b66011c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -5514,9 +5529,9 @@
           "resource": "wulinlu_tongyou_pic_xj_12",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 73,
-              "locator": "0a00ac015b023800",
+              "locator": "0300c01285031c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -5526,9 +5541,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_12"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 303,
-              "locator": "0a00af015e053800",
+              "locator": "0300c5121f011c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -5538,9 +5553,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_12"
             },
             {
-              "source": "base:index4:7262",
-              "key": 81604379638,
-              "locator": "0900620b05063800",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_8",
+              "locator": "0300010b66011c00",
               "name": "Drunken Verse",
               "rank_id": "rank_team_dungeon_8",
               "rank_id_replace": [
@@ -5577,9 +5592,9 @@
           "resource": "wulinlu_tongyou_pic_xj_10",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 77,
-              "locator": "0a00ac01e3023600",
+              "locator": "0300c012ca031b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -5588,9 +5603,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 304,
-              "locator": "0a00af0196053600",
+              "locator": "0300c5123b011b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -5599,9 +5614,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 32004,
-              "locator": "0a00b20113033600",
+              "locator": "0300c812b0031b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -5610,9 +5625,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_10"
             },
             {
-              "source": "base:index4:7262",
-              "key": 90194314113,
-              "locator": "0900620b54023600",
+              "source": "base:index1:19548",
+              "key": "rank_team10_dungeon_6",
+              "locator": "0300000b61021b00",
               "name": "Sorrow of Mortalbound - Supreme",
               "rank_id": "rank_team10_dungeon_6",
               "rank_id_replace": [
@@ -5648,9 +5663,9 @@
           "resource": "wulinlu_tongyou_pic_xj_15",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 90,
-              "locator": "0a00ac0127053900",
+              "locator": "0300c112f5001d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -5660,9 +5675,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_15"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 305,
-              "locator": "0a00af01cc053900",
+              "locator": "0300c51256011d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -5672,9 +5687,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_15"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346837,
-              "locator": "0900620b15033900",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_11",
+              "locator": "0300000b37031d00",
               "name": "Abyssal Lament",
               "rank_id": "rank_team_dungeon_11",
               "rank_id_replace": [
@@ -5715,9 +5730,9 @@
           "resource": "wulinlu_tongyou_pic_xj_19",
           "evidence_by_difficulty": [
             {
-              "source": "base:index4:9897",
+              "source": "base:index1:22332",
               "key": 147,
-              "locator": "0a00ad010a033a00",
+              "locator": "0300c21200001d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -5727,9 +5742,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:9901",
+              "source": "base:index1:22337",
               "key": 367,
-              "locator": "0a00b0012b043a00",
+              "locator": "0300c61299001d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [
@@ -5739,9 +5754,9 @@
               "game_list_image": "wulinlu_tongyou_pic_xj_19"
             },
             {
-              "source": "base:index4:7262",
-              "key": 85899346953,
-              "locator": "0900620bee033a00",
+              "source": "base:index1:19548",
+              "key": "rank_team_dungeon_20",
+              "locator": "0300000ba5031d00",
               "name": "Landscourge Thunder: Challenge",
               "rank_id": "rank_team_dungeon_20",
               "rank_id_replace": [

@@ -1,140 +1,14 @@
 {
   "format": 1,
   "goods": {
-    "2122010": {
-      "item_id": 2122010,
-      "name": "Ramie",
-      "name_hash": 4762852013629909547,
-      "icon_resource": "2122011_0_0_ui",
-      "product_row_id": 10,
-      "image": "art/2122010.png",
-      "sha256": "d175aa24543cbce66990953243be00f2df3978b959259c6e860e84a286222bd2"
-    },
-    "2122007": {
-      "item_id": 2122007,
-      "name": "Charcoal",
-      "name_hash": 3885539891258141814,
-      "icon_resource": "2122007_0_0_ui",
-      "product_row_id": 7,
-      "image": "art/2122007.png",
-      "sha256": "fa20632c7413f30b1172780f3874f87cca163176da3fafd4672b19c852f9b260"
-    },
-    "2122002": {
-      "item_id": 2122002,
-      "name": "Jade Disc",
-      "name_hash": 6856574028580901558,
-      "icon_resource": "2122002_0_0_ui",
-      "product_row_id": 2,
-      "image": "art/2122002.png",
-      "sha256": "df5c0f62d7f801eb3fe5990b348327f4994cb0b79f0c8c68f4c41a7a2c824651"
-    },
-    "2122020": {
-      "item_id": 2122020,
-      "name": "Tixi Lacquerware",
-      "name_hash": 4562035185824254937,
-      "icon_resource": "2122020_0_0_ui",
-      "product_row_id": 20,
-      "image": "art/2122020.png",
-      "sha256": "6251ed2105a87ae6510258db8175ac11a9c8eb9b6a5227ebbb9f8fdcc14f3d9f"
-    },
-    "2122008": {
-      "item_id": 2122008,
-      "name": "Huai Salt",
-      "name_hash": 2729037859523297065,
-      "icon_resource": "2122008_0_0_ui",
-      "product_row_id": 8,
-      "image": "art/2122008.png",
-      "sha256": "5b228f255cd5afac599bfc50e7eee4d936f6db725fc7492f1e43fc25f4ca5525"
-    },
-    "2122006": {
-      "item_id": 2122006,
-      "name": "Pork",
-      "name_hash": 1374400350269790400,
-      "icon_resource": "2122006_0_0_ui",
-      "product_row_id": 6,
-      "image": "art/2122006.png",
-      "sha256": "683f650fe04c8e9c7526853a73396277a822ba0fb4bf3dff859ac20ee52d9c7b"
-    },
-    "2122009": {
-      "item_id": 2122009,
-      "name": "Porcelain Vase",
-      "name_hash": -3179467991210472651,
-      "icon_resource": "2122009_0_0_ui",
-      "product_row_id": 9,
-      "image": "art/2122009.png",
-      "sha256": "6a44f0424183fb59e0a0e0c9da00bf2c0764caf684893a77d0ea73fccc67bf4b"
-    },
-    "2122003": {
-      "item_id": 2122003,
-      "name": "Rice",
-      "name_hash": -5743281558558086281,
-      "icon_resource": "2122003_0_0_ui",
-      "product_row_id": 3,
-      "image": "art/2122003.png",
-      "sha256": "17ec894f869bbae9df5e6e276d0331c98a6c1fc328282398e7a49245814c5729"
-    },
-    "2122016": {
-      "item_id": 2122016,
-      "name": "Ginkgo",
-      "name_hash": 3252634632627079414,
-      "icon_resource": "2122016_0_0_ui",
-      "product_row_id": 16,
-      "image": "art/2122016.png",
-      "sha256": "d5cb43d1f1d50e2c91206d0d38cdcf4c7dddb9f4ae4d81b040f28cde246eab15"
-    },
-    "2122004": {
-      "item_id": 2122004,
-      "name": "Grapes",
-      "name_hash": 8177831259331521283,
-      "icon_resource": "2122004_0_0_ui",
-      "product_row_id": 4,
-      "image": "art/2122004.png",
-      "sha256": "7a6c93fb6a36fe6673bb8f864dc2e5663b9533dfa3cb335273dbfb149f4e6dad"
-    },
-    "2122011": {
-      "item_id": 2122011,
-      "name": "Safflower",
-      "name_hash": -3963959758792543288,
-      "icon_resource": "2122010_0_0_ui",
-      "product_row_id": 11,
-      "image": "art/2122011.png",
-      "sha256": "2bf6b34f5d8610f2894fddaeec5925d176bc05fe9db6b6d67627e82772f791ef"
-    },
-    "2122014": {
-      "item_id": 2122014,
-      "name": "Round Fan",
-      "name_hash": -7909887241788801973,
-      "icon_resource": "2122014_0_0_ui",
-      "product_row_id": 14,
-      "image": "art/2122014.png",
-      "sha256": "5046131c79ebbb197099e5001f621cf2e79723d4d21bf9c1bbac37c1da9f601e"
-    },
-    "2122017": {
-      "item_id": 2122017,
-      "name": "Xinyang Tea",
-      "name_hash": -6238383557504467702,
-      "icon_resource": "2122017_0_0_ui",
-      "product_row_id": 17,
-      "image": "art/2122017.png",
-      "sha256": "a106248442b40f3649e2ad57fe6925bc506edcf3755744d7bda60ced3f95b9e8"
-    },
-    "2122021": {
-      "item_id": 2122021,
-      "name": "Rice Vinegar",
-      "name_hash": 6526354069240755789,
-      "icon_resource": "2122021_0_0_ui",
-      "product_row_id": 21,
-      "image": "art/2122021.png",
-      "sha256": "16d2ee896fc61b5268f4921096cee3c074ebae6e05b4c70fa14dd8db834da500"
-    },
-    "2122018": {
-      "item_id": 2122018,
-      "name": "Antiques",
-      "name_hash": 823265068989511335,
-      "icon_resource": "2122018_0_0_ui",
-      "product_row_id": 18,
-      "image": "art/2122018.png",
-      "sha256": "eb758a922569ac48f7f8582eacaabb98d7beb3f3e338f6c339c440c0490ff216"
+    "2122019": {
+      "item_id": 2122019,
+      "name": "Bamboo Curtain",
+      "name_hash": 8949404325801899988,
+      "icon_resource": "2122019_0_0_ui",
+      "product_row_id": 19,
+      "image": "art/2122019.png",
+      "sha256": "76a3acd174094f82317f69b8f56d09eb4e39c814fa3d118fbbb4df5f60cdc17c"
     },
     "2122005": {
       "item_id": 2122005,
@@ -154,6 +28,24 @@
       "image": "art/2122015.png",
       "sha256": "da6ad674fa643e7776248cbdd6998dc39b4360c7320c6084a2ec620825ce7b5b"
     },
+    "2122010": {
+      "item_id": 2122010,
+      "name": "Ramie",
+      "name_hash": 4762852013629909547,
+      "icon_resource": "2122011_0_0_ui",
+      "product_row_id": 10,
+      "image": "art/2122010.png",
+      "sha256": "d175aa24543cbce66990953243be00f2df3978b959259c6e860e84a286222bd2"
+    },
+    "2122008": {
+      "item_id": 2122008,
+      "name": "Huai Salt",
+      "name_hash": 2729037859523297065,
+      "icon_resource": "2122008_0_0_ui",
+      "product_row_id": 8,
+      "image": "art/2122008.png",
+      "sha256": "5b228f255cd5afac599bfc50e7eee4d936f6db725fc7492f1e43fc25f4ca5525"
+    },
     "2122001": {
       "item_id": 2122001,
       "name": "Chrysanthemum",
@@ -172,6 +64,33 @@
       "image": "art/2122012.png",
       "sha256": "be3969b18d21193d73dfacc2ed62591b231e9b85679cbe64dc3a298696cd0591"
     },
+    "2122018": {
+      "item_id": 2122018,
+      "name": "Antiques",
+      "name_hash": 823265068989511335,
+      "icon_resource": "2122018_0_0_ui",
+      "product_row_id": 18,
+      "image": "art/2122018.png",
+      "sha256": "eb758a922569ac48f7f8582eacaabb98d7beb3f3e338f6c339c440c0490ff216"
+    },
+    "2122004": {
+      "item_id": 2122004,
+      "name": "Grapes",
+      "name_hash": 8177831259331521283,
+      "icon_resource": "2122004_0_0_ui",
+      "product_row_id": 4,
+      "image": "art/2122004.png",
+      "sha256": "7a6c93fb6a36fe6673bb8f864dc2e5663b9533dfa3cb335273dbfb149f4e6dad"
+    },
+    "2122003": {
+      "item_id": 2122003,
+      "name": "Rice",
+      "name_hash": -5743281558558086281,
+      "icon_resource": "2122003_0_0_ui",
+      "product_row_id": 3,
+      "image": "art/2122003.png",
+      "sha256": "17ec894f869bbae9df5e6e276d0331c98a6c1fc328282398e7a49245814c5729"
+    },
     "2122013": {
       "item_id": 2122013,
       "name": "Horseman Lantern",
@@ -181,38 +100,121 @@
       "image": "art/2122013.png",
       "sha256": "74220f623e33b1ecf559a2b046fe321a9853aa0965422db4e30a9cef9d80bb25"
     },
-    "2122019": {
-      "item_id": 2122019,
-      "name": "Bamboo Curtain",
-      "name_hash": 8949404325801899988,
-      "icon_resource": "2122019_0_0_ui",
-      "product_row_id": 19,
-      "image": "art/2122019.png",
-      "sha256": "76a3acd174094f82317f69b8f56d09eb4e39c814fa3d118fbbb4df5f60cdc17c"
+    "2122020": {
+      "item_id": 2122020,
+      "name": "Tixi Lacquerware",
+      "name_hash": 4562035185824254937,
+      "icon_resource": "2122020_0_0_ui",
+      "product_row_id": 20,
+      "image": "art/2122020.png",
+      "sha256": "6251ed2105a87ae6510258db8175ac11a9c8eb9b6a5227ebbb9f8fdcc14f3d9f"
+    },
+    "2122016": {
+      "item_id": 2122016,
+      "name": "Ginkgo",
+      "name_hash": 3252634632627079414,
+      "icon_resource": "2122016_0_0_ui",
+      "product_row_id": 16,
+      "image": "art/2122016.png",
+      "sha256": "d5cb43d1f1d50e2c91206d0d38cdcf4c7dddb9f4ae4d81b040f28cde246eab15"
+    },
+    "2122014": {
+      "item_id": 2122014,
+      "name": "Round Fan",
+      "name_hash": -7909887241788801973,
+      "icon_resource": "2122014_0_0_ui",
+      "product_row_id": 14,
+      "image": "art/2122014.png",
+      "sha256": "5046131c79ebbb197099e5001f621cf2e79723d4d21bf9c1bbac37c1da9f601e"
+    },
+    "2122011": {
+      "item_id": 2122011,
+      "name": "Safflower",
+      "name_hash": -3963959758792543288,
+      "icon_resource": "2122010_0_0_ui",
+      "product_row_id": 11,
+      "image": "art/2122011.png",
+      "sha256": "2bf6b34f5d8610f2894fddaeec5925d176bc05fe9db6b6d67627e82772f791ef"
+    },
+    "2122021": {
+      "item_id": 2122021,
+      "name": "Rice Vinegar",
+      "name_hash": 6526354069240755789,
+      "icon_resource": "2122021_0_0_ui",
+      "product_row_id": 21,
+      "image": "art/2122021.png",
+      "sha256": "16d2ee896fc61b5268f4921096cee3c074ebae6e05b4c70fa14dd8db834da500"
+    },
+    "2122006": {
+      "item_id": 2122006,
+      "name": "Pork",
+      "name_hash": 1374400350269790400,
+      "icon_resource": "2122006_0_0_ui",
+      "product_row_id": 6,
+      "image": "art/2122006.png",
+      "sha256": "683f650fe04c8e9c7526853a73396277a822ba0fb4bf3dff859ac20ee52d9c7b"
+    },
+    "2122017": {
+      "item_id": 2122017,
+      "name": "Xinyang Tea",
+      "name_hash": -6238383557504467702,
+      "icon_resource": "2122017_0_0_ui",
+      "product_row_id": 17,
+      "image": "art/2122017.png",
+      "sha256": "a106248442b40f3649e2ad57fe6925bc506edcf3755744d7bda60ced3f95b9e8"
+    },
+    "2122009": {
+      "item_id": 2122009,
+      "name": "Porcelain Vase",
+      "name_hash": -3179467991210472651,
+      "icon_resource": "2122009_0_0_ui",
+      "product_row_id": 9,
+      "image": "art/2122009.png",
+      "sha256": "6a44f0424183fb59e0a0e0c9da00bf2c0764caf684893a77d0ea73fccc67bf4b"
+    },
+    "2122007": {
+      "item_id": 2122007,
+      "name": "Charcoal",
+      "name_hash": 3885539891258141814,
+      "icon_resource": "2122007_0_0_ui",
+      "product_row_id": 7,
+      "image": "art/2122007.png",
+      "sha256": "fa20632c7413f30b1172780f3874f87cca163176da3fafd4672b19c852f9b260"
+    },
+    "2122002": {
+      "item_id": 2122002,
+      "name": "Jade Disc",
+      "name_hash": 6856574028580901558,
+      "icon_resource": "2122002_0_0_ui",
+      "product_row_id": 2,
+      "image": "art/2122002.png",
+      "sha256": "df5c0f62d7f801eb3fe5990b348327f4994cb0b79f0c8c68f4c41a7a2c824651"
     }
   },
   "sources": {
     "products": {
       "table": "hoard_profiteer_products",
       "archive": "index1",
-      "frame": 16480,
+      "frame": 10698,
       "records": 21,
       "pages": 1,
-      "manifest_slot": 81681,
-      "record_hex": "150000000100000001006040ffffffffe2643b0300000000a955010000040000",
-      "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
+      "manifest_slot": 90914,
+      "record_hex": "15000000010000000100ca29ffffffffe2643b03000000005e7c010000040000",
+      "manifest_version": 2,
+      "manifest_sha256": "d6ea1c0e19c722fec9db87d6f1a933d3d263d9337fea4538ef7e05158ff0822c",
       "decoded_primary_records": 21
     },
     "items": {
       "table": "stuff_items",
-      "archive": "index4",
-      "frame": 11132,
-      "records": 13764,
-      "pages": 53,
-      "manifest_slot": 113956,
-      "record_hex": "c43500003500000004007c2be903d8247f41fd0900000000473f020000040000",
-      "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
-      "decoded_primary_records": 13525,
+      "archive": "index1",
+      "frame": 23453,
+      "records": 14932,
+      "pages": 58,
+      "manifest_slot": 126557,
+      "record_hex": "543a00003a00000001009d5be903231a7f41fd0900000000907f020000040000",
+      "manifest_version": 2,
+      "manifest_sha256": "d6ea1c0e19c722fec9db87d6f1a933d3d263d9337fea4538ef7e05158ff0822c",
+      "decoded_primary_records": 14740,
       "selected_item_count": 21
     },
     "product_fields": [
@@ -238,9 +240,10 @@
       "wraplimit",
       "access_mode",
       "story_describe_str",
+      "click_button_config",
+      "token_icon",
       "valuable_factor",
       "item_limit",
-      "click_button_config",
       "loot_binding",
       "weight",
       "icon_no_transverse",
@@ -265,7 +268,6 @@
       "sub_describe_str",
       "sub_goto",
       "token_color",
-      "token_icon",
       "money_bar_goto_condition",
       "item_use_secondary_password",
       "event_send",
@@ -307,6 +309,11 @@
       "allow_no_bag",
       "qishu_findback",
       "quick_use_button",
+      "can_not_warehouse",
+      "item_Expiration_remind_mail",
+      "gift_type",
+      "runtime_Expiration",
+      "chat_gift_block",
       "amity_value",
       "friend_pavo",
       "limit_per_gift",
@@ -340,8 +347,6 @@
       "msd_paper_score",
       "jlm_rat_poison",
       "use_check_client_condition",
-      "chat_gift_block",
-      "gift_type",
       "relate_bowu_no",
       "book_num",
       "home_store_item_id",
@@ -378,12 +383,16 @@
       "item_weaponid",
       "only_use_in_idle",
       "ray_cast_check",
+      "fenghua_value",
+      "fh_value",
       "perform_id",
+      "not_delete",
+      "entity_right",
+      "show_start_time",
       "add_recipe",
       "faction_warehouse_page",
       "score_card",
       "use_description",
-      "not_delete",
       "abandon_unavailable",
       "gift_quota_convert",
       "collection_group",
@@ -414,7 +423,6 @@
       "sell_exp_lv",
       "tip",
       "goose_feather",
-      "item_Expiration_remind_mail",
       "goose_simulation_skill_id",
       "goose_simulation_buff_id",
       "task_group",
@@ -440,7 +448,6 @@
       "title_unlock_tid",
       "medal_id",
       "card_unlock_no",
-      "fh_value",
       "if_icon_head",
       "head_unlock_no",
       "limit_num",
@@ -450,8 +457,6 @@
       "head_time_abs",
       "head_time_rlt",
       "out_of_print",
-      "fenghua_value",
-      "runtime_Expiration",
       "horse_skill_id",
       "anim_action_time",
       "school_no_change_to",
@@ -470,7 +475,6 @@
       "formal",
       "season_id",
       "tied_goods",
-      "show_start_time",
       "convert_irreversible_text",
       "icon_no_transverse_list",
       "bp_level_require",
@@ -488,8 +492,12 @@
       "frame_vx_frame_rlt",
       "frame_vx_unlock_no",
       "frame_vx_abs",
+      "death_guise_unlock_no",
+      "death_guise_upgrade",
+      "death_guise_level",
       "chest_token_no",
       "unselected_tips",
+      "chest_token_check",
       "is_equip",
       "blind_box_id",
       "chest_use_tip",
@@ -518,7 +526,7 @@
         ]
       }
     ],
-    "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+    "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
     "join": "API main_good -> product key good_item_id -> stuff_items primary key -> name/icon_no; product id is a different value"
   }
 }

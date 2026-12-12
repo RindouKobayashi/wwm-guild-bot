@@ -2197,7 +2197,7 @@
     },
     {
       "id": 125,
-      "name": "Master of Spring Silkworm Manor",
+      "name": "Silkworm Manor Master",
       "boss_recall_id": 126,
       "rank_tag2": "recall_tag2_126",
       "trial_plan_ids": [
@@ -2220,7 +2220,169 @@
       "sha256": "ea3d4a2ac3f85a1054513204daf7f046e1ed41f702752c58d65387ca3897fcbc",
       "key": "abyss:125",
       "family": "abyss",
-      "title": "Master of Spring Silkworm Manor"
+      "title": "Silkworm Manor Master"
+    },
+    {
+      "id": 127,
+      "name": "Chen Zixi",
+      "boss_recall_id": 128,
+      "rank_tag2": "recall_tag2_128",
+      "trial_plan_ids": [
+        14
+      ],
+      "overall_rank_name": "DynamicRank___tag1_recall___recall_tag2_128",
+      "no_hit_rank_name": "DynamicRank___tag1_recall_wushang___recall_tag2_128",
+      "build_rank_names": [
+        "DynamicRank___tag1_recall_liupai___recall_tag2_128_14"
+      ],
+      "special_no_path_ui": false,
+      "paths": [
+        {
+          "name": "Path: Stonesplit - Might",
+          "rank_name": "DynamicRank___tag1_recall_liupai___recall_tag2_128_14"
+        }
+      ],
+      "image": "/art/abyss-127.png",
+      "image_source": "huisu_chenzixi_bg.png",
+      "sha256": "4571b0942cfe7fbf5dc0bc6b5671b81ac5aed3140ebba18b15b1fb97922a15bc",
+      "key": "abyss:127",
+      "family": "abyss",
+      "title": "Chen Zixi"
+    },
+    {
+      "id": 129,
+      "name": "Weeping Reaper",
+      "boss_recall_id": 130,
+      "rank_tag2": "recall_tag2_130",
+      "trial_plan_ids": [
+        143
+      ],
+      "overall_rank_name": "DynamicRank___tag1_recall___recall_tag2_130",
+      "no_hit_rank_name": "DynamicRank___tag1_recall_wushang___recall_tag2_130",
+      "build_rank_names": [
+        "DynamicRank___tag1_recall_liupai___recall_tag2_130_143"
+      ],
+      "special_no_path_ui": false,
+      "paths": [
+        {
+          "name": "Bamboocut - Draught Path",
+          "rank_name": "DynamicRank___tag1_recall_liupai___recall_tag2_130_143"
+        }
+      ],
+      "image": "/art/abyss-129.png",
+      "image_source": "huisu_clk_bg.png",
+      "sha256": "67e42650f4e7f1952a39ab988559320ade0513c917773562d056ee1867c1bce9",
+      "key": "abyss:129",
+      "family": "abyss",
+      "title": "Weeping Reaper"
+    },
+    {
+      "id": 131,
+      "name": "Qingping Recluse",
+      "boss_recall_id": 132,
+      "rank_tag2": "recall_tag2_132",
+      "trial_plan_ids": [
+        143
+      ],
+      "overall_rank_name": "DynamicRank___tag1_recall___recall_tag2_132",
+      "no_hit_rank_name": "DynamicRank___tag1_recall_wushang___recall_tag2_132",
+      "build_rank_names": [
+        "DynamicRank___tag1_recall_liupai___recall_tag2_132_143"
+      ],
+      "special_no_path_ui": false,
+      "paths": [
+        {
+          "name": "Bamboocut - Draught Path",
+          "rank_name": "DynamicRank___tag1_recall_liupai___recall_tag2_132_143"
+        }
+      ],
+      "image": "/art/abyss-131.png",
+      "image_source": "huisu_qpjs_bg.png",
+      "sha256": "bafeb265b9dda0c30ac88e1d9c7d5625a29258529692901a2afc92c37162c6bb",
+      "key": "abyss:131",
+      "family": "abyss",
+      "title": "Qingping Recluse"
+    },
+    {
+      "id": 133,
+      "name": "Lu Zheng",
+      "boss_recall_id": 134,
+      "rank_tag2": "recall_tag2_134",
+      "trial_plan_ids": [
+        98
+      ],
+      "overall_rank_name": "DynamicRank___tag1_recall___recall_tag2_134",
+      "no_hit_rank_name": "DynamicRank___tag1_recall_wushang___recall_tag2_134",
+      "build_rank_names": [
+        "DynamicRank___tag1_recall_liupai___recall_tag2_134_98"
+      ],
+      "special_no_path_ui": false,
+      "paths": [
+        {
+          "name": "Bamboocut - Kite Path",
+          "rank_name": "DynamicRank___tag1_recall_liupai___recall_tag2_134_98"
+        }
+      ],
+      "image": "/art/abyss-133.png",
+      "image_source": "huisu_lz_bg.png",
+      "sha256": "17aba1a7058812a8a6cca42c8f457ec2377f27e1aab9577bfa4bc7c09e1448d3",
+      "key": "abyss:133",
+      "family": "abyss",
+      "title": "Lu Zheng"
+    },
+    {
+      "id": 135,
+      "name": "Tide-Calling Envoy",
+      "boss_recall_id": 136,
+      "rank_tag2": "recall_tag2_136",
+      "trial_plan_ids": [
+        143
+      ],
+      "overall_rank_name": "DynamicRank___tag1_recall___recall_tag2_136",
+      "no_hit_rank_name": "DynamicRank___tag1_recall_wushang___recall_tag2_136",
+      "build_rank_names": [
+        "DynamicRank___tag1_recall_liupai___recall_tag2_136_143"
+      ],
+      "special_no_path_ui": false,
+      "paths": [
+        {
+          "name": "Bamboocut - Draught Path",
+          "rank_name": "DynamicRank___tag1_recall_liupai___recall_tag2_136_143"
+        }
+      ],
+      "image": "/art/abyss-135.png",
+      "image_source": "huisu_gls_bg.png",
+      "sha256": "62c9f7c7dc2ae185f94e69b66e9141baa18093ebf25e7317859583c7e53ea819",
+      "key": "abyss:135",
+      "family": "abyss",
+      "title": "Tide-Calling Envoy"
+    },
+    {
+      "id": 137,
+      "name": "Tiger of Fury",
+      "boss_recall_id": 138,
+      "rank_tag2": "recall_tag2_138",
+      "trial_plan_ids": [
+        98
+      ],
+      "overall_rank_name": "DynamicRank___tag1_recall___recall_tag2_138",
+      "no_hit_rank_name": "DynamicRank___tag1_recall_wushang___recall_tag2_138",
+      "build_rank_names": [
+        "DynamicRank___tag1_recall_liupai___recall_tag2_138_98"
+      ],
+      "special_no_path_ui": false,
+      "paths": [
+        {
+          "name": "Bamboocut - Kite Path",
+          "rank_name": "DynamicRank___tag1_recall_liupai___recall_tag2_138_98"
+        }
+      ],
+      "image": "/art/abyss-137.png",
+      "image_source": "huisu_humengji_bg.png",
+      "sha256": "5c7b94223cd99274bd98e2ffb5242ef368f7dccd8bb27b9fde54c1a3a4ec79e0",
+      "key": "abyss:137",
+      "family": "abyss",
+      "title": "Tiger of Fury"
     }
   ],
   "names": {
@@ -2599,7 +2761,8 @@
       "3033": "Path: Silkbind - Jade",
       "3034": "Path: Silkbind - Jade",
       "3062": "Path: Bellstrike - Umbra",
-      "3084": "Silkbind - Deluge Path"
+      "3084": "Silkbind - Deluge Path",
+      "143": "Bamboocut - Draught Path"
     }
   }
 }

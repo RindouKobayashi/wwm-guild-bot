@@ -21,10 +21,10 @@
           "sha256": "fb423c19a14d875761f8425a39f938192604781b9afcd389b7b334717f7db06e"
         },
         "csb": "UIScript/vx_emoji_goose_hi.csb",
-        "csb_sha256": "40c288ef682bef168bb5f7599971b967ce0bd41787eb4a0198d0dec485b5d4e7",
+        "csb_sha256": "9d7676bbfae31c6c3cfc23eedc723fa28baa7c979b199e1159851d5957a03246",
         "puppet": "vx_emoji_goose_hi",
         "puppet_uuid": "8c617059-3858-4374-bc25-803cc0c7bf8e",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "615e76560b268808f200ad3760d2d45b1542149d7fa6d46c7809c788560a603b",
         "texture_sha256": "8f7a8d827f31aae8f22ba2b921c9ee5414b9ca99bdfc18a3a962e8e60851e369",
         "atlas_transform": "exact",
@@ -33,15 +33,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -55,15 +55,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -104,7 +104,8 @@
           "quality": null,
           "compression_level": 4
         },
-        "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only."
+        "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only.",
+        "captured_with_csb_sha256": "40c288ef682bef168bb5f7599971b967ce0bd41787eb4a0198d0dec485b5d4e7"
       }
     },
     "102": {
@@ -127,10 +128,10 @@
           "sha256": "eeaa87b01b4f01508646e92218431ef25649a0fffec71a97fb18a1ecbdb26291"
         },
         "csb": "UIScript/vx_emoji_goose_happy.csb",
-        "csb_sha256": "29c1964d215d5ad8dcc92fe6751ec72a6b9c15bf13665b9ae2b942819407d2c5",
+        "csb_sha256": "db5d9485cbc608c02f8564a0f2395eb1cd04743208108da1ce2314b54f76c01f",
         "puppet": "vx_emoji_goose_happy",
         "puppet_uuid": "b65dfa5a-1995-4967-a944-9a37c60230ac",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "0c7bc0470b65e214620508f6834f46489e088dc8b55597dcff358874b0268965",
         "texture_sha256": "bf286c81743c160ea74a4bc012468c469ff0000aeaa7c434a956799db3626edf",
         "atlas_transform": "crop_to_logical",
@@ -139,15 +140,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -161,15 +162,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -210,7 +211,8 @@
           "quality": null,
           "compression_level": 4
         },
-        "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only."
+        "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only.",
+        "captured_with_csb_sha256": "29c1964d215d5ad8dcc92fe6751ec72a6b9c15bf13665b9ae2b942819407d2c5"
       }
     },
     "103": {
@@ -236,7 +238,7 @@
         "csb_sha256": "7389cada742ef66d6b2eb6cacc5aaa252e4f1da4362446344eb92951ce00e9f1",
         "puppet": "vx_emoji_goose_shock",
         "puppet_uuid": "15f183db-47d3-479d-9da2-43243c34f1b5",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "b74ba33bfad9ff3bafa258f9722e02588a7b55ee602d5edf3e803b08643bcf86",
         "texture_sha256": "3b2a3a968a3a54afb383856adf0b9549f5bd18b5c97d6c09329146de26639d50",
         "atlas_transform": "crop_to_logical",
@@ -245,15 +247,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -267,15 +269,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -342,7 +344,7 @@
         "csb_sha256": "c612dc2bf9a291932f2e98edac538e065f483f63fbc7429bd9279b4cef3e1e8d",
         "puppet": "vx_emoji_goose_confuse",
         "puppet_uuid": "ccd9d084-ca29-4d2b-b95b-dbfde0689b74",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "031ea113ee8b43e93206bee236d69d20ab7d309592b3084bf71819332202248b",
         "texture_sha256": "42ebf24726532404b5feb77c6d618e53f168869e2bfe93c4cda6339db478b86c",
         "atlas_transform": "exact",
@@ -351,15 +353,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -373,15 +375,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -448,7 +450,7 @@
         "csb_sha256": "7a896f14d6da54e8a7b5f874bb372b1c7188787c8cd7455544480c04d4c678fc",
         "puppet": "vx_emoji_goose_angry",
         "puppet_uuid": "41f90854-d360-470e-927b-7d600c49edca",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "09bd8a7344f1e47fb35e35572350f3fa6f14fd1c401b6a0ac4d2b66dfa69caef",
         "texture_sha256": "6da24723781fc82d5808a0c803cbe422962a19b315b08f05267363c50c75e44e",
         "atlas_transform": "exact",
@@ -457,15 +459,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -479,15 +481,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -551,10 +553,10 @@
           "sha256": "907dac264d4f514699e661a4bc2c97db4148ec444a481d6b04c7ae32591b14de"
         },
         "csb": "UIScript/vx_emoji_goose_sad.csb",
-        "csb_sha256": "f8c26100201b87f34a59edc1ae825ff63628bdf0f3fa0dbcf1564e09cf29cd4f",
+        "csb_sha256": "8ed481b8eb4c651e9b05ea5c0470c6be881f713d2db1a9a2cc978d8fea4f263d",
         "puppet": "vx_emoji_goose_sad",
         "puppet_uuid": "7f0fa288-3ace-45b5-8851-26fb6fe7ebd0",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "26adfdbf40b85240f391cb920181fac937bbeefc1145b9577079186185c6e8aa",
         "texture_sha256": "89366ec04f2abc40f043ef5bb6d247f037087c68eb36d9c9de6fc4fed550e238",
         "atlas_transform": "crop_to_logical",
@@ -563,15 +565,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -585,15 +587,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -634,7 +636,8 @@
           "quality": null,
           "compression_level": 4
         },
-        "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only."
+        "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only.",
+        "captured_with_csb_sha256": "f8c26100201b87f34a59edc1ae825ff63628bdf0f3fa0dbcf1564e09cf29cd4f"
       }
     },
     "107": {
@@ -660,7 +663,7 @@
         "csb_sha256": "5c503cfcc07748d11607bc2fe9482c965e6577ff058e0eff0df154f2da168629",
         "puppet": "vx_emoji_goose_fine",
         "puppet_uuid": "5217300a-90eb-491a-8636-78a4b7201e00",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "5f0bfa3151fc897b88d99dc5e8008a8fc9dadaf00d021c62a989fc356f3709f0",
         "texture_sha256": "fec20f573589a149e0f8058c0368039b3f2a2374cfab3a0d253d6360d556a9e9",
         "atlas_transform": "crop_to_logical",
@@ -669,15 +672,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -691,15 +694,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -766,7 +769,7 @@
         "csb_sha256": "b9a813a851f421261929084a8b50d90379d769b3d74e844ab53181216662425c",
         "puppet": "vx_emoji_goose_please",
         "puppet_uuid": "bdd89023-499e-409a-94f1-c69987171677",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "6c0573c88c4bcb08feafbcfa8e61dd5c43ba581b147bb6946b0768ed1fc6b814",
         "texture_sha256": "73e3986a6c50e4eab851a0c7723eac20438c60607719870bcea59c21e119826b",
         "atlas_transform": "crop_to_logical",
@@ -775,15 +778,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -797,15 +800,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -872,7 +875,7 @@
         "csb_sha256": "8e2e7380541248912f77467f57e7586cbbe9f2c98a3424021beca9a302abcd75",
         "puppet": "vx_emoji_goose_heart",
         "puppet_uuid": "b0a80d4c-acbf-4d25-a02c-51d5910ed2c9",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "8fe1146101b56a921935aed02caaf6f6393318987697d0f0fb0a7c67b9cbe78b",
         "texture_sha256": "a280ac4d121b6c71e1e79cb8374b6229aed50363a10966659a2eb51c6bfc16be",
         "atlas_transform": "exact",
@@ -881,15 +884,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -903,15 +906,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1353,7 +1356,7 @@
         "csb_sha256": "ff308bd694c8d4f5f3bbdc59b94f225571a2436e1fd3121fbe02f98b8b57f8ac",
         "puppet": "vx_talk_emotion_yanji_01",
         "puppet_uuid": "931a8084-1dd3-48f2-a83a-2c1652eb85d5",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "e7fdb13f1bac97a91aa1e33249acc95f04ec5adcbff798a83e3435d2f6df95e7",
         "texture_sha256": "39b0045f4985066f5c2d3a6a1e2efafe6ae218ac5dd54995e63e865ff20dc225",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1362,15 +1365,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1384,15 +1387,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1459,7 +1462,7 @@
         "csb_sha256": "9559352bca8a2a8b12a5866d7bff15625a38ee2e5a754b38c24642c28af56273",
         "puppet": "vx_talk_emotion_yanji_02",
         "puppet_uuid": "8f68ecf0-ca1e-45a6-ae13-26ef28cd3199",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "f69d2215f6ec976fff3f7a5a6c69d67c4f42660ad6aebc7e63ef079a17f2982c",
         "texture_sha256": "7ddce240eba8e7a54d797952c3764c5ee0de394b7deae1313777901f8050b531",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1468,15 +1471,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1490,15 +1493,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1565,7 +1568,7 @@
         "csb_sha256": "d8608af3a64a8ed1e61491ac07813b4c8fccf4acacb2d016fcaddcc7e3763793",
         "puppet": "vx_talk_emotion_yanji_03",
         "puppet_uuid": "4b3ece82-997f-4157-a5c3-a46768ad60f1",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "5fe55dcecfc06f625dfb46078cabf1a482f69dd632a4cccaa28e990459c58193",
         "texture_sha256": "b72cf035210f1f61ff039d68424c0b84b005d9b12d074a8278c5737af805da41",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1574,15 +1577,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1596,15 +1599,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1671,7 +1674,7 @@
         "csb_sha256": "3fe8fa2baabbf5c2bff5f5d846551043d13f2063f8dec0641c5350a794a729e4",
         "puppet": "vx_talk_emotion_yanji_04",
         "puppet_uuid": "ca095ffa-fa92-4a7d-b19e-8a2a0fd3f23e",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "8dd74e5acc3c39ec89006bb72e6cc6b75ca4c73f1c9a8822b39369de6fe2a9ca",
         "texture_sha256": "91123f9957a005c6f86c3a732b625d448989fe02d5c2df7e903d1f4b5dfc903d",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1680,15 +1683,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1702,15 +1705,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1777,7 +1780,7 @@
         "csb_sha256": "86428552cd252e1fc17d0915c898134751989c968c7db3d2d248ee5ad0312a29",
         "puppet": "vx_talk_emotion_yanji_05",
         "puppet_uuid": "268a8bdc-e494-4ef5-ab1a-bba4a03e4913",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "1279e593ab394770f6d7a463f06328f1b3b2e2eb5a1897da225b796035d74903",
         "texture_sha256": "14441641d2713312d2cd8c7bb4fa5a0f5792ee4c5446e5b4bb6770b91b549ebc",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1786,15 +1789,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1808,15 +1811,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1883,7 +1886,7 @@
         "csb_sha256": "fc0e937d81eb0339ad884795e58bfff724cd72e423849d16594d1d7eec231f65",
         "puppet": "vx_talk_emotion_yanji_06",
         "puppet_uuid": "48a0c1e4-9cdd-4b1c-b882-0afb8c1d8de5",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "33f65873e02ebe3b2ec475e00b0c736ebc9d3fb95e5034eaf2dd37e2dd42fa42",
         "texture_sha256": "20a57ae5868e301677d81f718e764d584eed6f0bd21bcec27cd72f07f26a722c",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1892,15 +1895,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1914,15 +1917,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -1989,7 +1992,7 @@
         "csb_sha256": "01de72780fc109975fc7d16494b5236b50dee22a1eb90725a54e1c33234000f0",
         "puppet": "vx_talk_emotion_yanji_07",
         "puppet_uuid": "84060a27-7c99-4454-9324-396fc42d4911",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "2ac0853d100f7b3e3e4a676aa44751e9d036198cdbef6704c915d938c65a08a5",
         "texture_sha256": "7240c6315430d2a86b50d2000aef365e77adc67730d61619ea162c4c42e7cdf8",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -1998,15 +2001,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2020,15 +2023,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2095,7 +2098,7 @@
         "csb_sha256": "bd38a37ad78d36ed77c295f1fcbdca0d7f1355ed22df354fe3693d1adfe18639",
         "puppet": "vx_talk_emotion_yanji_08",
         "puppet_uuid": "08760e55-c39e-4e41-9dbb-3ee6caf9955f",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "66b95fd43bbfbf9f8ab24617ed30da115eb61ad91882d6a57ccc8183451581e2",
         "texture_sha256": "5eccfc40829772e250c154d75be0b28afc324eb6e83339602d759c041fe29c9c",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -2104,15 +2107,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2126,15 +2129,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2201,7 +2204,7 @@
         "csb_sha256": "68dbb98df5542b3817be412664750228ad8750190cf56884e487388f7b7a6dcd",
         "puppet": "vx_talk_emotion_yanji_09",
         "puppet_uuid": "3c6df26b-5253-4c54-8a27-6b4c0b210cdb",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "57c8420f4699c596f233658e4e4e080d1cfae46f91c7c163c1304dbcbf04c706",
         "texture_sha256": "9c5275dbb5cc5f08e73509d81f15a9783e95b8f493146187ec1485aeed247794",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -2210,15 +2213,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2232,15 +2235,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2307,7 +2310,7 @@
         "csb_sha256": "77935ff6defd04062b6ab1f34c9f5e5a2055c90ca5ead094d0d73a271ad00ef8",
         "puppet": "vx_talk_emotion_yanji_10",
         "puppet_uuid": "fbc6320f-ef4e-4c4b-a25e-a2bf8a665fdd",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "a713dad70758f1fb93a00dad5dacf0f2fe46f7402d2d72a0be38b3cb218a755a",
         "texture_sha256": "44bab16caae96ba48abc823212d480d2c089d93f2ba5ed9a59b9f07fe8b26f39",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -2316,15 +2319,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2338,15 +2341,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2413,7 +2416,7 @@
         "csb_sha256": "57e73e4e024adfd484fd73921ccf12427a63093381973ad3f62c77a4bd259ed1",
         "puppet": "vx_talk_emotion_yanji_11",
         "puppet_uuid": "79d42cea-6b6b-4175-b840-acfd6fe65dff",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "7e703a8cc2f486b8c85cc905cb0b5d5f23b748be090f81e36d00e06fef0e6b34",
         "texture_sha256": "b8103aea53d23737c4db78278f59fbc0e112f82c7532527573f5b2221a8d272e",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -2422,15 +2425,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2444,15 +2447,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2519,7 +2522,7 @@
         "csb_sha256": "ead1df7bdec4edd601b90287a7e47caff8d178ca45dbf13ed3dbc06c3fad0fa6",
         "puppet": "vx_talk_emotion_yanji_12",
         "puppet_uuid": "c6431415-762b-41a7-b8d2-40fe9f8984e9",
-        "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+        "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
         "puppet_sha256": "9274cf1206a6064647530962dd1eb717257d120728ecc122bc66f9414da7eeae",
         "texture_sha256": "861b0efc37afe8545180929f44c033efbaf966be627b1f5b206dc8f2b3317e15",
         "atlas_transform": "normalized_rescale_to_logical",
@@ -2528,15 +2531,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2550,15 +2553,15 @@
           "sources": [
             {
               "path": "Resources.mpkinfo",
-              "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+              "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
             },
             {
               "path": "LocalData\\Patch\\LT1.mpkinfo",
-              "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+              "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
             },
             {
               "path": "LocalData\\Patch\\Patch.mpkdb",
-              "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+              "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
             }
           ],
           "lt_indexes": [
@@ -2601,6 +2604,21 @@
         },
         "note": "Original vx_loop, sampled at 30fps; GIF binary alpha. Single unmodified Spine layout only."
       }
+    },
+    "813": {
+      "id": 813,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Worryfree Go Master",
+      "group_id": 11,
+      "group_name": "Event",
+      "resource": "talk_emotion_yanji_zizouqi_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_813.png",
+      "image_sha256": "1aec7b8ede51c71d570a700500c2fd13b437472d93ab4022c681b4cd126a4330",
+      "preview": "art/topic_813.png",
+      "preview_sha256": "1aec7b8ede51c71d570a700500c2fd13b437472d93ab4022c681b4cd126a4330"
     },
     "901": {
       "id": 901,
@@ -2857,6 +2875,66 @@
       "preview": "art/topic_1006.png",
       "preview_sha256": "e845438fb231e329e6cc6e140ccc25fc033c635ae5161648c58f5a01c1b86e79"
     },
+    "1007": {
+      "id": 1007,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Otter Confusion",
+      "group_id": 10,
+      "group_name": "Mount",
+      "resource": "talk_emotion_shuita_yihuo_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1007.png",
+      "image_sha256": "d824d7047521bbe8563a4a68505891ad557de41dd5906f31b6c246a5ab84ebbd",
+      "preview": "art/topic_1007.png",
+      "preview_sha256": "d824d7047521bbe8563a4a68505891ad557de41dd5906f31b6c246a5ab84ebbd"
+    },
+    "1008": {
+      "id": 1008,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Otter Fury",
+      "group_id": 10,
+      "group_name": "Mount",
+      "resource": "talk_emotion_shuita_shengqi_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1008.png",
+      "image_sha256": "4d383e8661496e8e44da9df91a16f98ca722aa715d68447e80fda18c858263b2",
+      "preview": "art/topic_1008.png",
+      "preview_sha256": "4d383e8661496e8e44da9df91a16f98ca722aa715d68447e80fda18c858263b2"
+    },
+    "1009": {
+      "id": 1009,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Otterly Forlorn",
+      "group_id": 10,
+      "group_name": "Mount",
+      "resource": "talk_emotion_shuita_aonao_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1009.png",
+      "image_sha256": "a5955464704265ca15bba8dc99aebefb4e3d836ddfa5a8bbec2cc4a2434aef5f",
+      "preview": "art/topic_1009.png",
+      "preview_sha256": "a5955464704265ca15bba8dc99aebefb4e3d836ddfa5a8bbec2cc4a2434aef5f"
+    },
+    "1010": {
+      "id": 1010,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Otterly Devoted",
+      "group_id": 10,
+      "group_name": "Mount",
+      "resource": "talk_emotion_shuita_aixin_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1010.png",
+      "image_sha256": "7cc3dcb550f3ee85c6c0bd7ce07fb4ac665824864863a777b2a68f37be3eb49a",
+      "preview": "art/topic_1010.png",
+      "preview_sha256": "7cc3dcb550f3ee85c6c0bd7ce07fb4ac665824864863a777b2a68f37be3eb49a"
+    },
     "1101": {
       "id": 1101,
       "source_table": "chat_emotion_icon_lib",
@@ -2902,27 +2980,12 @@
       "preview": "art/topic_1103.png",
       "preview_sha256": "aa5e93ef47aaf59299d6adfe9866d236bd21b1ebf480339d24bc03a5b63665b6"
     },
-    "1104": {
-      "id": 1104,
-      "source_table": "chat_emotion_icon_lib",
-      "name": "Zongzi Trouble",
-      "group_id": 11,
-      "group_name": "Event",
-      "resource": "talk_emotion_duanwu_1_0_0_ui",
-      "effect": null,
-      "status": "static",
-      "declared_type": 1,
-      "image": "art/topic_1104.png",
-      "image_sha256": "7163f32887ddab9b725d313a7b493826c2767559b39203593e47c48781456ce5",
-      "preview": "art/topic_1104.png",
-      "preview_sha256": "7163f32887ddab9b725d313a7b493826c2767559b39203593e47c48781456ce5"
-    },
     "1201": {
       "id": 1201,
       "source_table": "chat_emotion_icon_lib",
       "name": "Huh?",
       "group_id": 12,
-      "group_name": "Emote: Gourmet Windtail",
+      "group_name": null,
       "resource": "talk_emotion_kfc_en_0_0_ui",
       "effect": null,
       "status": "static",
@@ -2937,7 +3000,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "What now...",
       "group_id": 12,
-      "group_name": "Emote: Gourmet Windtail",
+      "group_name": null,
       "resource": "talk_emotion_kfc_ganma_0_0_ui",
       "effect": null,
       "status": "static",
@@ -2952,7 +3015,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Shocked!",
       "group_id": 12,
-      "group_name": "Emote: Gourmet Windtail",
+      "group_name": null,
       "resource": "talk_emotion_kfc_jing_0_0_ui",
       "effect": null,
       "status": "static",
@@ -2967,7 +3030,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Love You",
       "group_id": 12,
-      "group_name": "Emote: Gourmet Windtail",
+      "group_name": null,
       "resource": "talk_emotion_kfc_aini_0_0_ui",
       "effect": null,
       "status": "static",
@@ -2982,7 +3045,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Dunno",
       "group_id": 12,
-      "group_name": "Emote: Gourmet Windtail",
+      "group_name": null,
       "resource": "talk_emotion_kfc_bujidao_0_0_ui",
       "effect": null,
       "status": "static",
@@ -2997,7 +3060,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "hopeful",
       "group_id": 12,
-      "group_name": "Emote: Gourmet Windtail",
+      "group_name": null,
       "resource": "talk_emotion_kfc_qidai_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3207,7 +3270,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "I Was Acting",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_xx_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3222,7 +3285,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "I Was Acting",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_xx_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3237,7 +3300,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "I Was Acting",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_xx_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3252,7 +3315,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Go On",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_qy_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3267,7 +3330,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Go On",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_qy_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3282,7 +3345,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Go On",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_qy_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3297,7 +3360,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Right Away",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_yws_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3312,7 +3375,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Right Away",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_yws_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3327,7 +3390,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Right Away",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_yws_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3342,7 +3405,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Pitiful",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wxh_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3357,7 +3420,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Pitiful",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wxh_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3372,7 +3435,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Pitiful",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wxh_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3387,7 +3450,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "What?",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_xsq_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3402,7 +3465,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "What?",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_xsq_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3417,7 +3480,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "What?",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_xsq_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3432,7 +3495,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Surrender to Justice",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ty_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3447,7 +3510,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Surrender to Justice",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ty_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3462,7 +3525,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Surrender to Justice",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ty_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3477,7 +3540,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Loving It",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_dz_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3492,7 +3555,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Loving It",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_dz_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3507,7 +3570,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Loving It",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_dz_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3522,7 +3585,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "I'm Taking You Down",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ry_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3537,7 +3600,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "I'm Taking You Down",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ry_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3552,7 +3615,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "I'm Taking You Down",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ry_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3567,7 +3630,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Wealth, Flow My Way!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_hcs_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3582,7 +3645,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Wealth, Flow My Way!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_hcs_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3597,7 +3660,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Wealth, Flow My Way!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_hcs_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3612,7 +3675,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Makes Perfect Sense",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_hb_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3627,7 +3690,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Makes Perfect Sense",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_hb_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3642,7 +3705,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Makes Perfect Sense",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_hb_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3657,7 +3720,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Frozen Solid",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ze_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3672,7 +3735,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Frozen Solid",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ze_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3687,7 +3750,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Frozen Solid",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ze_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3702,7 +3765,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Elder's Official Tablet",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_gx_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3717,7 +3780,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Elder's Official Tablet",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_gx_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3732,7 +3795,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Elder's Official Tablet",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_gx_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3747,7 +3810,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Funny or Not?",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wc_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3762,7 +3825,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Funny or Not?",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wc_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3777,7 +3840,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Funny or Not?",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wc_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3792,7 +3855,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Speechless",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_zgh_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3807,7 +3870,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Speechless",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_zgh_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3822,7 +3885,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Speechless",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_zgh_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3837,7 +3900,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Majestic",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_yzs_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3852,7 +3915,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Majestic",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_yzs_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3867,7 +3930,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Majestic",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_yzs_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3882,7 +3945,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Let's Play",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wmn_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3897,7 +3960,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Let's Play",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wmn_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3912,7 +3975,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Let's Play",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_wmn_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3927,7 +3990,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Bitter Wine",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_zws_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3942,7 +4005,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Bitter Wine",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_zws_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3957,7 +4020,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Bitter Wine",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_zws_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3972,7 +4035,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Scratching Head",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_dgr_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -3987,7 +4050,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Scratching Head",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_dgr_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4002,7 +4065,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Scratching Head",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_dgr_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4017,7 +4080,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Teaching a Lesson",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_q_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4032,7 +4095,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Teaching a Lesson",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_q_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4047,7 +4110,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Teaching a Lesson",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_q_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4062,7 +4125,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Heart You!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_p_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4077,7 +4140,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Heart You!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_p_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4092,7 +4155,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Heart You!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_p_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4102,57 +4165,12 @@
       "preview": "art/topic_1560.png",
       "preview_sha256": "5d98b540b0734944f85dba3bc301ebe01068704d41170d88b6379c0f7fa195e4"
     },
-    "1561": {
-      "id": 1561,
-      "source_table": "chat_emotion_icon_lib",
-      "name": "Fallen",
-      "group_id": 15,
-      "group_name": null,
-      "resource": "talk_emotion_liuyi_xh_3_0_0_ui",
-      "effect": null,
-      "status": "static",
-      "declared_type": 4,
-      "image": "art/topic_1561.png",
-      "image_sha256": "41179bf84dbfd58776b5dcfb6c928bea51908e1a25d5fc3ad77418b3db88a97b",
-      "preview": "art/topic_1561.png",
-      "preview_sha256": "41179bf84dbfd58776b5dcfb6c928bea51908e1a25d5fc3ad77418b3db88a97b"
-    },
-    "1562": {
-      "id": 1562,
-      "source_table": "chat_emotion_icon_lib",
-      "name": "Fallen",
-      "group_id": 15,
-      "group_name": null,
-      "resource": "talk_emotion_liuyi_xh_2_0_0_ui",
-      "effect": null,
-      "status": "static",
-      "declared_type": 1,
-      "image": "art/topic_1562.png",
-      "image_sha256": "df9b2abae9e21a477d6406bb593db443b5deea57c4a4f79fa8ddf8c878253fd1",
-      "preview": "art/topic_1562.png",
-      "preview_sha256": "df9b2abae9e21a477d6406bb593db443b5deea57c4a4f79fa8ddf8c878253fd1"
-    },
-    "1563": {
-      "id": 1563,
-      "source_table": "chat_emotion_icon_lib",
-      "name": "Fallen",
-      "group_id": 15,
-      "group_name": null,
-      "resource": "talk_emotion_liuyi_xh_1_0_0_ui",
-      "effect": null,
-      "status": "static",
-      "declared_type": 1,
-      "image": "art/topic_1563.png",
-      "image_sha256": "684339eb0af67513017d142f27b7d74107ea75b36edd75f42bf9fc5b77853407",
-      "preview": "art/topic_1563.png",
-      "preview_sha256": "684339eb0af67513017d142f27b7d74107ea75b36edd75f42bf9fc5b77853407"
-    },
     "1564": {
       "id": 1564,
       "source_table": "chat_emotion_icon_lib",
       "name": "Be Good",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_jn_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4167,7 +4185,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Be Good",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_jn_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4182,7 +4200,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Be Good",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_jn_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4195,9 +4213,9 @@
     "1567": {
       "id": 1567,
       "source_table": "chat_emotion_icon_lib",
-      "name": "不建议作为术语",
+      "name": "Punch",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_df_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4210,9 +4228,9 @@
     "1568": {
       "id": 1568,
       "source_table": "chat_emotion_icon_lib",
-      "name": "不建议作为术语",
+      "name": "Punch",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_df_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4225,9 +4243,9 @@
     "1569": {
       "id": 1569,
       "source_table": "chat_emotion_icon_lib",
-      "name": "不建议作为术语",
+      "name": "Punch",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_df_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4242,7 +4260,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Cheers!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ph_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4257,7 +4275,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Cheers!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ph_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4272,7 +4290,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Cheers!",
       "group_id": 15,
-      "group_name": null,
+      "group_name": "Bubble Party - Boss",
       "resource": "talk_emotion_liuyi_ph_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4287,7 +4305,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "The Two of Us",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_wmwp_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4302,7 +4320,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "The Two of Us",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_wmwp_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4317,7 +4335,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "The Two of Us",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_wmwp_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4332,7 +4350,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Petting",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_tq_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4347,7 +4365,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Petting",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_tq_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4362,7 +4380,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Petting",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_tq_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4377,7 +4395,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Plucking Strings",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_ly_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4392,7 +4410,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Plucking Strings",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_ly_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4407,7 +4425,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Plucking Strings",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_ly_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4422,7 +4440,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Gulp Gulp Gulp",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_kl_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4437,7 +4455,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Gulp Gulp Gulp",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_kl_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4452,7 +4470,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Gulp Gulp Gulp",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_kl_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4467,7 +4485,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Take medicine",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_qx_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4482,7 +4500,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Take medicine",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_qx_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4497,7 +4515,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Take medicine",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_qx_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4512,7 +4530,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Secretly Observing",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_sgt_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4527,7 +4545,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Secretly Observing",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_sgt_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4542,7 +4560,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Secretly Observing",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_sgt_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4557,7 +4575,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Exam God",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_wjg_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4572,7 +4590,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Exam God",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_wjg_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4587,7 +4605,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Exam God",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_wjg_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4602,7 +4620,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Gunny Sack",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_jlm_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4617,7 +4635,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Gunny Sack",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_jlm_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4632,7 +4650,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Gunny Sack",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_jlm_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4647,7 +4665,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Critique",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_zhy_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4662,7 +4680,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Critique",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_zhy_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4677,7 +4695,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Critique",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_zhy_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4692,7 +4710,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Giving Pointers",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_msd_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4707,7 +4725,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Giving Pointers",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_msd_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4722,7 +4740,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Giving Pointers",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_msd_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4737,7 +4755,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Divine Foresight",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_gy_3_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4752,7 +4770,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Divine Foresight",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_gy_2_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4767,7 +4785,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Divine Foresight",
       "group_id": 16,
-      "group_name": null,
+      "group_name": "Bubble Party - Sect",
       "resource": "talk_emotion_liuyi_gy_1_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4782,7 +4800,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Express Gratitude",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_ganxie_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4797,7 +4815,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Thinking",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_sisuo_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4812,7 +4830,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "anger",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_shengqi_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4827,7 +4845,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Dizziness",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_xuanyun_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4842,7 +4860,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Question",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_yihuo_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4857,7 +4875,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "On Edge",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_jinzhang_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4872,7 +4890,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Happy",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_xingfen_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4887,7 +4905,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Got It",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_shoudao_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4902,7 +4920,7 @@
       "source_table": "chat_emotion_icon_lib",
       "name": "Bored",
       "group_id": 17,
-      "group_name": "Emote: Cutie Clash",
+      "group_name": null,
       "resource": "chongwu_emoji_img_shuimian_0_0_ui",
       "effect": null,
       "status": "static",
@@ -4911,6 +4929,141 @@
       "image_sha256": "9d0948e0786916836f48910f8cc8b93c9d4ecb3380f0c3a9fcec380c2cca8c5e",
       "preview": "art/topic_1709.png",
       "preview_sha256": "9d0948e0786916836f48910f8cc8b93c9d4ecb3380f0c3a9fcec380c2cca8c5e"
+    },
+    "1901": {
+      "id": 1901,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Thanks",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_ganxie_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1901.png",
+      "image_sha256": "aacd4b6713409494073585afbcc81badeb707ff3c7e9cc886ff159f9551bfaf6",
+      "preview": "art/topic_1901.png",
+      "preview_sha256": "aacd4b6713409494073585afbcc81badeb707ff3c7e9cc886ff159f9551bfaf6"
+    },
+    "1902": {
+      "id": 1902,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Thinking",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_sisuo_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1902.png",
+      "image_sha256": "cc2d55a1c9b83bf432b1fb3e3c5c5d94e4dcba509b97b23d9ec4bccc2bd41d97",
+      "preview": "art/topic_1902.png",
+      "preview_sha256": "cc2d55a1c9b83bf432b1fb3e3c5c5d94e4dcba509b97b23d9ec4bccc2bd41d97"
+    },
+    "1903": {
+      "id": 1903,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "anger",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_shengqi_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1903.png",
+      "image_sha256": "719976e0ad761bf4d81dcc78ac67d6bbd5d0fbc5b158cc5c0d134cf51502089a",
+      "preview": "art/topic_1903.png",
+      "preview_sha256": "719976e0ad761bf4d81dcc78ac67d6bbd5d0fbc5b158cc5c0d134cf51502089a"
+    },
+    "1904": {
+      "id": 1904,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Dizziness",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_xuanyun_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1904.png",
+      "image_sha256": "dd826a1afb3761c0d7ef25eb7ae78cf735a670628e479bb03c1e577cfa498861",
+      "preview": "art/topic_1904.png",
+      "preview_sha256": "dd826a1afb3761c0d7ef25eb7ae78cf735a670628e479bb03c1e577cfa498861"
+    },
+    "1905": {
+      "id": 1905,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Question",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_yihuo_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1905.png",
+      "image_sha256": "d30a993114926dbad53786fc0e4938aa673bd451f8cb9806a66cb76b868cb540",
+      "preview": "art/topic_1905.png",
+      "preview_sha256": "d30a993114926dbad53786fc0e4938aa673bd451f8cb9806a66cb76b868cb540"
+    },
+    "1906": {
+      "id": 1906,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "On Edge",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_jinzhang_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1906.png",
+      "image_sha256": "59d246cecf2c055453ed13498947d7b04256df75453357d5f6a016bef6235c55",
+      "preview": "art/topic_1906.png",
+      "preview_sha256": "59d246cecf2c055453ed13498947d7b04256df75453357d5f6a016bef6235c55"
+    },
+    "1907": {
+      "id": 1907,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Happy",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_xingfen_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1907.png",
+      "image_sha256": "0870790764f993474117e951c069756bd9baee05d34135981ac7de8471cb36e5",
+      "preview": "art/topic_1907.png",
+      "preview_sha256": "0870790764f993474117e951c069756bd9baee05d34135981ac7de8471cb36e5"
+    },
+    "1908": {
+      "id": 1908,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Got It",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_shoudao_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1908.png",
+      "image_sha256": "5b089c2861d43a54407cbc7d8eef7e9e400722cc43cff0961dd3768451541fff",
+      "preview": "art/topic_1908.png",
+      "preview_sha256": "5b089c2861d43a54407cbc7d8eef7e9e400722cc43cff0961dd3768451541fff"
+    },
+    "1909": {
+      "id": 1909,
+      "source_table": "chat_emotion_icon_lib",
+      "name": "Bored",
+      "group_id": 19,
+      "group_name": null,
+      "resource": "chongwu_dae_emoji_img_shuimian_0_0_ui",
+      "effect": null,
+      "status": "static",
+      "declared_type": 1,
+      "image": "art/topic_1909.png",
+      "image_sha256": "cb98ef1d2dc91e25d25bbc868ecfe0754296c9610e32ed9cb5747ab981b39e14",
+      "preview": "art/topic_1909.png",
+      "preview_sha256": "cb98ef1d2dc91e25d25bbc868ecfe0754296c9610e32ed9cb5747ab981b39e14"
     }
   },
   "inline_entries": {
@@ -6189,71 +6342,320 @@
     "topics": {
       "table": "chat_emotion_icon_lib",
       "archive": "index1",
-      "frame": 8772,
-      "records": 197,
+      "frame": 3205,
+      "records": 210,
       "pages": 1,
-      "manifest_slot": 4451,
-      "record_hex": "c50000000100000001004422e9030b056802562100000000fb17000000040000",
-      "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
-      "decoded_primary_records": 200,
-      "occupied_counts": [
-        200
+      "manifest_slot": 4771,
+      "record_hex": "d2000000010000000100850cffffffff6802562100000000b619000000040000",
+      "manifest_version": 2,
+      "supplemental_pages": [
+        {
+          "archive": "index1001",
+          "frame": 928
+        }
       ],
-      "index_sha256": "94945b5353fb28f8342e95c80d9dde825f685abb38276003cee8e850ca44856d",
-      "count_note": "Primary occupied slots and every row identity verified; MANIFEST record count is advisory, not a truncation limit."
+      "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6",
+      "coverage": {
+        "binding": {
+          "table": "chat_emotion_icon_lib",
+          "archive": "index1",
+          "frame": 3205,
+          "records": 210,
+          "pages": 1,
+          "manifest_slot": 4771,
+          "record_hex": "d2000000010000000100850cffffffff6802562100000000b619000000040000",
+          "manifest_version": 2,
+          "supplemental_pages": [
+            {
+              "archive": "index1001",
+              "frame": 928
+            }
+          ],
+          "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6"
+        },
+        "fields": [
+          "billboard_emoji_file_name",
+          "emoji_file_name",
+          "emoji_group",
+          "emoji_name",
+          "emoji_rank",
+          "emoji_type",
+          "id",
+          "billboard_text_file_name",
+          "billboard_pos",
+          "billboard_scale",
+          "billboard_vx_file_name",
+          "vx_file_name",
+          "prop_unlock",
+          "unlock_text",
+          "emoji_sub_group",
+          "emoji_sub_group_name",
+          "emoji_sub_rank",
+          "is_liuyi_emoji",
+          "show_start_time"
+        ],
+        "files": {
+          "index1": {
+            "layer": "base",
+            "sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
+          },
+          "index1001": {
+            "layer": "patch",
+            "sha256": "39ffd5e1d449c61213e4d25769ebeeaf0883ea089bee303e3a3f5f94def69e70"
+          },
+          "data1": {
+            "layer": "base",
+            "sha256": "7397ad836755afee81e4f161b80329b5c3b444b820010d27ecb99e6778dff3b2"
+          },
+          "data1004": {
+            "layer": "base",
+            "sha256": "2485af1ae3d902287ab50d7a84ad9f1bd95826a3816fdb31a5050b38d842cc0e"
+          }
+        },
+        "pages": [
+          {
+            "page": 3206,
+            "archive": "index1",
+            "occupied": 211,
+            "capacity": 255,
+            "unused_controls": {
+              "0x80": 44
+            },
+            "sha256": "fee859bdc71ef0a64dd07d166dfdc4260a9201eef2a0811150c55fc8ead86d3c"
+          },
+          {
+            "page": 928,
+            "archive": "index1001",
+            "occupied": 103,
+            "capacity": 127,
+            "unused_controls": {
+              "0x80": 24
+            },
+            "sha256": "de3c30bebaf43ea05bbafe954e3aac386b39a4f51969d3d3af880323d19c18bd"
+          }
+        ],
+        "decoded_primary_rows": 108,
+        "decoded_supplemental_rows": 102,
+        "declared_minus_occupied": -1,
+        "supplemental_tombstones": 1,
+        "effective_row_count": 210
+      }
     },
     "inline": {
       "table": "chat_emotion_frame_data",
       "archive": "index1",
-      "frame": 8765,
+      "frame": 3198,
       "records": 55,
       "pages": 1,
-      "manifest_slot": 4447,
-      "record_hex": "370000000100000001003d22ffffffff720d7dac00000000f717000000040000",
-      "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
-      "decoded_primary_records": 55,
-      "occupied_counts": [
-        55
-      ],
-      "index_sha256": "94945b5353fb28f8342e95c80d9dde825f685abb38276003cee8e850ca44856d",
-      "count_note": "Primary occupied slots and every row identity verified; MANIFEST record count is advisory, not a truncation limit."
+      "manifest_slot": 4767,
+      "record_hex": "370000000100000001007e0cffffffff720d7dac00000000b219000000040000",
+      "manifest_version": 2,
+      "supplemental_pages": [],
+      "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6",
+      "coverage": {
+        "binding": {
+          "table": "chat_emotion_frame_data",
+          "archive": "index1",
+          "frame": 3198,
+          "records": 55,
+          "pages": 1,
+          "manifest_slot": 4767,
+          "record_hex": "370000000100000001007e0cffffffff720d7dac00000000b219000000040000",
+          "manifest_version": 2,
+          "supplemental_pages": [],
+          "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6"
+        },
+        "fields": [
+          "desc",
+          "frame_num",
+          "group",
+          "is_banned",
+          "no",
+          "show_frame"
+        ],
+        "files": {
+          "index1": {
+            "layer": "base",
+            "sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
+          },
+          "data1": {
+            "layer": "base",
+            "sha256": "7397ad836755afee81e4f161b80329b5c3b444b820010d27ecb99e6778dff3b2"
+          }
+        },
+        "pages": [
+          {
+            "page": 3199,
+            "archive": "index1",
+            "occupied": 55,
+            "capacity": 63,
+            "unused_controls": {
+              "0x80": 8
+            },
+            "sha256": "f1f88846ea16c4809a18ffa67a09c2081497b1167a16a59c90a192f4617756dd"
+          }
+        ],
+        "decoded_primary_rows": 55,
+        "decoded_supplemental_rows": 0,
+        "declared_minus_occupied": 0,
+        "supplemental_tombstones": 0,
+        "effective_row_count": 55
+      }
     },
     "description_index": {
       "table": "chat_emotion_frame_desc",
       "archive": "index1",
-      "frame": 8767,
+      "frame": 3200,
       "records": 55,
       "pages": 1,
-      "manifest_slot": 4448,
-      "record_hex": "370000000100000001003f22ffffffff58c75e9a00000000f817000000040000",
-      "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
-      "decoded_primary_records": 55,
-      "occupied_counts": [
-        55
-      ],
-      "index_sha256": "94945b5353fb28f8342e95c80d9dde825f685abb38276003cee8e850ca44856d",
-      "count_note": "Primary occupied slots and every row identity verified; MANIFEST record count is advisory, not a truncation limit."
+      "manifest_slot": 4768,
+      "record_hex": "37000000010000000100800cffffffff58c75e9a00000000b319000000040000",
+      "manifest_version": 2,
+      "supplemental_pages": [],
+      "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6",
+      "coverage": {
+        "binding": {
+          "table": "chat_emotion_frame_desc",
+          "archive": "index1",
+          "frame": 3200,
+          "records": 55,
+          "pages": 1,
+          "manifest_slot": 4768,
+          "record_hex": "37000000010000000100800cffffffff58c75e9a00000000b319000000040000",
+          "manifest_version": 2,
+          "supplemental_pages": [],
+          "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6"
+        },
+        "fields": [
+          "desc",
+          "frame_num",
+          "group",
+          "is_banned",
+          "no",
+          "show_frame"
+        ],
+        "files": {
+          "index1": {
+            "layer": "base",
+            "sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
+          },
+          "data1": {
+            "layer": "base",
+            "sha256": "7397ad836755afee81e4f161b80329b5c3b444b820010d27ecb99e6778dff3b2"
+          }
+        },
+        "pages": [
+          {
+            "page": 3201,
+            "archive": "index1",
+            "occupied": 55,
+            "capacity": 63,
+            "unused_controls": {
+              "0x80": 8
+            },
+            "sha256": "65b743a1802647335774ae6878b09ba672bfbefd2c988583014cee310119b434"
+          }
+        ],
+        "decoded_primary_rows": 55,
+        "decoded_supplemental_rows": 0,
+        "declared_minus_occupied": 0,
+        "supplemental_tombstones": 0,
+        "effective_row_count": 55
+      }
     },
     "groups": {
       "table": "chat_emotion_group",
       "archive": "index1",
-      "frame": 8769,
-      "records": 15,
+      "frame": 3202,
+      "records": 13,
       "pages": 1,
-      "manifest_slot": 4449,
-      "record_hex": "0f0000000100000001004122ffffffff0fa254bc00000000f917000000040000",
-      "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
-      "decoded_primary_records": 13,
-      "occupied_counts": [
-        13
+      "manifest_slot": 4769,
+      "record_hex": "0d000000010000000100820cffffffff0fa254bc00000000b419000000040000",
+      "manifest_version": 2,
+      "supplemental_pages": [
+        {
+          "archive": "index1001",
+          "frame": 926
+        }
       ],
-      "index_sha256": "94945b5353fb28f8342e95c80d9dde825f685abb38276003cee8e850ca44856d",
-      "count_note": "Primary occupied slots and every row identity verified; MANIFEST record count is advisory, not a truncation limit."
+      "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6",
+      "coverage": {
+        "binding": {
+          "table": "chat_emotion_group",
+          "archive": "index1",
+          "frame": 3202,
+          "records": 13,
+          "pages": 1,
+          "manifest_slot": 4769,
+          "record_hex": "0d000000010000000100820cffffffff0fa254bc00000000b419000000040000",
+          "manifest_version": 2,
+          "supplemental_pages": [
+            {
+              "archive": "index1001",
+              "frame": 926
+            }
+          ],
+          "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6"
+        },
+        "fields": [
+          "emoji_file_name",
+          "group_no",
+          "icon",
+          "if_change_visible",
+          "name",
+          "rank",
+          "type",
+          "prop_unlock",
+          "unlock_text",
+          "show_start_time"
+        ],
+        "files": {
+          "index1": {
+            "layer": "base",
+            "sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
+          },
+          "index1001": {
+            "layer": "patch",
+            "sha256": "39ffd5e1d449c61213e4d25769ebeeaf0883ea089bee303e3a3f5f94def69e70"
+          },
+          "data1": {
+            "layer": "base",
+            "sha256": "7397ad836755afee81e4f161b80329b5c3b444b820010d27ecb99e6778dff3b2"
+          }
+        },
+        "pages": [
+          {
+            "page": 3203,
+            "archive": "index1",
+            "occupied": 17,
+            "capacity": 31,
+            "unused_controls": {
+              "0x80": 14
+            },
+            "sha256": "92e55300f65a57166b5df7f1e755a66ab35120f7f057b713d408199d4b6cbcb5"
+          },
+          {
+            "page": 926,
+            "archive": "index1001",
+            "occupied": 4,
+            "capacity": 7,
+            "unused_controls": {
+              "0x80": 3
+            },
+            "sha256": "a47ac95c4e17294fd43a8c5e724ce3ffd30324af0827a33f3f426ba930c59530"
+          }
+        ],
+        "decoded_primary_rows": 13,
+        "decoded_supplemental_rows": 0,
+        "declared_minus_occupied": -4,
+        "supplemental_tombstones": 4,
+        "effective_row_count": 13
+      }
     },
     "lua": [
       {
         "source": "hexm/common/consts/chat_consts.lua",
-        "sha256": "7f6351ff8a14ba720acff24393a7cddf7ba21a40a3c9908965d66fea5dcc17ba",
+        "sha256": "e3a7afb2f5f4f3787a7b424e95ca492d0d530d3e44b2441333ec468375c1c9a3",
         "required_constants": [
           "MSG_EMOTION",
           "msg_emotion"
@@ -6261,7 +6663,7 @@
       },
       {
         "source": "hexm/client/ui/windows/chat/chat_content/msg_style_config.lua",
-        "sha256": "bbe2a7e46bddf6b73c85d4a4433cf4cf8f22c8e00f3bfe9b7325257b9b613cac",
+        "sha256": "25d59257a3bdf5ca3ba8a23885a4563c3e6fd1e6ef8b2c14f9499a8fde18dfa2",
         "required_constants": [
           "MSG_EMOTION",
           "pic_style"
@@ -6269,7 +6671,7 @@
       },
       {
         "source": "hexm/client/ui/windows/chat/chat_window_events.lua",
-        "sha256": "2544190692fedc4ec5c8f48c69b41d0f1c63440dd95d0a59bab5841b90ca54d9",
+        "sha256": "fdbcf9985f038ef204fdcdd160adbf4df6b45c0cbfc4c2eca66bd681cc4090eb",
         "required_constants": [
           "1",
           "2",
@@ -6279,7 +6681,7 @@
       },
       {
         "source": "hexm/client/ui/windows/chat/chat_content/msg_components/pic.lua",
-        "sha256": "c1457e30e3c328e8b1a0e80e0b862a4604e3bf42819028f11e45c1414b4f03de",
+        "sha256": "14d99307d79d80275764cedc395e871dc2904eeb877d81d38938dba91090cf9d",
         "required_constants": [
           "chat_emotion_icon_lib",
           "emoji_file_name",
@@ -6308,7 +6710,7 @@
       },
       {
         "source": "hexm/client/ui/manager/cocos.lua",
-        "sha256": "a3a1aa16ecb2a7f2a1fd28649ed03db38351b6ac0d974e1f906636ff1649d7ba",
+        "sha256": "9ccac17d1c16f265bcf16ca6bdc937a48033ad1f317fd10a311ae77d6b3b331d",
         "required_constants": [
           "UIScript/plist/%s",
           "addSpriteFramesWithFiles",
@@ -6325,7 +6727,7 @@
       },
       {
         "source": "hexm/common/misc/chat_misc.lua",
-        "sha256": "0679a2c06e15db45e036ab89b3f00ac3eba47eb343dfbbc7135a32e00c763b50",
+        "sha256": "51a6e86c3ff74738b242abb7432e7d9234a03a7104745a89ec77bb9360de9f8f",
         "required_constants": [
           "%[#(%d+)%]",
           "chat_emotion_frame_data",
@@ -6344,21 +6746,21 @@
         ]
       }
     ],
-    "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+    "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
     "physical_lookup": {
       "scope": "base+LT+patch",
       "sources": [
         {
           "path": "Resources.mpkinfo",
-          "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+          "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
         },
         {
           "path": "LocalData\\Patch\\LT1.mpkinfo",
-          "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+          "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
         },
         {
           "path": "LocalData\\Patch\\Patch.mpkdb",
-          "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+          "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
         }
       ],
       "lt_indexes": [
@@ -6371,28 +6773,29 @@
       "table": {
         "table": "all_png_data",
         "archive": "index1",
-        "frame": 1926,
+        "frame": 924,
         "records": 1,
         "pages": 1,
-        "manifest_slot": 1540,
-        "record_hex": "010000000100000001008607ffffffff460f741600000000a506000000040000",
-        "manifest_sha256": "c344cbe35259f0b8e4d7881f6025b022653b3fd7896563ef97fd9d630ad78596",
-        "index_sha256": "94945b5353fb28f8342e95c80d9dde825f685abb38276003cee8e850ca44856d"
+        "manifest_slot": 1671,
+        "record_hex": "010000000100000001009c03ffffffff460f7416000000003e07000000040000",
+        "manifest_version": 2,
+        "manifest_sha256": "d6ea1c0e19c722fec9db87d6f1a933d3d263d9337fea4538ef7e05158ff0822c",
+        "index_sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
       },
       "layers": {
         "scope": "base+LT+patch",
         "sources": [
           {
             "path": "Resources.mpkinfo",
-            "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+            "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
           },
           {
             "path": "LocalData\\Patch\\LT1.mpkinfo",
-            "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+            "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
           },
           {
             "path": "LocalData\\Patch\\Patch.mpkdb",
-            "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+            "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
           }
         ],
         "lt_indexes": [
@@ -6426,21 +6829,21 @@
           }
         }
       },
-      "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+      "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
       "physical_lookup": {
         "scope": "base+LT+patch",
         "sources": [
           {
             "path": "Resources.mpkinfo",
-            "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+            "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
           },
           {
             "path": "LocalData\\Patch\\LT1.mpkinfo",
-            "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+            "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
           },
           {
             "path": "LocalData\\Patch\\Patch.mpkdb",
-            "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+            "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
           }
         ],
         "lt_indexes": [

@@ -7,9 +7,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fa0b0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007b15f800f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602010": {
@@ -18,9 +20,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500030cca05ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020085150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103011": {
@@ -29,9 +33,24 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f90b0000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007a15f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "1010901": {
+      "name": "Vernal Umbrella: Shock",
+      "path_id": 3,
+      "icon_key": "path_3",
+      "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006e15b501da00",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901012": {
@@ -40,9 +59,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500110c0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009215f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "208015": {
@@ -51,9 +72,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ec0bed01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006c150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103031": {
@@ -62,9 +85,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fa0bee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007b15ef01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703011": {
@@ -73,42 +98,50 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000c0c0000eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008d15f600f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102024": {
-      "name": "Nameless Spear - Radiance",
+      "name": "Nameless Spear: Radiance",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00013080000e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005b150000f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204011": {
-      "name": "Thundercry Blade - Valor",
+      "name": "Thundercry Blade: Valor",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001608dc03ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020060150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206032": {
-      "name": "Everspring Umbrella - Edge",
+      "name": "Everspring Umbrella: Edge",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001b08b505e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006615e601f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102025": {
@@ -117,9 +150,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500db0bca03e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005b15f300f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202010": {
@@ -128,9 +163,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f20b4c00e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020073150a01f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301032": {
@@ -139,9 +176,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f50bc405ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020077150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401032": {
@@ -150,9 +189,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fc0bde03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007d15e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501031": {
@@ -161,9 +202,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500000cee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008115f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701030": {
@@ -172,9 +215,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500090c0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008a15f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703": {
@@ -183,9 +228,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000e080004ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020056150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602011": {
@@ -194,9 +241,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500040c0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008515f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201010": {
@@ -205,9 +254,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10bb0054c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007215cc032600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201012": {
@@ -216,9 +267,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10b48064c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "0200731526002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301040": {
@@ -227,9 +280,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f60b0000ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007715f600f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401031": {
@@ -238,9 +293,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fc0bef01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007d15f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204024": {
@@ -249,9 +306,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00018080000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006115e502f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603031": {
@@ -260,9 +319,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500070ce701e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008815e901f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301030": {
@@ -271,9 +332,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f50bec01ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007615ec01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20902": {
@@ -282,20 +345,24 @@
       "icon_key": "path_14",
       "icon_sha256": "c60b8855414512354cb3bcd3e36aefc99e8ac7ba8c8882fd751c9819b4b6997f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500d70bee01f201"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020057150000f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101012": {
-      "name": "Strategic Sword - Edge",
+      "name": "Strategic Sword: Edge",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001008cd03e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020058150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202011": {
@@ -304,20 +371,37 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f20b3202e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007315fd01f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206012": {
-      "name": "Vernal Umbrella - Edge",
+      "name": "Vernal Umbrella: Edge",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001908c605ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020064150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "1010601": {
+      "name": "Thundercry Blade: Fortitude",
+      "path_id": 7,
+      "icon_key": "path_7",
+      "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006e150000d900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101012": {
@@ -326,20 +410,24 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ee0be701e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006f15e801f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102021": {
-      "name": "Nameless Spear - Valor",
+      "name": "Nameless Spear: Valor",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001208c502e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a158a01f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901": {
@@ -348,9 +436,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000f081a02f001"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020056151a02f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702032": {
@@ -359,9 +449,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000b0cd103e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008c15de02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601030": {
@@ -370,9 +462,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500030c0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008415f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101": {
@@ -381,20 +475,24 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00008084005f001"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02004f159301f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "201034": {
-      "name": "Stormbreaker Spear - Radiance",
+      "name": "Stormbreaker Spear: Radiance",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00016080000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005f15f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701031": {
@@ -403,9 +501,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500090cea01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008a15ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204010": {
@@ -414,9 +514,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001608ee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005f15e602f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206015": {
@@ -425,42 +527,50 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e40bc705ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006415ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "209015": {
-      "name": "Heavenwill Gauntlet: EX",
+      "name": "Heavenwill Gauntlets: EX",
       "path_id": 12,
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ed0bd403ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006d15f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207024": {
-      "name": "Unfettered Rope Dart - Radiance",
+      "name": "Unfettered Rope Dart: Radiance",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001e080000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006915f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103022": {
-      "name": "Inkwell Fan - Edge",
+      "name": "Inkwell Fan: Edge",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001408b905e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005d15f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302032": {
@@ -469,9 +579,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f80bd003e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007915dc02f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501010": {
@@ -480,9 +592,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fe0bcd05ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020080150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702011": {
@@ -491,9 +605,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000a0c0000e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008b15f400f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901020": {
@@ -502,9 +618,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500110cea01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009215ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101015": {
@@ -513,9 +631,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500d80bb505e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005815e801f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204015": {
@@ -524,9 +644,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e10b0000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006015e502f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "209014": {
@@ -535,9 +657,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00021080000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006d150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401030": {
@@ -546,9 +670,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fc0b0000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007d15f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207035": {
@@ -557,9 +683,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500eb0b0000eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006a15e102f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102": {
@@ -568,9 +696,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00009080000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02004f158b02f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207031": {
@@ -579,9 +709,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001e08d103e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006a150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301012": {
@@ -590,9 +722,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f40bd803ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007515df02f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103010": {
@@ -601,20 +735,24 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f80bb805ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007a150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102020": {
-      "name": "Nameless Spear - Common",
+      "name": "Nameless Spear: Common",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001208e100e401"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a159800f200",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602": {
@@ -623,9 +761,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000d081204f001"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020055150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20304": {
@@ -634,31 +774,37 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500d30bf101f201"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020053150000f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101020": {
-      "name": "Nameless Sword - Common",
+      "name": "Nameless Sword: Common",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00011080000e401"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005815dc02f200",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204014": {
-      "name": "Thundercry Blade - Radiance",
+      "name": "Thundercry Blade: Radiance",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00017080000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006015ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207015": {
@@ -667,9 +813,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e80bd203ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006815f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207030": {
@@ -678,9 +826,24 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001e08e801e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006915dd02f500",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "1010602": {
+      "name": "Phalanxbane Blade: Pierce",
+      "path_id": 2,
+      "icon_key": "path_2",
+      "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006e15d900dc00",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103032": {
@@ -689,9 +852,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fa0bdc03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007b15e602f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402030": {
@@ -700,9 +865,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fe0b0000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007f15f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501032": {
@@ -711,20 +878,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500000cdc03ee01"
-      }
-    },
-    "20703010": {
-      "name": "Skygrasp Rope Dart: Edge - Execute",
-      "path_id": 12,
-      "icon_key": "path_12",
-      "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
-      "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000b0cba05eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008115e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103021": {
@@ -733,31 +891,50 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f90bcd05ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007b150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "20703010": {
+      "name": "Skygrasp Rope Dart: Edge - Execute",
+      "path_id": 12,
+      "icon_key": "path_12",
+      "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008d150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "201031": {
-      "name": "Stormbreaker Spear - Valor",
+      "name": "Stormbreaker Spear: Valor",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001508d403ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005e15df02f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103020": {
-      "name": "Inkwell Fan - Common",
+      "name": "Inkwell Fan: Common",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001408eb01e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005c15e202f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "208014": {
@@ -766,9 +943,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00020080000ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006b15e102f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401012": {
@@ -777,9 +956,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fb0bef01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007c15f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202012": {
@@ -788,9 +969,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f20b1804e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007315f002f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301020": {
@@ -799,9 +982,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f40bc405ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020076150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103015": {
@@ -810,9 +995,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500dc0bc105ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005c15ec01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801021": {
@@ -821,9 +1008,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000f0cee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009015ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402010": {
@@ -832,9 +1021,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fc0bcd05ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007e150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901011": {
@@ -843,31 +1034,50 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500100cbc05ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020092150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "1010902": {
+      "name": "Everspring Umbrella: Roam",
+      "path_id": 10,
+      "icon_key": "path_10",
+      "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006e158f02d700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103012": {
-      "name": "Panacea Fan - Edge",
+      "name": "Panacea Fan: Edge",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001308bb05eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005c150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102011": {
-      "name": "Heavenquaker Spear - Valor",
+      "name": "Heavenquaker Spear: Valor",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d000120800004b00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a1500002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "21001": {
@@ -876,9 +1086,11 @@
       "icon_key": "path_13",
       "icon_sha256": "2cada8fbb7aeb4fef37153e66a07bbbeb589f30f349a5419828e66b9dee3bb81",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000f083504ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020057150f01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204025": {
@@ -887,20 +1099,24 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e20bee01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020062150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206011": {
-      "name": "Vernal Umbrella - Valor",
+      "name": "Vernal Umbrella: Valor",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001908d903ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006315e502f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302021": {
@@ -909,9 +1125,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f70bb805e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020079150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202021": {
@@ -920,9 +1138,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f30b0000e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007415f300f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703041": {
@@ -931,9 +1151,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000e0c0000ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008f15f600f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201020": {
@@ -942,9 +1164,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10b94064c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020073154c002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401020": {
@@ -953,9 +1177,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fb0bde03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007c15e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603011": {
@@ -964,9 +1190,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500060c0000e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008715f400f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "208011": {
@@ -975,9 +1203,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001f08d503ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006b15f500f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402021": {
@@ -986,20 +1216,24 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fd0bcd05ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007f150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101014": {
-      "name": "Strategic Sword - Radiance",
+      "name": "Strategic Sword: Radiance",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001008b405e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005815f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602020": {
@@ -1008,9 +1242,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500040cd403ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008515df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901032": {
@@ -1019,9 +1255,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500120cea01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009315ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201021": {
@@ -1030,20 +1268,24 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10be0064c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "0200731572002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102012": {
-      "name": "Heavenquaker Spear - Edge",
+      "name": "Heavenquaker Spear: Edge",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00012084b004b00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a1526002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703040": {
@@ -1052,9 +1294,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000d0cc105ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008f150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301010": {
@@ -1063,9 +1307,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f40b0000ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007515f300f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102015": {
@@ -1074,20 +1320,24 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500da0b11034c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a1572002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206010": {
-      "name": "Vernal Umbrella - Common",
+      "name": "Vernal Umbrella: Common",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001908ed01ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006315ef01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501020": {
@@ -1096,42 +1346,50 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ff0bdc03ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008015e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207021": {
-      "name": "Unfettered Rope Dart - Valor",
+      "name": "Unfettered Rope Dart: Valor",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001d08ce03e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006815dd02f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102010": {
-      "name": "Heavenquaker Spear - Common",
+      "name": "Heavenquaker Spear: Common",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d000110892074a00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005915cb032500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101024": {
-      "name": "Nameless Sword - Radiance",
+      "name": "Nameless Sword: Radiance",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001108ad05e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005915e501f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207010": {
@@ -1140,9 +1398,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001c08e801e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006715f500f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402011": {
@@ -1151,9 +1411,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fd0b0000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007e15f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901021": {
@@ -1162,9 +1424,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500110cd403ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009215df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602030": {
@@ -1173,9 +1437,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500050c0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008615f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102031": {
@@ -1184,9 +1450,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10be501e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007215e601f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801030": {
@@ -1195,9 +1463,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000f0cdc03ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009015e502f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "208012": {
@@ -1206,9 +1476,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001f08c105ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006b15eb01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101020": {
@@ -1217,9 +1489,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ee0bcf03e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006f15dc02f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302031": {
@@ -1228,9 +1502,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f80be801e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007915e801f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701020": {
@@ -1239,31 +1515,37 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500080cd403ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008915df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101011": {
-      "name": "Strategic Sword - Valor",
+      "name": "Strategic Sword: Valor",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001008e601e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005715f902f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103010": {
-      "name": "Panacea Fan - Common",
+      "name": "Panacea Fan: Common",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001308e501eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005b15e601f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302": {
@@ -1272,9 +1554,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000b08ce03ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005215f900f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801032": {
@@ -1283,9 +1567,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500100c0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009115f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801011": {
@@ -1294,9 +1580,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000e0cd803ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008f15e202f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901000": {
@@ -1305,9 +1593,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500100cee01e401"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009115ee01f200",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "205012": {
@@ -1316,9 +1606,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001808c605ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006215e502f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302012": {
@@ -1327,9 +1619,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f70be801e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007815e801f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302010": {
@@ -1338,9 +1632,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f60bc705e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020078150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207032": {
@@ -1349,9 +1645,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001e08ba05eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006a15f500f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501042": {
@@ -1360,9 +1658,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500010cee01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008215ed01f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "209011": {
@@ -1371,9 +1671,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0002008d503e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006c15eb01f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703020": {
@@ -1382,20 +1684,24 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000c0cd603eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008d15e202f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206021": {
-      "name": "Soulshade Umbrella - Valor",
+      "name": "Soulshade Umbrella: Valor",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001a08d503e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020065150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402031": {
@@ -1404,9 +1710,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fe0bef01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007f15f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207012": {
@@ -1415,9 +1723,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001c08b605e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006715dd02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701032": {
@@ -1426,20 +1736,24 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500090cd403ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008a15df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "201030": {
-      "name": "Stormbreaker Spear - Common",
+      "name": "Stormbreaker Spear: Common",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001508e701ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005e15e801f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601031": {
@@ -1448,9 +1762,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500030cee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008415ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102010": {
@@ -1459,9 +1775,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ef0bb605e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020071150000f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702030": {
@@ -1470,9 +1788,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000b0c0000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008c15f500f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603020": {
@@ -1481,9 +1801,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500060cd203e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008715de02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602031": {
@@ -1492,9 +1814,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500050cea01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008615ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501040": {
@@ -1503,9 +1827,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500000cca05ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020082150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702020": {
@@ -1514,9 +1840,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000a0cd203e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008b15de02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601021": {
@@ -1525,9 +1853,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500020cca05ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020084150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501041": {
@@ -1536,9 +1866,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500010c0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008215f600f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801020": {
@@ -1547,9 +1879,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000f0c0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009015f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402012": {
@@ -1558,9 +1892,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fd0bef01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007e15f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701021": {
@@ -1569,9 +1905,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500080cbe05ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008a150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301021": {
@@ -1580,9 +1918,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f50b0000ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007615f600f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603032": {
@@ -1591,9 +1931,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500070cd003e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008815de02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401010": {
@@ -1602,9 +1944,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fa0bcb05ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007c150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "205014": {
@@ -1613,9 +1957,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00019080000ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020063150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101030": {
@@ -1624,9 +1970,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ef0b0000e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007015f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101032": {
@@ -1635,9 +1983,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ef0bce03e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007015dc02f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202": {
@@ -1646,9 +1996,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000a084302e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005115f600f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401": {
@@ -1657,9 +2009,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000c081802f101"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020053150502f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103027": {
@@ -1668,9 +2022,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500de0bd003e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005e15f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202030": {
@@ -1679,9 +2035,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f30be601e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007415e601f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "208010": {
@@ -1690,9 +2048,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001f08eb01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006b150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103012": {
@@ -1701,9 +2061,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f90bef01ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007a15f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701011": {
@@ -1712,31 +2074,37 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500080c0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008915f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "205010": {
-      "name": "Infernal Twinblades - Common",
+      "name": "Infernal Twinblades: Common",
       "path_id": 5,
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001808ee01eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006215f800f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206030": {
-      "name": "Everspring Umbrella - Common",
+      "name": "Everspring Umbrella: Common",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001b08e901e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020066150000f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301041": {
@@ -1745,20 +2113,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f60bed01ed01"
-      }
-    },
-    "10101011": {
-      "name": "Strategic Sword: Radiance - Execute",
-      "path_id": 6,
-      "icon_key": "path_6",
-      "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
-      "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ee0b0000e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007715ed01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702021": {
@@ -1767,9 +2126,24 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000a0cbb05e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008c150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "10101011": {
+      "name": "Strategic Sword: Radiance - Execute",
+      "path_id": 6,
+      "icon_key": "path_6",
+      "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006f15f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20305": {
@@ -1778,20 +2152,24 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500d30be303ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005315f900f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204012": {
-      "name": "Thundercry Blade - Edge",
+      "name": "Thundercry Blade: Edge",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001608ca05ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006015f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601": {
@@ -1800,9 +2178,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000d082102f101"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020054151f02f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103025": {
@@ -1811,9 +2191,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500de0b0000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005d15dc02f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302011": {
@@ -1822,9 +2204,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f70b0000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007815f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603030": {
@@ -1833,20 +2217,24 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500070c0000e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008815f500f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101010": {
-      "name": "Strategic Sword - Common",
+      "name": "Strategic Sword: Common",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00010080000e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020057150602f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207011": {
@@ -1855,9 +2243,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001c08cf03e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006715e901f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703030": {
@@ -1866,9 +2256,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000d0c0000eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008e15f600f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703032": {
@@ -1877,9 +2269,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000d0cd603eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008e15e202f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301": {
@@ -1888,9 +2282,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000b08dd01f101"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020052150000f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201011": {
@@ -1899,9 +2295,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10bfc054c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "0200731500002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501011": {
@@ -1910,9 +2308,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ff0b0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008015f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701010": {
@@ -1921,20 +2321,24 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500070cb905ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020089150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206014": {
-      "name": "Vernal Umbrella - Radiance",
+      "name": "Vernal Umbrella: Radiance",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001a080000ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006415f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103": {
@@ -1943,20 +2347,24 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000c080000f101"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005215f902f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206031": {
-      "name": "Everspring Umbrella - Valor",
+      "name": "Everspring Umbrella: Valor",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001b08cf03e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006615f300f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703012": {
@@ -1965,9 +2373,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000c0ceb01eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008d15ec01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20103020": {
@@ -1976,9 +2386,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f90bde03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007a15e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801010": {
@@ -1987,9 +2399,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000e0cec01ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008f15ec01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102011": {
@@ -1998,9 +2412,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f00b0000e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007115f300f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301031": {
@@ -2009,20 +2425,37 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f50bd803ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007615e202f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206022": {
-      "name": "Soulshade Umbrella - Edge",
+      "name": "Soulshade Umbrella: Edge",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001a08be05e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006515f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "1010102": {
+      "name": "Strategic Sword: Thorn",
+      "path_id": 6,
+      "icon_key": "path_6",
+      "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006d15c202db00",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302020": {
@@ -2031,20 +2464,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f70bd003e801"
-      }
-    },
-    "20702031": {
-      "name": "Unfettered Rope Dart: Radiance - Morphstrike",
-      "path_id": 10,
-      "icon_key": "path_10",
-      "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
-      "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000b0ce801e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007815dc02f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501043": {
@@ -2053,9 +2477,24 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500010cdd03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008215e502f800",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "20702031": {
+      "name": "Unfettered Rope Dart: Radiance - Morphstrike",
+      "path_id": 10,
+      "icon_key": "path_10",
+      "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008c15e901f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601011": {
@@ -2064,9 +2503,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500020c0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008315f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "205011": {
@@ -2075,9 +2516,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001808d903ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006215ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901031": {
@@ -2086,9 +2529,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500120c0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009315f500f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603010": {
@@ -2097,20 +2542,24 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500050cbe05e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020087150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102022": {
-      "name": "Nameless Spear - Edge",
+      "name": "Nameless Spear: Edge",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001208aa04e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a157d02f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102030": {
@@ -2119,9 +2568,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10b0000e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007215f300f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207014": {
@@ -2130,9 +2581,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001d080000e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020068150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601012": {
@@ -2141,20 +2594,24 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500020cee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008315ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206034": {
-      "name": "Everspring Umbrella - Radiance",
+      "name": "Everspring Umbrella: Radiance",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001c080000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006615d902f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402020": {
@@ -2163,20 +2620,24 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fd0bde03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007e15e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207020": {
-      "name": "Unfettered Rope Dart - Common",
+      "name": "Unfettered Rope Dart: Common",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001d08e901e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006815ea01f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "201035": {
@@ -2185,9 +2646,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500df0bca05ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005f15ee01f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901030": {
@@ -2196,20 +2659,24 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500110cbe05ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020093150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207022": {
-      "name": "Unfettered Rope Dart - Edge",
+      "name": "Unfettered Rope Dart: Edge",
       "path_id": 10,
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001d08b305e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020069150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801": {
@@ -2218,9 +2685,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000f080000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020056150c01f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206035": {
@@ -2229,9 +2698,24 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e70be801e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020067150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
+      }
+    },
+    "1010101": {
+      "name": "Nameless Sword: Focus",
+      "path_id": 1,
+      "icon_key": "path_1",
+      "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
+      "source": {
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006d15ea01d800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301011": {
@@ -2240,9 +2724,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f40bec01ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007515e901f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501030": {
@@ -2251,9 +2737,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500000c0000ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008115f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602012": {
@@ -2262,9 +2750,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500040cea01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008515ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702010": {
@@ -2273,9 +2763,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500090cbe05e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008b150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601020": {
@@ -2284,9 +2776,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500020cdc03ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008315e502f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204022": {
@@ -2295,9 +2789,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001708c805ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006115ee01f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206025": {
@@ -2306,9 +2802,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e60b0000ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006515df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202020": {
@@ -2317,9 +2815,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f20bfe05e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020074150000f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202032": {
@@ -2328,9 +2828,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f30bb105e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020075150000f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20901010": {
@@ -2339,9 +2841,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500100cd203ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02009115e002f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201": {
@@ -2350,9 +2854,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000a085700ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020051150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501012": {
@@ -2361,9 +2867,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ff0bee01ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008015f001f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10306": {
@@ -2372,9 +2880,11 @@
       "icon_key": "path_13",
       "icon_sha256": "2cada8fbb7aeb4fef37153e66a07bbbeb589f30f349a5419828e66b9dee3bb81",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000b08e405e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020052150402f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207025": {
@@ -2383,9 +2893,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e90bb405e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006915e801f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201031": {
@@ -2394,31 +2906,37 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10b77074b00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007315be002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "201032": {
-      "name": "Stormbreaker Spear - Edge",
+      "name": "Stormbreaker Spear: Edge",
       "path_id": 7,
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001508c205ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005f150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103011": {
-      "name": "Panacea Fan - Valor",
+      "name": "Panacea Fan: Valor",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001308d003eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005b15dc02f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10202031": {
@@ -2427,9 +2945,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f30bcb03e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007415d902f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102013": {
@@ -2438,9 +2958,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f00bcb03e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007115d902f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701012": {
@@ -2449,20 +2971,24 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500080cea01ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008915ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103014": {
-      "name": "Panacea Fan - Radiance",
+      "name": "Panacea Fan: Radiance",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00014080000eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005c15f600f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10302030": {
@@ -2471,9 +2997,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f80b0000e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007915f400f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601032": {
@@ -2482,20 +3010,24 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500030cdc03ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008415e502f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "102014": {
-      "name": "Heavenquaker Spear - Radiance",
+      "name": "Heavenquaker Spear: Radiance",
       "path_id": 6,
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d000120896004b00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005a154c002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "207034": {
@@ -2504,9 +3036,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001f080000eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006a15eb01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102032": {
@@ -2515,9 +3049,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10bca03e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007215d902f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703021": {
@@ -2526,9 +3062,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000c0cc105eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008e150000f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501021": {
@@ -2537,9 +3075,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ff0bca05ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020081150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102012": {
@@ -2548,9 +3088,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f00be501e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007115e601f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801031": {
@@ -2559,9 +3101,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000f0cc805ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020091150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20503": {
@@ -2570,9 +3114,11 @@
       "icon_key": "path_14",
       "icon_sha256": "c60b8855414512354cb3bcd3e36aefc99e8ac7ba8c8882fd751c9819b4b6997f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500d40b0e04ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020054150e01f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101010": {
@@ -2581,9 +3127,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ed0bbe05e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006f150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "209010": {
@@ -2592,9 +3140,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0002008ed01e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006c15f700f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20701": {
@@ -2603,9 +3153,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000e082c00eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020055150402f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103026": {
@@ -2614,9 +3166,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500de0be801e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005e150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702012": {
@@ -2625,42 +3179,50 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000a0ce901e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008b15e901f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101021": {
-      "name": "Nameless Sword - Valor",
+      "name": "Nameless Sword: Valor",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001108e401e401"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020059150000f200",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206020": {
-      "name": "Soulshade Umbrella - Common",
+      "name": "Soulshade Umbrella: Common",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001a08ed01e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006415e502f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101022": {
-      "name": "Nameless Sword - Edge",
+      "name": "Nameless Sword: Edge",
       "path_id": 1,
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001108c803e501"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005915f200f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603021": {
@@ -2669,9 +3231,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500060cbb05e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020088150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402": {
@@ -2680,20 +3244,24 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000c080904f201"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005315fe02f900",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103021": {
-      "name": "Inkwell Fan - Valor",
+      "name": "Inkwell Fan: Valor",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001408d203e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005d150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101031": {
@@ -2702,9 +3270,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ef0be701e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007015e801f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10102014": {
@@ -2713,9 +3283,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f00bb105e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020072150000f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201032": {
@@ -2724,9 +3296,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f20b00004c00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007315e4002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "209012": {
@@ -2735,9 +3309,11 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0002008bd05ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006c15df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20703031": {
@@ -2746,20 +3322,24 @@
       "icon_key": "path_12",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000d0ceb01eb01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008e15ec01f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "103024": {
-      "name": "Inkwell Fan - Radiance",
+      "name": "Inkwell Fan: Radiance",
       "path_id": 3,
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d00015080000e701"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005d15e801f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401021": {
@@ -2768,9 +3348,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fb0bcd05ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007d150000f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602032": {
@@ -2779,9 +3361,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500050cd403ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008615df02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603": {
@@ -2790,9 +3374,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000d080206ec01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005515f800f600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20501": {
@@ -2801,9 +3387,11 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000d080000f001"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020054151600f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "101025": {
@@ -2812,9 +3400,11 @@
       "icon_key": "path_1",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500da0b0000e601"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005915d802f300",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10101021": {
@@ -2823,9 +3413,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500ee0bb705e801"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020070150000f400",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "205015": {
@@ -2834,20 +3426,24 @@
       "icon_key": "path_5",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500e30bda03ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006315f700f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "206024": {
-      "name": "Soulshade Umbrella - Radiance",
+      "name": "Soulshade Umbrella: Radiance",
       "path_id": 8,
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001b080000e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006515ea01f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204020": {
@@ -2856,9 +3452,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001708ee01ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020061150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20402032": {
@@ -2867,9 +3465,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fe0bde03ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007f15e802f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20601010": {
@@ -2878,9 +3478,11 @@
       "icon_key": "path_3",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500010ccc05ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020083150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20602021": {
@@ -2889,9 +3491,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500040cbe05ea01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020086150000f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20801012": {
@@ -2900,9 +3504,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "05000e0cc605ee01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "020090150000f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20603012": {
@@ -2911,9 +3517,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500060ce901e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02008715e901f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10201030": {
@@ -2922,9 +3530,11 @@
       "icon_key": "path_6",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f10b2c074b00"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "0200731598002600",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20401011": {
@@ -2933,9 +3543,11 @@
       "icon_key": "path_7",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500fb0b0000ef01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007c15f800f800",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20702": {
@@ -2944,9 +3556,11 @@
       "icon_key": "path_10",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0000e081702e901"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02005515fa02f500",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "10301042": {
@@ -2955,9 +3569,11 @@
       "icon_key": "path_8",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index2",
-        "frame": 1494,
-        "locator": "0500f60bda03ed01"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02007715e402f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "204021": {
@@ -2966,22 +3582,11 @@
       "icon_key": "path_2",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index202",
-        "frame": 10951,
-        "locator": "d0001708db03ed01"
-      }
-    },
-    "20205": {
-      "name": "Peakwane Spear",
-      "path_id": 15,
-      "icon_key": "path_15",
-      "icon_sha256": "feadaf13bf9b29ecad00bcb212f47b125de804da6c4d9d6257698576ffc1f641",
-      "source": {
-        "archive": "index1001",
-        "frame": 4818,
-        "table": "kongfu",
-        "locator": "ee030f00fe01fd01",
-        "kind": "manifest_linked_supplemental_page"
+        "archive": "index1",
+        "schema_frame": 12357,
+        "locator": "02006115f700f700",
+        "index_layer": "base",
+        "data_layer": "base"
       }
     },
     "20204": {
@@ -2991,10 +3596,27 @@
       "icon_sha256": "feadaf13bf9b29ecad00bcb212f47b125de804da6c4d9d6257698576ffc1f641",
       "source": {
         "archive": "index1001",
-        "frame": 4818,
-        "table": "kongfu",
-        "locator": "ee030f000000fe01",
-        "kind": "manifest_linked_supplemental_page"
+        "schema_frame": 2902,
+        "locator": "eb0326010702fe00",
+        "index_layer": "patch",
+        "data_layer": "base",
+        "schema_archive": "index1001",
+        "index_page": 2904
+      }
+    },
+    "20205": {
+      "name": "Peakwane Spear",
+      "path_id": 15,
+      "icon_key": "path_15",
+      "icon_sha256": "feadaf13bf9b29ecad00bcb212f47b125de804da6c4d9d6257698576ffc1f641",
+      "source": {
+        "archive": "index1001",
+        "schema_frame": 2902,
+        "locator": "eb0327010000fd00",
+        "index_layer": "patch",
+        "data_layer": "base",
+        "schema_archive": "index1001",
+        "index_page": 2904
       }
     }
   },
@@ -3006,9 +3628,11 @@
       "resource": "tianquan_small_1_oversea_0_0_ui",
       "icon_sha256": "aa141a58489682ebab49c6ea2dc72a8b97c9ac195645c1d48df0346468242d0f",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d0808021d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "03008703bb030f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "4ae3f5d91f6972fde131c74ba599ff15523233351950a46631f96ffaed5d44a2"
     },
@@ -3019,9 +3643,11 @@
       "resource": "guyun_small_2_oversea_0_0_ui",
       "icon_sha256": "5372a68b2e844c9c66f6268f590810a5426ed0f209f229a2c4faa36d7fdb4cb4",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d08d1021c00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "030088032c000e00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "51ab8b6aa8a2171fb45d2b8ac867f3b25fef8af9ad4753de7d64908eb7b3d26a"
     },
@@ -3032,9 +3658,11 @@
       "resource": "moshandao_small_1_oversea_0_0_ui",
       "icon_sha256": "78e5a7e9b077f099d92c06834db031105aee794b1971af7c86f8bad3a108963d",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d08ed021d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "030088033a000f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "9ad4908fbec5aeb881fc74ac28315f619f09ce8199e4b760ed531d8c7e9562f6"
     },
@@ -3045,9 +3673,11 @@
       "resource": "liyuan_small_3_oversea_0_0_ui",
       "icon_sha256": "2cada8fbb7aeb4fef37153e66a07bbbeb589f30f349a5419828e66b9dee3bb81",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d080a031c00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "0300880349000e00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "c5677ed12b2852c90620b79ad2db0b8403819d57b2a16db7c4146bb9a6afdbc9"
     },
@@ -3058,24 +3688,28 @@
       "resource": "zuiquan_small_1_oversea_0_0_ui",
       "icon_sha256": "c60b8855414512354cb3bcd3e36aefc99e8ac7ba8c8882fd751c9819b4b6997f",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d0826031d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "0300880357000f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "5440afab7cc8a1a53d9d42e134018a7c97111f2ce67827cc1ac2aa26e3633324"
     },
     "15": {
-      "name": "Bellstrike - Bolt",
+      "name": "Bellstrike - Bolt ",
       "icon_key": "path_15",
       "file": "art/path_15.png",
       "resource": "shuangqiang_small_1_oversea_0_0_ui",
       "icon_sha256": "feadaf13bf9b29ecad00bcb212f47b125de804da6c4d9d6257698576ffc1f641",
       "source": {
         "archive": "index1001",
-        "frame": 6760,
-        "table": "neigong_liupai_data",
-        "locator": "ed036d0157031e00",
-        "kind": "manifest_linked_supplemental_page"
+        "schema_frame": 14250,
+        "locator": "eb035d019d030f00",
+        "index_layer": "patch",
+        "data_layer": "base",
+        "schema_archive": "index1",
+        "index_page": 3502
       },
       "original_sha256": "fa3eb4cb7cce098c6854eb9fe4098d6f68642fb257c7d3f7c7da1dcd65e1ea00"
     },
@@ -3086,9 +3720,11 @@
       "resource": "kuanglan_small_1_oversea_0_0_ui",
       "icon_sha256": "e6ba6da9a8eff100606c8d088b1dfc5b718539d29587944547b6c12bed00957d",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d0825021d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "03008703ca030f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "2f05e7242aca1fd1c0e0d49efe9d31f179d188c9e50aabb46b51e9e48ad160ae"
     },
@@ -3099,9 +3735,11 @@
       "resource": "qingxi_small_1_oversea_0_0_ui",
       "icon_sha256": "97f447b47f4093e3c66a843a1e4dc802e0556383ca6feae5d78c847024fdc79c",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d0842021c00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "03008703d9030e00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "90587db1879683a84f5ed8209a6a3210279edd25b9f59a9bf999487a20f0f7d6"
     },
@@ -3112,9 +3750,11 @@
       "resource": "guyun_small_1_oversea_0_0_ui",
       "icon_sha256": "f0d7b69a1e7fb955c8e174777fb8cc8ce3f1b249d87e81bc3274a2b1c39dd9df",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d085e021d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "03008703e7030f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "5afea417e7759b68688ef3a644bd9cd71f882858d711c9b6f392f18139eb8a98"
     },
@@ -3125,9 +3765,11 @@
       "resource": "tianquan_small_2_oversea_0_0_ui",
       "icon_sha256": "c27f85c1b30e77ed9608fef725192a88787e8002e60db458e9be94bf7a5de9eb",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d087b021d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "0300880300000f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "da4dd9b48e245362b981e88c322dff086c113a506fa5e9f7627df8b9a48decbe"
     },
@@ -3138,9 +3780,11 @@
       "resource": "kuanglan_small_2_oversea_0_0_ui",
       "icon_sha256": "c1157f2766753e2607804d91be2be0270af7a04379af897d077d524fdb2c4f99",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d0898021d00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "030088030f000f00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "b93b5be2c27caceb32c243d6ba74248d605c56ba275cc776c968dfc66fbc46b4"
     },
@@ -3151,9 +3795,11 @@
       "resource": "qingxi_small_2_oversea_0_0_ui",
       "icon_sha256": "f2c4853180d990fa3c3aeb246f7c518f90afb408fbf517368d63999cc2d151e3",
       "source": {
-        "archive": "index3",
-        "frame": 787,
-        "locator": "08001d08b5021c00"
+        "archive": "index1",
+        "schema_frame": 14250,
+        "locator": "030088031e000e00",
+        "index_layer": "base",
+        "data_layer": "base"
       },
       "original_sha256": "c94895a5de02a75c061f1751e2da24d80007e81f22e0e769110678e9f84ecc17"
     }
@@ -3161,8 +3807,31 @@
   "sources": {
     "kungfu": [
       {
-        "archive": "index2",
-        "frame": 1494,
+        "binding": {
+          "table": "kongfu",
+          "archive": "index1",
+          "frame": 12357,
+          "records": 302,
+          "pages": 2,
+          "manifest_slot": 91760,
+          "record_hex": "2e0100000200000001004530e903560bc380bc58000000003884010000040000",
+          "manifest_version": 2,
+          "supplemental_pages": [
+            {
+              "archive": "index1001",
+              "frame": 2903
+            },
+            {
+              "archive": "index1001",
+              "frame": 2904
+            }
+          ],
+          "supplemental_schema": {
+            "archive": "index1001",
+            "frame": 2902
+          },
+          "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6"
+        },
         "fields": [
           "WX_PRO_ATK_A",
           "WX_PRO_ATK_B",
@@ -3229,97 +3898,169 @@
           "resource_weapon_xinfa",
           "show_attr_tip_bt",
           "special_skill_list",
+          "2god",
+          "2god_pos",
+          "2god_pos_m",
+          "2god_state_icon",
+          "2god_tip_icon",
+          "appear_id",
+          "backup_gods",
+          "buff_rg_resource",
+          "citiao_group",
+          "citiao_pos",
+          "citiao_pos_m",
+          "god_pos",
+          "god_pos_m",
+          "recommend_god",
+          "recommend_skill",
+          "select_god",
+          "skill_1_id_icon",
+          "skill_2_id_icon",
+          "skill_3_id_icon",
+          "skill_4_id_icon",
+          "skill_h_id_lv1_description",
+          "skill_h_id_lv1_s_description",
+          "skill_h_id_lv2_description",
+          "skill_h_id_lv2_s_description",
+          "skill_h_id_lv3_description",
+          "skill_h_id_lv3_s_description",
+          "skill_h_id_lv4_description",
+          "skill_h_id_lv4_s_description",
+          "skill_h_id_lv5_description",
+          "skill_h_id_lv5_s_description",
+          "skill_h_id_lv6_description",
+          "skill_h_id_lv6_s_description",
+          "skill_l_id_lv1_description",
+          "skill_l_id_lv1_s_description",
+          "skill_l_id_lv2_description",
+          "skill_l_id_lv2_s_description",
+          "skill_l_id_lv3_description",
+          "skill_l_id_lv3_s_description",
+          "skill_l_id_lv4_description",
+          "skill_l_id_lv4_s_description",
+          "skill_l_id_lv5_description",
+          "skill_l_id_lv5_s_description",
+          "skill_l_id_lv6_description",
+          "skill_l_id_lv6_s_description",
+          "skill_teshu_id_lv1_description",
+          "skill_teshu_id_lv1_s_description",
+          "skill_teshu_id_lv2_description",
+          "skill_teshu_id_lv2_s_description",
+          "skill_teshu_id_lv3_description",
+          "skill_teshu_id_lv3_s_description",
+          "skill_teshu_id_lv4_description",
+          "skill_teshu_id_lv4_s_description",
+          "skill_teshu_id_lv5_description",
+          "skill_teshu_id_lv5_s_description",
+          "skill_teshu_id_lv6_description",
+          "skill_teshu_id_lv6_s_description",
+          "skill_wuxue_id_lv1_description",
+          "skill_wuxue_id_lv1_s_description",
+          "skill_wuxue_id_lv2_description",
+          "skill_wuxue_id_lv2_s_description",
+          "skill_wuxue_id_lv3_description",
+          "skill_wuxue_id_lv3_s_description",
+          "skill_wuxue_id_lv4_description",
+          "skill_wuxue_id_lv4_s_description",
+          "skill_wuxue_id_lv5_description",
+          "skill_wuxue_id_lv5_s_description",
+          "skill_wuxue_id_lv6_description",
+          "skill_wuxue_id_lv6_s_description",
           "get_kongfu_replace",
+          "skill_wuxue_id_lv4",
+          "skill_teshu_id_lv6",
           "threat_magnification",
           "kongfu_setting_id",
           "resource_weapon_buff",
           "auxiliary_dodge_skill_id",
+          "base_skill_list_special",
           "no_weapon"
         ],
-        "records": 294
-      },
-      {
-        "archive": "index202",
-        "frame": 10951,
-        "fields": [
-          "WX_PRO_ATK_A",
-          "WX_PRO_ATK_B",
-          "WX_PRO_ATK_C",
-          "WX_PRO_ATK_D",
-          "WX_PRO_ATK_E",
-          "dodge_skill_id",
-          "fight_slot_id",
-          "hide",
-          "is_chiji",
-          "kongfu_function_icon",
-          "kongfu_icon",
-          "kongfu_id",
-          "kongfu_pve_type",
-          "kongfu_type",
-          "name",
-          "neigong_type",
-          "school_id",
-          "skill_num",
-          "skills",
-          "unlocks",
-          "weapon_type",
-          "description",
-          "fall_slot_id",
-          "fight_dodge_skill_id",
-          "gameplay_id",
-          "icon_back_color",
-          "icon_bg_color",
-          "jianghu_fanji",
-          "jianghu_jiekong",
-          "jianghu_pofang",
-          "kongfu_video",
-          "kongfu_video_pic",
-          "level_model",
-          "lv_up_res",
-          "main_property",
-          "main_property_icon",
-          "main_property_name",
-          "skill_rush_id",
-          "skill_tf_id",
-          "skill_yiwu_id",
-          "slot_id",
-          "xieshi_skill_id",
-          "attr_tip",
-          "base_kongfu",
-          "base_skill_list",
-          "base_skill_list_action",
-          "charge_skill",
-          "difficulty",
-          "extra_skill_list",
-          "fit_neigong",
-          "fit_tips",
-          "in_school_id",
-          "kongfu_belong",
-          "kongfu_bowu_id",
-          "kongfu_goto",
-          "kongfu_resource",
-          "kongfu_source_id",
-          "kongfu_tag",
-          "liupai_id",
-          "passive_skill_id",
-          "plan_id",
-          "resource_weapon_icon",
-          "resource_weapon_xinfa",
-          "show_attr_tip_bt",
-          "special_skill_list",
-          "threat_magnification",
-          "kongfu_setting_id",
-          "resource_weapon_buff",
-          "auxiliary_dodge_skill_id",
-          "base_skill_list_special"
+        "files": {
+          "index1": {
+            "layer": "base",
+            "sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
+          },
+          "index1001": {
+            "layer": "patch",
+            "sha256": "39ffd5e1d449c61213e4d25769ebeeaf0883ea089bee303e3a3f5f94def69e70"
+          },
+          "data2": {
+            "layer": "base",
+            "sha256": "0d39bf8879abdbb96174be3f3df8e0d4aaf35ec37ee7e1ae258784a96b49b0d3"
+          },
+          "data1003": {
+            "layer": "base",
+            "sha256": "6cba2407208a410a78e7d52bf6b06a0076dd2948dbddb9ef695de37a80c0dd9e"
+          }
+        },
+        "pages": [
+          {
+            "page": 12358,
+            "archive": "index1",
+            "occupied": 155,
+            "capacity": 255,
+            "unused_controls": {
+              "0x80": 100
+            },
+            "sha256": "c946035f5a5a6b91484b72b31dc71cfccc6f72104dee2d1a61c2e7ac8bd3dc1e"
+          },
+          {
+            "page": 12359,
+            "archive": "index1",
+            "occupied": 144,
+            "capacity": 255,
+            "unused_controls": {
+              "0x80": 111
+            },
+            "sha256": "7946d1624b02e3d3b534f8faa75158bc76f91019985b80fb7a0d1ca28418ef11"
+          },
+          {
+            "page": 2903,
+            "archive": "index1001",
+            "occupied": 2,
+            "capacity": 3,
+            "unused_controls": {
+              "0x80": 1
+            },
+            "sha256": "062ccca70a179485bb286575eb7275faec4cc3a1a1ae8806238728fad01a42dd"
+          },
+          {
+            "page": 2904,
+            "archive": "index1001",
+            "occupied": 3,
+            "capacity": 3,
+            "unused_controls": {},
+            "sha256": "89492089f05c468ec611f938d555c33b0114a63af6bf7927eef167ee391231e4"
+          }
         ],
-        "records": 114
+        "decoded_primary_rows": 298,
+        "decoded_supplemental_rows": 4,
+        "declared_minus_occupied": 3,
+        "supplemental_tombstones": 1,
+        "effective_row_count": 302,
+        "row_encoding": "packed"
       }
     ],
     "paths": [
       {
-        "archive": "index3",
-        "frame": 787,
+        "binding": {
+          "table": "neigong_liupai_data",
+          "archive": "index1",
+          "frame": 14250,
+          "records": 14,
+          "pages": 1,
+          "manifest_slot": 94538,
+          "record_hex": "0e000000010000000100aa37ffffffff6361ae120000000097b0010000040000",
+          "manifest_version": 2,
+          "supplemental_pages": [
+            {
+              "archive": "index1001",
+              "frame": 3502
+            }
+          ],
+          "manifest_sha256": "a88da97870e9fdf9c4e806665650d9e1f7afc48fcd49371a2ebaeca81cb35fe6"
+        },
         "fields": [
           "filter_order",
           "is_xinfa_show",
@@ -3341,38 +4082,78 @@
           "shuxing_name",
           "only_zhuanlv_show"
         ],
-        "records": 13
+        "files": {
+          "index1": {
+            "layer": "base",
+            "sha256": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd"
+          },
+          "index1001": {
+            "layer": "patch",
+            "sha256": "39ffd5e1d449c61213e4d25769ebeeaf0883ea089bee303e3a3f5f94def69e70"
+          },
+          "data3": {
+            "layer": "base",
+            "sha256": "8b8ed4b260d45a851d43c1e8ea0fe58cc3c6e918c804e001660557a42ec0f3fd"
+          },
+          "data1003": {
+            "layer": "base",
+            "sha256": "6cba2407208a410a78e7d52bf6b06a0076dd2948dbddb9ef695de37a80c0dd9e"
+          }
+        },
+        "pages": [
+          {
+            "page": 14251,
+            "archive": "index1",
+            "occupied": 13,
+            "capacity": 15,
+            "unused_controls": {
+              "0x80": 2
+            },
+            "sha256": "47e2a23bdc8286070f1daafb7d2619c064ae2503bc9c9067b92a9b73024b5960"
+          },
+          {
+            "page": 3502,
+            "archive": "index1001",
+            "occupied": 1,
+            "capacity": 1,
+            "unused_controls": {},
+            "sha256": "0c4ff07d70cb30302eeb3ae67a5cd46809b6442437c17aba294e08582b9589bb"
+          }
+        ],
+        "decoded_primary_rows": 13,
+        "decoded_supplemental_rows": 1,
+        "declared_minus_occupied": 1,
+        "supplemental_tombstones": 0,
+        "effective_row_count": 14
       }
     ],
     "index_sha256": {
-      "index1": "94945b5353fb28f8342e95c80d9dde825f685abb38276003cee8e850ca44856d",
-      "index2": "c2d33e0a165fb331a0cf6881d4ed6fbbe6c1fc190387d795b7b3cdff94a881df",
-      "index3": "82666901fe9377e6a1a8033a30ba42b79ad1f714b972ad5b17cfebec44aef92a",
-      "index4": "d4be1a69f409bed2137cba2632468bb2d651554a4df1e07e94499b5e0bbfd75f",
-      "index200": "14c48d7a0b3965df9d1be62ca178f276e334b81158c4fb88bb9960edfedd42c3",
-      "index201": "fd7fccfb642af004d8c7d621ea5babde702b7f52edee60b303e3af0181fa5323",
-      "index202": "8937aca7044ac84da44b53d862cb5d81f03c745eeae945e502b34812b7f2436f",
-      "index203": "a03212dc68680f593f63fb04a51643817f07062e68dd5525384d3694bc83379c",
-      "index204": "51ddf021fe062e29ad36102224e1b29ef33e36fc914471d9df831b58425c1e85",
-      "index1001": "b3298018587500217b02c1af03756c6a8a9e87767352fab8be71665dabf79ca2",
-      "index1200": "960dc9aadc0c1bfc8eb0049c88a4f33079a3d12ba9b84742e94b145d995c105d"
+      "index1": "0ac17ad8e02efa6018f878b0722e308e181c22e177783224c1eb208639ba3bbd",
+      "index200": "11a2b5d158549d1a21621a2438082b1c39d4adabed701e8a29316122a6b98d70",
+      "index201": "5aec5788a4dde9760bc95d34e0f194c0356b7f9516b85b1adc9ebb5110705a4c",
+      "index202": "376a57a2d9ba17a7066ce0a611929eaf4dc16f2aef8e555a3a6808ca061ccd3b",
+      "index203": "0de94742192b84e4d2f7b829749854891a79420d81a05c41bcd274075362a9c7",
+      "index204": "56db67d5804e206b6d3d20eb32ed0eb12a263e4b8004f4db0983dcbc8948412e",
+      "index205": "07b4f725164f5e27701260d36cdcc71c6383eca22ca9ea23b698fa0ccf0618c8",
+      "index1001": "0bc60ae703c79486675daa1506f4f82c3edcfa716c998982af137eac268a74b5",
+      "index1200": "73dd700522cf770c0863d7c12d411556e3eaf3f488174786a3220665378d8710"
     },
     "artwork": {
-      "registry_sha256": "d66741b7c9db471e7e483942026fbf54b40c81f2abd157592471bef3ec110eda",
+      "registry_sha256": "e4c413c13dcc6390b494c044fe3a899cfb1f43eaf598b059be8dc8a43a358f66",
       "physical_lookup": {
         "scope": "base+LT+patch",
         "sources": [
           {
             "path": "Resources.mpkinfo",
-            "sha256": "90f2602c866345104f252c05e3c0a8b91a64bde0a522853fc0c3bb0fbfa3dd74"
+            "sha256": "36c3506b85fe821bf7541f91ada4ca4a854f3082c62862345d162f5c2fafa77c"
           },
           {
             "path": "LocalData\\Patch\\LT1.mpkinfo",
-            "sha256": "8af1b27bb98a17ca7dbcdeee3b8b2a027f7688dd30ef138227b58c88b991b70b"
+            "sha256": "26b16b186f6ec4ac840563ea8e3426cc3df9dac130441fd346d17e9bad2a424f"
           },
           {
             "path": "LocalData\\Patch\\Patch.mpkdb",
-            "sha256": "402dae0fb08ce5fef7fcfb10eb6167e967126c3faafec102ef3d3fb0e7fe089a"
+            "sha256": "71cf09e842e124dbc75d4feb34d32684bfe12e6e60952eaa3503a87e995a60be"
           }
         ],
         "lt_indexes": [
@@ -3384,137 +4165,27 @@
       "selection": "overseas regular UI variant; 4k excluded"
     },
     "supplemental_pages": {
-      "kungfu": {
-        "binding": {
-          "table": "kongfu",
-          "archive": "index2",
-          "frame": 1494,
-          "records": 294,
-          "pages": 2,
-          "manifest_slot": 82468,
-          "record_hex": "26010000020000000200d605e903d012c380bc5800000000345d010000040000",
-          "supplemental_schema": {
-            "archive": "index1001",
-            "frame": 4816
-          },
-          "supplemental_pages": [
-            {
-              "archive": "index1001",
-              "frame": 4817
-            },
-            {
-              "archive": "index1001",
-              "frame": 4818
-            }
-          ],
-          "manifest_sha256": "78177b4d619b847ef725bd4ad691979312bcb785237787e486f3b55c3a55a55f"
+      "kungfu": [
+        {
+          "archive": "index1001",
+          "frame": 2903
         },
-        "records": 33,
-        "files": {
-          "index2": {
-            "sha256": "c2d33e0a165fb331a0cf6881d4ed6fbbe6c1fc190387d795b7b3cdff94a881df",
-            "layer": "base"
-          },
-          "index1001": {
-            "sha256": "64e05c0577d31de81d4ed0a3857a3210e4aa88312163caa4b866d645c3d5b525",
-            "layer": "patch"
-          },
-          "data1001": {
-            "sha256": "0506e743fb2710f962f559eae205fb45be5024d5124922f980416c723c6c1760",
-            "layer": "base"
-          },
-          "data1002": {
-            "sha256": "102f51c907f926aa48fee532187d164d745cb09aa90a350a6f6b70ec84fb0591",
-            "layer": "base"
-          },
-          "data1003": {
-            "sha256": "a28671c4d50b71bbbfdf0322643a20660b2e952552ba3b5893943de5b54c92a1",
-            "layer": "base"
-          },
-          "data1006": {
-            "sha256": "27d7b8da37ead26f29286d44391b5c7ebd47188cc13d0c0afec84e1d44d5f445",
-            "layer": "patch"
-          }
-        },
-        "empty_locators": [
-          10113,
-          10114
-        ],
-        "existing_ids_verified": [
-          "10202",
-          "20901",
-          "20902",
-          "21001",
-          "103015",
-          "205015",
-          "207035",
-          "10301010",
-          "10301011",
-          "10301012",
-          "10301020",
-          "10301021",
-          "10301030",
-          "10301031",
-          "10301032",
-          "20501010",
-          "20501011",
-          "20501012",
-          "20501020",
-          "20501021",
-          "20501030",
-          "20501031",
-          "20501032",
-          "20703010",
-          "20703011",
-          "20703012",
-          "20703020",
-          "20703021",
-          "20703030",
-          "20703031",
-          "20703032"
-        ]
-      },
-      "paths": {
-        "binding": {
-          "table": "neigong_liupai_data",
-          "archive": "index3",
-          "frame": 787,
-          "records": 14,
-          "pages": 1,
-          "manifest_slot": 84851,
-          "record_hex": "0e0000000100000003001303ffffffff6361ae1200000000eb86010000040000",
-          "supplemental_pages": [
-            {
-              "archive": "index1001",
-              "frame": 6760
-            }
-          ],
-          "manifest_sha256": "78177b4d619b847ef725bd4ad691979312bcb785237787e486f3b55c3a55a55f"
-        },
-        "records": 1,
-        "files": {
-          "index3": {
-            "sha256": "82666901fe9377e6a1a8033a30ba42b79ad1f714b972ad5b17cfebec44aef92a",
-            "layer": "base"
-          },
-          "index1001": {
-            "sha256": "64e05c0577d31de81d4ed0a3857a3210e4aa88312163caa4b866d645c3d5b525",
-            "layer": "patch"
-          },
-          "data1005": {
-            "sha256": "929c74c67960141eba9ecc3af85fffe5d0420c9d5412d2d03ee4ab3173f9a502",
-            "layer": "patch"
-          }
-        },
-        "empty_locators": [],
-        "existing_ids_verified": []
-      }
+        {
+          "archive": "index1001",
+          "frame": 2904
+        }
+      ],
+      "paths": [
+        {
+          "archive": "index1001",
+          "frame": 3502
+        }
+      ]
     },
     "game_version": null,
     "version_note": "Installed content identified by index/registry fingerprints; no authoritative semantic version supplied."
   },
   "excluded_no_path": [
-    "10114",
     "10203",
     "10112",
     "10105",
@@ -3529,7 +4200,6 @@
     "10109",
     "20600",
     "20700",
-    "10113",
     "10107",
     "10000",
     "0",
@@ -3537,6 +4207,8 @@
     "10106",
     "10205",
     "20900",
-    "10104"
+    "10104",
+    "10114",
+    "10113"
   ]
 }
