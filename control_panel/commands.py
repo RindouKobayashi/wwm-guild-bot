@@ -1,14 +1,27 @@
 """Public discord.py command hooks; names/outcomes only, never arguments or users."""
+import asyncio
+import weakref
 import time
 import uuid
 from discord import app_commands
 from .telemetry import enabled, emit, parent_id
 
+_active = weakref.WeakValueDictionary()
+
+def active_count():
+    return sum(not task.done() for task in list(_active.values()))
+
+
 def begin(name, kind):
     data = {'id':uuid.uuid4().hex, 'name':name[:100], 'type':kind, 'started':time.time()}
+    try:
+        _active[data['id']] = asyncio.current_task()
+    except RuntimeError:
+        pass
     return data, parent_id.set(data['id'])
 
 def finish(data, outcome, error=None):
+    _active.pop(data['id'], None)
     emit('command',dict(data, outcome=outcome, duration_ms=round((time.time()-data['started'])*1000,2),
                         exception=type(error).__name__ if error else None))
 

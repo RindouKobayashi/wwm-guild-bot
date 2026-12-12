@@ -16,6 +16,9 @@ import tempfile
 import math
 from aiohttp import web
 import psutil
+from .observe import observations
+from .resources import Resources, DAY
+from .maintenance import Maintenance
 from .privacy import redact
 from .storage import Store
 from .supervisor import BOT, Supervisor, FileLock
@@ -33,6 +36,8 @@ class Panel:
         self.supervisor = Supervisor(environment, self.secret)
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix='panel-store')
         self.store = Store(BOT/'control_panel'/'data'/environment/'history.db')
+        self.resources = Resources(self.store.path.parent)
+        self.policy = Maintenance(self.store.path.parent)
         self.history = History(self.store)
         self.pending = asyncio.Queue(1024)
         self.heartbeats, self.subscribers = {}, set()
@@ -102,15 +107,23 @@ class Panel:
                     if record.get('preview',{}).get('expires',now+1)<=now:record.pop('preview',None)
                 for name, service in services.items():
                     beat = self.heartbeats.get(name)
+                    if beat and not self.supervisor.matches_process(name,beat.get('pid'),beat.get('instance')):
+                        self.heartbeats.pop(name,None)
+                        beat = None
                     service['heartbeat'] = beat['data'] if beat else None
                     service['last_seen'] = beat['time'] if beat else None
                     if service['ownership'] == 'owned' and name != 'tunnel':
                         if not beat or now-beat['time'] > 15:
                             service['state'] = 'Unknown'
                         elif name == 'bot':
-                            service['state'] = 'Healthy' if beat['data'].get('connected') else 'Degraded'
+                            service['state'] = 'Healthy' if beat['data'].get('ready',beat['data'].get('connected')) else 'Degraded'
                     if name == 'activity' and service['ownership'] == 'owned' and service['local_health'] != 'Healthy':
                         service['state'] = 'Degraded'
+                try:
+                    await asyncio.to_thread(self.resources.collect,services,now,self.policy.cfg['critical'])
+                    self.policy.evaluate(self.resources.live, now, self.resources.trend)
+                except Exception:
+                    self.resources.error = 'Resource collection failed. Automatic actions suspended.'
                 memory = psutil.virtual_memory(); disk = psutil.disk_usage(str(BOT))
                 temperature = None
                 if hasattr(psutil, 'sensors_temperatures'):
@@ -126,10 +139,12 @@ class Panel:
                     'authentication': {'mode': self.authentication_mode, 'token_expiry': 'Unknown'},
                     'busy': self.busy, 'capabilities': ['start', 'stop', 'restart', 'diagnostics'],
                     'operations': self.operational_cache['operations']}
+                self.status.update(resources=self.resources.live, trend=self.resources.trend,
+                    resource_error=self.resources.error, maintenance=self.policy.snapshot())
                 self.status.update(incidents=self.operational_cache['incidents'], progress=getattr(self.supervisor,'progress',[]),
                     history_updated_at=self.operational_cache['updated_at'],indexing=self.indexing_cache,
                     versions={'running':self.running_versions,'disk':self.disk_versions,
-                        'restart_required':self.running_versions['runtime_id']!=self.disk_versions['runtime_id']})
+                        'restart_required':any(self.running_versions[k]!=self.disk_versions[k] for k in ('runtime_id','asset_version'))})
                 if tick % 12 == 0:
                     self.enqueue({'kind': 'metric', 'time': now, 'source': 'panel', 'environment': self.environment,
                                   'data': host})
@@ -434,12 +449,64 @@ def create_app(panel):
             else:
                 panel.enqueue(event)
             panel.dropped[event['source']] = max(0, int(body.get('dropped', 0)))
-        return web.json_response({'accepted': len(events)})
+        result = {'accepted':len(events)}
+        if any(e['source']=='bot' and e['kind']=='heartbeat' and panel.heartbeats.get('bot') is e for e in events):
+            result['profile'] = panel.policy.profile_at
+            if panel.policy.notice and panel.policy.cfg['notify'] and not panel.policy.cfg['paused']:
+                result['notice'],panel.policy.notice = panel.policy.notice,None
+        return web.json_response(result)
+
+    observation_lock = asyncio.Lock()
+    observation_cache = None
+
+    async def observation_report(request):
+        nonlocal observation_cache
+        async with observation_lock:
+            now = time.time()
+            if not observation_cache or not 0 <= now-observation_cache['checked_at'] < 60:
+                observation_cache = await asyncio.to_thread(observations,panel.resources.path,now)
+            return web.json_response(observation_cache)
+
+    async def resources(request):
+        now = time.time()
+        end = float(request.query.get('end',now))
+        start = float(request.query.get('start',end-float(request.query.get('range',86400))))
+        if not now-90*DAY-60 <= start < end <= now+60:
+            raise web.HTTPBadRequest(text='Choose a past range within 90 days.')
+        return web.json_response(await asyncio.to_thread(panel.resources.query,start,end,now))
+
+    async def maintenance(request):
+        return web.json_response(await panel.policy.change(panel,await request.json()))
+
+    async def release(request):
+        def inspect():
+            from utility.game_assets import digest, validate_release, inside
+            root = BOT/'assets'/'wwm'
+            pointer = json.loads((root/'current.json').read_text(encoding='utf8'))
+            directory = inside(root,pointer['release'])
+            if digest(directory/'manifest.json')!=pointer['manifest_sha256']:
+                raise ValueError()
+            manifest, tables = validate_release(directory)
+            return dict(at=time.time(), version=pointer['manifest_sha256'][:20],
+                        created=manifest.get('created_utc'), files=len(manifest['files']),
+                        sections={k:len(v) for k,v in tables.items() if isinstance(v,(dict,list))},
+                        retained=manifest.get('provenance',{}).get('sections_retained',[]))
+        if panel.busy or panel.devices.backup_busy:
+            raise web.HTTPConflict(text='Panel busy.')
+        panel.busy = True
+        try:
+            return web.json_response(await asyncio.to_thread(inspect))
+        except Exception:
+            raise web.HTTPConflict(text='Asset validation failed. Check the release and manifest.')
+        finally:
+            panel.busy = False
 
     async def start_operation(request):
         if panel.busy or panel.workspace.action_active:
             raise web.HTTPConflict(text='Another operation is in progress.')
         body = await request.json()
+        if panel.busy or panel.workspace.action_active or panel.devices.backup_busy:
+            raise web.HTTPConflict(text='Another operation is in progress.')
         if request.match_info.get('service'):
             service, action = request.match_info['service'], request.match_info['action']
             if service not in ('stack','bot','activity','tunnel') or action not in ('start','stop','restart'):
@@ -507,6 +574,10 @@ def create_app(panel):
 
     app.router.add_post('/internal/ingest', ingest)
     app.router.add_get('/api/status', status)
+    app.router.add_get('/api/resources',resources)
+    app.router.add_get('/api/resources/observations',observation_report)
+    app.router.add_post('/api/maintenance',maintenance)
+    app.router.add_post('/api/release/check',release)
     app.router.add_get('/api/analytics',analytics)
     app.router.add_get('/api/commands/summary',command_summary)
     app.router.add_get('/api/jobs',jobs)
@@ -523,7 +594,7 @@ def create_app(panel):
     app.router.add_get('/{path:.*}', static)
 
     async def startup(app):
-        panel.tasks.extend([asyncio.create_task(panel.writer()), asyncio.create_task(panel.sample()), asyncio.create_task(panel.legacy()),
+        panel.tasks.extend([asyncio.create_task(panel.policy.run(panel)), asyncio.create_task(panel.writer()), asyncio.create_task(panel.sample()), asyncio.create_task(panel.legacy()),
                             asyncio.create_task(panel.operational()),asyncio.create_task(panel.tailscale_checks())])
         if getattr(panel, 'start_stack', False):
             record = {'id': uuid.uuid4().hex, 'state': 'queued', 'started': time.time(),

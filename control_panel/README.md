@@ -1,5 +1,9 @@
 # WWM Control Room
 
+## Memory and automatic maintenance
+
+Open **Resources** for process history and **Maintenance** for restart settings and backups. Automatic actions start disabled. See the [Pi rollout and observation checklist](PI-MONITORING.md) before enabling them.
+
 ## Device workspace
 
 The Device page provides local and approved SSH terminals, full logs, approved files, host processes, energy-alert observations and verified backups. Read [DEVICE-WORKSPACE-REVIEW.md](DEVICE-WORKSPACE-REVIEW.md) for usage, setup, limits and reviewed rollout.
@@ -34,13 +38,13 @@ node --test control_panel/tests/refresh.test.mjs
 
 ## Expansion release
 
-The expanded panel adds complete-window API analytics (15m/1h/24h/72h), outcome/status/duration/retry filters, request investigations with correlated logs, command metrics, explicitly instrumented background jobs, dashboard-only incidents, runtime version reporting and startup progress. Filters and the selected page are bookmarkable; mobile navigation uses a drawer.
+The expanded panel adds complete-window API analytics (15m/1h/24h/72h), outcome/status/duration/retry filters, request investigations with correlated logs, command metrics, explicitly instrumented background jobs, incidents, runtime version reporting and startup progress. Filters and the selected page are bookmarkable; mobile navigation uses a drawer.
 
 Summary statistics are calculated from all retained matching requests, independently of the paginated table. Activity traffic is counted separately from WWM requests. Empty latency buckets are gaps, not zero-duration requests. Names/outcomes/timings are recorded for commands; arguments and user identities are not.
 
 Registered jobs report iteration start, completion, propagated exceptions, logged errors, consecutive failures and the next scheduled iteration. A completed iteration may have skipped work based on its own conditions; silent internally handled failures cannot be inferred. Job cancellation is not reported as success. This release deliberately provides read-only job monitoring; it does not introduce run-once or arbitrary cog controls.
 
-Incidents group unexpected managed process exits, Discord unhealthiness lasting 60 seconds, three consecutive WWM authorization failures, three failed job iterations, storage errors, dropped telemetry and sustained resource pressure. Acknowledgement and notes do not resolve an incident. Recovery is evaluated separately. A failed history disk cannot persist its own incident until writable again; the status error/stale indicator remains the immediate signal. No Discord messages or other external notifications are sent.
+Incidents group unexpected managed process exits, Discord unhealthiness lasting 60 seconds, three consecutive WWM authorization failures, three failed job iterations, storage errors, dropped telemetry and sustained resource pressure. Acknowledgement and notes do not resolve an incident. Recovery is evaluated separately. A failed history disk cannot persist its own incident until writable again; the status error/stale indicator remains the immediate signal. Resource notifications to the configured Discord owner require explicit opt-in under Maintenance.
 
 Defaults for resource incidents are CPU ≥90%, RAM ≥90% or free disk <1024 MiB, sustained for 300 seconds. Optional ignored `local.json` configuration:
 

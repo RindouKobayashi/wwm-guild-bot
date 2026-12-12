@@ -203,15 +203,24 @@ class HealthIsolationTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(result.headers['Retry-After'],'2')
                 self.assertEqual((await client.get('/api/status',headers=headers)).status,200)
                 panel.history.budget=1
-                with patch.object(Store,'analytics',slow):
+                loop=asyncio.get_running_loop()
+                entered=asyncio.Event()
+                def tracked_query(reader,**kwargs):
+                    loop.call_soon_threadsafe(entered.set)
+                    return slow(reader,**kwargs)
+                before=panel.history.stats['cancelled_queries']
+                with patch.object(Store,'analytics',tracked_query):
                     abandoned=asyncio.create_task(client.get('/api/analytics?range_seconds=3600',headers=headers))
-                    await asyncio.sleep(.03);abandoned.cancel()
+                    # Wait for the worker. Cancelling during connection setup tests no SQL.
+                    await asyncio.wait_for(entered.wait(),2)
+                    self.assertTrue(panel.history.active)
+                    self.assertTrue(abandoned.cancel())
                     await asyncio.gather(abandoned,return_exceptions=True)
                     for _ in range(100):
                         if not panel.history.active:break
                         await asyncio.sleep(.01)
                     self.assertFalse(panel.history.active)
-                    self.assertGreaterEqual(panel.history.stats['cancelled_queries'],1)
+                    self.assertEqual(panel.history.stats['cancelled_queries'],before+1)
             finally:await client.close()
 
 if __name__=='__main__':unittest.main()

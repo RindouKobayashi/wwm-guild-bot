@@ -42,6 +42,8 @@ async def on_ready():
     logger.info(f"User: {bot.user} (ID: {bot.user.id})")
     bot.owner_id = settings.BOT_OWNER_ID
 
+    bot.panel_ready = False
+    failures = 0
     # Loading cogs
     for cog_file in settings.COGS_DIR.glob("*cog.py"):
         if cog_file.name != "__init__.py":
@@ -51,15 +53,18 @@ async def on_ready():
                     await bot.load_extension(ext_name)
                     logger.info(f"Loaded cog: {cog_file.name}")
                 except Exception as e:
+                    failures += 1
                     logger.error(f"Failed to load cog {cog_file.name}: {e}")
             else:
                 logger.debug(f"Cog {cog_file.name} already loaded.") # Optional: Log if already loaded
 
+    bot.panel_cog_failures = failures
     # Loading context menus
     translate_context_menu.setup_contextmenu(bot)
 
     from utility.activity_commands import sync_with_activity
     await sync_with_activity(bot) # Preserve the Portal-managed Activity Launch command.
+    bot.panel_ready = not failures and bool(bot.cogs)
 
 async def main():
     import signal

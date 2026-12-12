@@ -248,6 +248,8 @@ class EventLogCog(commands.Cog):
         if cache_key in self._name_cache:
             return self._name_cache[cache_key]
         name = await resolve_player_name(pid, hostnum)
+        if len(self._name_cache) >= 4096 and cache_key not in self._name_cache:
+            self._name_cache.pop(next(iter(self._name_cache)))
         if name:
             self._name_cache[cache_key] = name
             return name

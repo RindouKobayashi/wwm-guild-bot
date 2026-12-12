@@ -1245,11 +1245,10 @@ class AvatarPickerView(LayoutView):
     The list of source files is pre-filtered by the sender's `body_type` (via
     `LiveChatCog._list_avatar_files`) so the picker never shows irrelevant
     gender-specific folders. PNGs load before WEBPs for snappier first paint,
-    and per-page file objects are cached to speed up pagination.
+    and attachments are opened separately for each page visit.
     """
 
     ITEMS_PER_PAGE = 9
-    _page_cache: dict = {}  # page_number -> (List[discord.File], List[str])
 
     def __init__(
         self,
@@ -1278,8 +1277,8 @@ class AvatarPickerView(LayoutView):
         self.page = 0
         self._files: List[discord.File] = []
         self._nav_in_progress = False
-        # Clear any stale cache from a previous picker instance
-        AvatarPickerView._page_cache.clear()
+        # Only navigation hints are reusable. Attachments are single-use.
+        self._visited_pages: set[int] = set()
         self._build()
 
 
@@ -1304,9 +1303,7 @@ class AvatarPickerView(LayoutView):
         return ", ".join(parts) if parts else "empty"
 
     def _load_page_files(self, page_num: int) -> tuple[List[discord.File], List[str]]:
-        """Load (files, filenames) for a given page from cache or disk."""
-        if page_num in AvatarPickerView._page_cache:
-            return AvatarPickerView._page_cache[page_num]
+        """Open a fresh set of attachments for this picker and request."""
 
         start = page_num * self.ITEMS_PER_PAGE
         end = start + self.ITEMS_PER_PAGE
@@ -1319,7 +1316,7 @@ class AvatarPickerView(LayoutView):
             attach_name = f"picker_{page_num}_{filename}"
             loaded.append(discord.File(str(disk_path), filename=attach_name))
         result = (loaded, page_files)
-        AvatarPickerView._page_cache[page_num] = result
+        self._visited_pages.add(page_num)
         return result
 
     def _build(self) -> None:
@@ -1348,16 +1345,7 @@ class AvatarPickerView(LayoutView):
 
         # Build a media gallery with the current page of avatars
         if page_files:
-            # Defensive: _load_page_files should always return a tuple now
-            # that the neighbour-placeholder loop has been removed, but guard
-            # against any future regression that could re-introduce a `None`
-            # cache entry (which would cause the tuple-unpack to crash).
-            loaded = self._load_page_files(self.page)
-            if loaded is None:
-                loaded_files, _ = [], page_files
-            else:
-                loaded_files, _ = loaded
-            self._files = loaded_files
+            self._files, _ = self._load_page_files(self.page)
             gallery = MediaGallery()
             for fname in page_files:
                 attach_name = f"picker_{self.page}_{fname}"
@@ -1466,7 +1454,7 @@ class AvatarPickerView(LayoutView):
                         item.disabled = True
 
     async def _navigate(self, interaction: discord.Interaction, new_page: int) -> None:
-        """Navigate to a page with loading indicator and cached file reuse."""
+        """Navigate to a page with a loading indicator on the first visit."""
         # Defer immediately so we don't hit Discord's 3-second interaction
         # token expiry (animated .webp files can be slow to upload).
         try:
@@ -1474,8 +1462,8 @@ class AvatarPickerView(LayoutView):
         except Exception:
             pass
 
-        # Check if the target page is already cached
-        if new_page in AvatarPickerView._page_cache and AvatarPickerView._page_cache[new_page] is not None:
+        # Skip the loading indicator on previously visited pages.
+        if new_page in self._visited_pages:
             self.page = new_page
             self._nav_in_progress = False
             self._build()
@@ -1488,7 +1476,7 @@ class AvatarPickerView(LayoutView):
                 pass
             return
 
-        # Not cached — show loading indicator
+        # First visit — show loading indicator
         self.page = new_page
         self._nav_in_progress = True
         self._build()
@@ -1500,7 +1488,7 @@ class AvatarPickerView(LayoutView):
         except Exception:
             pass
 
-        # Load the page with actual files (triggers cache population)
+        # Load the page with actual files
         self._nav_in_progress = False
         self._build()
         try:

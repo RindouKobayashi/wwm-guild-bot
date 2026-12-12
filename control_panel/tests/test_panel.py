@@ -192,6 +192,26 @@ class HTTPTests(unittest.IsolatedAsyncioTestCase):
         self.post_headers=dict(self.headers,Origin=self.panel.origin,**{'X-CSRF-Token':self.panel.csrf})
     async def asyncTearDown(self):
         await self.client.close();self.temp.cleanup()
+    async def test_resources_and_policy(self):
+        for path in ['/api/resources','/api/maintenance','/api/release/check']:
+            response=await self.client.get(path) if path=='/api/resources' else await self.client.post(path)
+            self.assertEqual(response.status,403)
+        response=await self.client.get('/api/resources',headers=self.headers)
+        self.assertEqual((await response.json())['points'],[])
+        path='/api/resources/observations'
+        self.assertEqual((await self.client.get(path)).status,403)
+        result=await (await self.client.get(path,headers=self.headers)).json()
+        self.assertFalse(result['windows']['24h']['uninterrupted'])
+        self.assertFalse(self.panel.resources.path.exists())
+        response=await self.client.get('/api/resources?range=-1',headers=self.headers)
+        self.assertEqual(response.status,400)
+        response=await self.client.post('/api/maintenance',headers=self.headers,json={})
+        self.assertEqual(response.status,403)
+        body=dict(action='settings',settings=dict(self.panel.policy.cfg,schedule='daily'))
+        response=await self.client.post('/api/maintenance',headers=self.post_headers,json=body)
+        self.assertEqual(response.status,200)
+        self.assertGreater((await response.json())['next'],time.time())
+
     async def test_all_browser_paths_require_owner(self):
         for path in ['/','/assets/app.js','/api/status','/api/events','/api/logs','/api/export']:
             response=await self.client.get(path)

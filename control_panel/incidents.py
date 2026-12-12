@@ -26,7 +26,7 @@ class Monitor:
             rules.append((name,target,active,{'description':description},occurrence))
         for name, service in services.items():
             await rule('process_exit',name,service.get('expected_running',False) and service['ownership']!='owned',
-                       'Managed process exited unexpectedly; no automatic restart is configured.',service.get('exit_code'))
+                       'Managed process exited unexpectedly; check maintenance and service history.',service.get('exit_code'))
         bot = services.get('bot',{})
         disconnected = bot.get('ownership')=='owned' and bot.get('state')!='Healthy'
         await rule('discord_connection','bot',self.sustained('discord',disconnected,60),
@@ -37,6 +37,13 @@ class Monitor:
         await rule('resource_pressure','host',self.sustained('resources',pressure,thresholds['sustained_seconds']),
                    'Host resource pressure exceeded the configured sustained threshold.')
         await rule('storage','panel',bool(panel.storage_error),'History storage could not be written.')
+        policy = getattr(panel,'policy',None)
+        if policy:
+            for key in ('Bot warning','Bot critical','Host warning','Host critical','Swap activity','Sustained growth'):
+                await rule('memory_'+key.lower().replace(' ','_'),'resources',key in policy.alerts,
+                           key+' · review sustained memory, swap and workload history.')
+            await rule('maintenance_error','panel',bool(policy.error or panel.resources.error),
+                       'Check maintenance settings and resource storage.')
         total = sum(panel.dropped.values())
         previous = getattr(self,'dropped',0)
         if total > previous:

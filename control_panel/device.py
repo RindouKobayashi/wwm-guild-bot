@@ -333,6 +333,10 @@ class Devices:
     async def backup_create(self,request):
         browser=self.browser(request);body=await request.json()
         if body.get('confirmed') is not True:raise web.HTTPBadRequest(text='Review the included databases before creating a backup.')
+        if getattr(self.panel,'busy',False):raise web.HTTPConflict(text='Panel operation in progress.')
+        return await self.snapshot(browser)
+
+    async def snapshot(self,browser=None):
         if self.backup_busy:raise web.HTTPConflict(text='A backup is already running.')
         self.backup_busy=True
         cancel=__import__('threading').Event()
@@ -378,6 +382,8 @@ class Devices:
             try:return await self.local_io(create)
             except asyncio.CancelledError:cancel.set();raise
             except BaseException:self.backup_busy=False;raise
+        if browser is None:
+            return await work()
         try:return await self.start_job(browser,'backup/create',work)
         except BaseException:self.backup_busy=False;raise
     async def backup_download(self,request):

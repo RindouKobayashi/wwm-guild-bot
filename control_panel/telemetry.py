@@ -2,6 +2,7 @@
 import contextvars
 import json
 import logging
+import math
 import os
 import queue
 import threading
@@ -19,6 +20,8 @@ _queue = queue.Queue(maxsize=512)
 _started = False
 _lock = threading.Lock()
 _dropped = 0
+_profile_at = 0
+_notice = None
 _boot = uuid.uuid4().hex
 
 def enabled():
@@ -43,7 +46,7 @@ def emit(kind, data):
         _dropped += 1
 
 def _worker():
-    global _dropped
+    global _dropped, _profile_at, _notice
     carry = None
     while True:
         first = carry if carry is not None else _queue.get()
@@ -66,7 +69,11 @@ def _worker():
             request = urllib.request.Request('http://127.0.0.1:8770/internal/ingest', data=body,
                 headers={'Authorization': 'Bearer ' + os.environ['WWM_PANEL_INGEST_SECRET'], 'Content-Type': 'application/json'})
             with urllib.request.urlopen(request, timeout=1) as response:
-                response.read(100)
+                reply = json.loads(response.read(1024))
+                if reply.get('profile'):
+                    _profile_at = reply['profile']
+                if reply.get('notice'):
+                    _notice = reply['notice']
         except Exception:
             _dropped += len(batch)
 
@@ -157,7 +164,20 @@ def attach_logging():
 async def heartbeat(bot=None):
     import asyncio
     from .version import versions
+    global _notice
+    from .vitals import counts, Profile
+    profile = Profile()
     runtime = await asyncio.to_thread(versions)
+    due = time.monotonic()
+    delivery = None
+    async def notify(state):
+        try:
+            owner = await bot.fetch_user(bot.owner_id)
+            await owner.send('WWM control panel · ' + ('Resource alert. Check Resources and Incidents.' if state == 'alert' else 'Resource pressure cleared.'))
+            return 'Delivered'
+        except Exception:
+            return 'Delivery failed'
+    delivery_status = None
     while True:
         data = {'connected': bool(bot and bot.is_ready()), 'gateway_latency_ms':
                 round(bot.latency*1000, 2) if bot and bot.is_ready() else None, 'dropped': _dropped}
@@ -172,9 +192,28 @@ async def heartbeat(bot=None):
                         from .jobs import states
                         job_name = getattr(value.coro,'panel_job_name',None)
                         tasks.append(dict(states.get(job_name,{}), name=job_name or type(cog).__name__+'.'+name,
+                            periodic_seconds=(value.seconds or 0)+60*(value.minutes or 0)+3600*(value.hours or 0),
                             instrumented=bool(job_name), running=value.is_running(), failed=value.failed(),
                             next_run=value.next_iteration.timestamp() if value.next_iteration else None))
             data['tasks'] = tasks
+            data['ready'] = bool(data['connected'] and getattr(bot,'panel_ready',False))
+            data['cog_failures'] = getattr(bot,'panel_cog_failures',0)
+            try:
+                data['counts'] = counts(bot, time.monotonic()-due, _queue.qsize())
+            except Exception:
+                data['diagnostic_error'] = True
+            data['profile'] = profile.poll(_profile_at)
+            if delivery and delivery.done():
+                delivery_status = delivery.result()
+                delivery = None
+            if data['ready'] and _notice in ('alert','clear') and not delivery:
+                delivery = asyncio.create_task(notify(_notice))
+                _notice = None
+                delivery_status = 'Sending'
+            data['notification'] = delivery_status
             data['action_port'] = getattr(getattr(bot, 'panel_bridge', None), 'port', None)
+        if data['gateway_latency_ms'] is not None and not math.isfinite(data['gateway_latency_ms']):
+            data['gateway_latency_ms'] = None
         emit('heartbeat', data)
+        due = time.monotonic()+5
         await asyncio.sleep(5)

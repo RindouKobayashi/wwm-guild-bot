@@ -1,0 +1,47 @@
+aside{overflow-y:auto}
+#main-navigation button{min-height:38px;padding-block:9px}
+.nav-category{color:#9399b2;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin:13px 10px 5px}
+.fleet-grid,.fleet-fields,.pulse{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.fleet-grid .panel{margin:0;min-width:0}
+.fleet-fields,.pulse{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));margin:18px 0}
+.pulse{align-items:center;background:linear-gradient(110deg,#191d2b,#171924 75%);border-top:2px solid #a58de8}
+.pulse strong{display:block;font-size:clamp(19px,2vw,26px);font-variant-numeric:tabular-nums;margin:8px 0}
+.pulse small,.fleet-grid small,.graph small{display:block;color:#a9afc4;line-height:1.55;margin:8px 0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0}
+.facts dt{color:#aab1c6;text-transform:capitalize}
+.facts dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.fleet-fields label,.fleet-options{display:grid;gap:10px;color:#bec4d9}
+.fleet-options label,.graph label{cursor:pointer}
+.fleet-fields input,.fleet-fields select{min-width:0;width:100%}
+.graph svg,.graph input[type=range]{width:100%;display:block;accent-color:#b09cff}
+.graph .controls,.pulse .controls,.graph .panel-heading,.graph-readout{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.graph-readout{justify-content:space-between;font-variant-numeric:tabular-nums}
+.graph .controls button{padding:7px 10px}
+.graph select{max-width:100%}
+.panel details summary{cursor:pointer;padding:8px 0;overflow-wrap:anywhere}
+@media(max-width:760px){.nav-category{display:none}.pulse{grid-template-columns:1fr 1fr}.pulse .controls{grid-column:1/-1}.graph .controls{gap:6px}.graph input{max-width:100%}}
+@media(max-width:420px){.pulse{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.app *{transition:none!important;animation:none!important}}
+
+#main-navigation .page-label{font:inherit;width:auto;text-align:left}
+.header-right button{padding:6px 9px}
+@media(min-width:761px){
+ .compact aside{width:80px;padding-inline:12px}
+ .compact .workspace{width:calc(100% - 80px);margin-left:80px}
+ .compact .brand div,.compact .sidebar-bottom,.compact .nav-category,.compact .page-label,.compact .nav-dot,.compact .incident-count{display:none}
+ .compact nav button,.compact .brand{justify-content:center}
+}
+@media(max-width:760px){.collapse-nav{display:none}.header-right{flex-wrap:wrap}.header-right select{max-width:38vw}}
+:root.light{color-scheme:light;background:#f2f5fb;color:#172034}
+.light :is(.app,.workspace,main){background:#f2f5fb;color:#172034}
+.light :is(aside,header,.panel,.pulse,.service-card,.stat,dialog,.toolbar,.log-window,.log-row,.tabs,.event,pre,details,table,th,td,.notice,.table-scroll,.task-row,.drawer-heading,.card,.stat-top,.resource-details,.json-children){background:#fff;color:#1d263d;border-color:#dce2ee}
+.light :is(h1,h2,h3,h4,strong,b,dt,dd,label,code,.page-label,.breadcrumb,.brand,.graph-readout span,.fleet-grid h2,.graph label,.page-heading p){color:#222b43!important}
+.light :is(.muted,small,.nav-category,.facts dt,time,.eyebrow,.live,.brand div>span,.sidebar-bottom,.resource span,.stat p,.panel-heading h2 span){color:#505f79}
+.light :is(input,select,textarea,button.subtle,nav button){color:#273452;background:#f7f8fc;border-color:#ccd4e3}
+.light :is(nav button:hover,nav button.active,.tabs button[aria-selected=true]){background:#e4e1fe;color:#413285;border-color:#bcb5eb}
+.light .graph svg path{filter:brightness(.72)}
+.light .notice.warning{background:#fff5dc;color:#674311}
+.light .notice.error{background:#fff1ed;color:#852722}
+.light .badge{background:#eef0f8;color:#414965}
+.light .badge.healthy,.light .badge.succeeded{background:#dcf7e9;color:#0c6348}
+.light .badge.degraded,.light .badge.failed{background:#fee4dc;color:#812b1d}

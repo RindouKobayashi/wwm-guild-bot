@@ -69,6 +69,7 @@ class Operations:
         body=await request.json();tool=request.match_info['id']
         try:inputs=tools.validate(tool,body.get('inputs',{}))
         except (ValueError,TypeError) as exc:raise web.HTTPBadRequest(text=str(exc)) from None
+        if getattr(self.panel,'busy',False):raise web.HTTPConflict(text='Panel maintenance in progress.')
         self.api_active=True
         async def work(record):
             process=None
@@ -174,6 +175,7 @@ class Operations:
             if self.panel.environment=='production' and body.get('confirmation')!=self.panel.hostname:raise web.HTTPBadRequest(text='Type the production machine name to confirm.')
         self.bridge_port()
         if self.action_active:raise web.HTTPConflict(text='Another message action is in progress.')
+        if getattr(self.panel,'busy',False):raise web.HTTPConflict(text='Panel maintenance in progress.')
         self.action_active=True
         async def work(record):
             if mode=='execute':

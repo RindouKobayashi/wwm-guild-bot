@@ -93,6 +93,8 @@ class Supervisor:
     async def states(self, include_tailscale=True):
         activity = await self.activity_state()
         bot_external = await asyncio.to_thread(external_bot)
+        live = {c.pid for c in self.children.values() if c.poll() is None}
+        self.process_metrics = {pid: p for pid, p in getattr(self,'process_metrics',{}).items() if pid in live}
         result = {}
         for name in ('bot', 'activity', 'tunnel'):
             child = self.children.get(name)
@@ -107,7 +109,9 @@ class Supervisor:
                             'pid': child.pid if owned else None, 'local_health': activity if name == 'activity' else None}
             if owned:
                 try:
-                    proc = self.process_metrics.setdefault(child.pid, psutil.Process(child.pid))
+                    proc = self.process_metrics.get(child.pid)
+                    if not proc or not proc.is_running():
+                        proc = self.process_metrics[child.pid] = psutil.Process(child.pid)
                     result[name].update(uptime_seconds=int(time.time()-proc.create_time()), memory_bytes=proc.memory_info().rss,
                                         cpu_percent=proc.cpu_percent())
                 except psutil.Error:
@@ -200,9 +204,12 @@ class Supervisor:
         if self.children[name].poll() is not None:
             raise RuntimeError('Service exited during startup. Inspect local logs.')
 
-    async def stop(self, name):
-        getattr(self,'expected_running',set()).discard(name)
+    async def stop(self, name, *, graceful_only=False):
         child = self.children.get(name)
+        if graceful_only and (name != 'bot' or child is None or child.poll() is not None
+                              or not self.identities.get(name) or not child.stdin or child.stdin.closed):
+            raise RuntimeError('Cooperative shutdown unavailable. No signal sent.')
+        getattr(self,'expected_running',set()).discard(name)
         if not child or child.poll() is not None:
             if self.last.get(name, {}).get('ownership') == 'external':
                 raise RuntimeError('External services cannot be stopped from the panel.')
@@ -216,6 +223,9 @@ class Supervisor:
                 child.send_signal(signal.CTRL_BREAK_EVENT if os.name == 'nt' else signal.SIGTERM)
             await asyncio.to_thread(child.wait, 10)
         except (subprocess.TimeoutExpired, OSError):
+            if graceful_only:
+                self.expected_running.add(name)
+                raise RuntimeError('Bot did not stop gracefully. Automatic forced termination refused.')
             graceful = False
             # Capture only current descendants before terminating the parent;
             # psutil checks process birth time before sending termination.
@@ -249,7 +259,7 @@ class Supervisor:
             self.lock.close(); self.lock = None
         return 'Graceful shutdown' if graceful else 'Forced termination after graceful shutdown timeout'
 
-    async def action(self, service, action):
+    async def action(self, service, action, *, graceful_only=False, preflight=None):
         async with self.guard:
             self.progress = []
             messages = []
@@ -257,6 +267,9 @@ class Supervisor:
             states = await self.states()
             if action != 'stop' and any(states[t]['ownership'] == 'external' for t in targets):
                 raise RuntimeError('Stack contains externally managed services. Stop their original launcher before taking ownership.')
+            if preflight is not None:
+                # Revalidate after potentially slow health probes, under the service lock.
+                await preflight(states[service])
             if action in ('stop', 'restart'):
                 # Individual destructive actions refuse external ownership. A
                 # stack stop leaves external services alone and stops owned ones.
@@ -266,7 +279,8 @@ class Supervisor:
                         continue
                     self.progress.append({'service':target,'action':'stop','state':'running','time':time.time()})
                     try:
-                        messages.append(target + ': ' + await self.stop(target))
+                        stopped = await self.stop(target, graceful_only=True) if graceful_only else await self.stop(target)
+                        messages.append(target + ': ' + stopped)
                     except BaseException:
                         self.progress[-1]['state'] = 'failed'
                         raise

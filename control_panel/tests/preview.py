@@ -3,6 +3,7 @@
 python -m control_panel.tests.preview; open http://127.0.0.1:8771
 This is deliberately separate from the authenticated production application.
 """
+from control_panel.maintenance import DEFAULT
 import math
 import time
 from pathlib import Path
@@ -21,6 +22,9 @@ def create_app():
             'bot_id':'000000000000000000','sampled_at':time.time(),'csrf':'fixture','busy':True,'services':services,
             'host':{'cpu_percent':14,'memory_percent':36,'memory_used':3*1024**3,'memory_total':8*1024**3,'disk_free':48*1024**3,'temperature_c':None},
             'other_url':'','dropped':{},'operations':[],'incidents':[],
+            'resources':{'host':{'available':2048,'total':4096,'swap':12,'cores':[14,25,6,18]},
+                         'bot':{'rss':491,'pid':123,'cpu':2.1},'panel':{'rss':65}},
+            'maintenance':{'settings':DEFAULT,'events':[],'alerts':[]},'trend':{'1h':9},
             'authentication':{'mode':'preview only','token_expiry':'Unknown'}})
     async def listing(request):
         kind=request.match_info['collection']
@@ -65,6 +69,19 @@ def create_app():
         path=(ROOT/(request.match_info['path'] or 'index.html')).resolve()
         if not path.is_relative_to(ROOT) or not path.is_file():raise web.HTTPNotFound()
         return web.FileResponse(path)
+    async def resources(request):
+        now=time.time()
+        span=int(request.query.get('range',86400))
+        return web.json_response(dict(start=now-span,end=now,step=span/100,
+            points=[[now-span+i*span/100,dict(host=dict(available=2048),bot=dict(id='demo',rss=340+i*1.5+12*math.sin(i)),panel=dict(rss=65))] for i in range(101)]))
+    async def observations(request):
+        return web.json_response(dict(checked_at=time.time(),future_samples_excluded=False,
+            windows={f'{h}h':dict(expected=h*60,bot_samples=min(4320,h*60),uninterrupted=h<=72,
+                       ready_samples=min(4320,h*60),heartbeat_samples=min(4320,h*60),process_changes=0,
+                       latest_segment_hours=min(h,72),latest_segment_change_mib=28,latest_segment_changes={},
+                       minimum_available_mib=1200,peak_bot_mib=540,swap_out_samples=0) for h in (24,72,168)}))
+    app.router.add_get('/api/resources/observations',observations)
+    app.router.add_get('/api/resources',resources)
     app.router.add_get('/api/status',status)
     app.router.add_get('/api/analytics',analytics)
     app.router.add_get('/api/jobs',jobs)
