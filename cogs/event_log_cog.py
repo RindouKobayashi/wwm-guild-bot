@@ -156,7 +156,7 @@ class EventLogCog(commands.Cog):
         await interaction.response.defer(ephemeral=True)
         try:
             new_count = await self._poll()
-            await interaction.followup.send(f"✅ Polled. {new_count} new event(s) found.", ephemeral=True)
+            await interaction.followup.send(f"✅ Posted {new_count} new event(s).", ephemeral=True)
         except Exception as e:
             await interaction.followup.send(f"❌ Poll error: {e}", ephemeral=True)
 
@@ -197,9 +197,11 @@ class EventLogCog(commands.Cog):
             return 0
 
         # Process events in chronological order
+        posted = 0
         for event in new_events:
             try:
-                await self._post_event(channel, event)
+                if await self._post_event(channel, event):
+                    posted += 1
             except Exception as e:
                 logger.error(
                     "Guild event post failed (%s, %s): %s",
@@ -208,15 +210,14 @@ class EventLogCog(commands.Cog):
 
         max_ts = max(e["timestamp"] for e in new_events)
         await set_last_timestamp(max_ts)
-        return len(new_events)
+        return posted
 
-    async def _post_event(self, channel: discord.TextChannel, event: Dict):
+    async def _post_event(self, channel: discord.TextChannel, event: Dict) -> bool:
         cat, ev, extra = event["category_id"], event["event_id"], event["extra"]
         display = format_event(cat, ev, extra, boss_names=BOSS_NAMES)
-        if display.visibility == "diagnostic":
-            logger.debug("Unmapped or unsupported guild event details (%s, %s)", cat, ev)
         if display.visibility != "channel":
-            return  # No staff or digest destination has been configured.
+            logger.debug("Unmapped guild event (%s, %s)", cat, ev)
+            return False
 
         player = lookup_player(cat, ev, extra)
         if player:
@@ -237,6 +238,7 @@ class EventLogCog(commands.Cog):
         )
         embed.set_footer(text=display.category)
         await channel.send(embed=embed, allowed_mentions=discord.AllowedMentions.none())
+        return True
 
     # --- Name Resolution ---
 

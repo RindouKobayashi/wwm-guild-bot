@@ -47,12 +47,6 @@ TITLES = {
     (8, 45): "Wall of Glory: Guild Activity polished", (8, 46): "Wall of Glory: Guild Activity display updated",
 }
 
-STAFF_ONLY = {
-    (1, 3), (1, 4), (1, 5), (2, 6), (2, 7), (2, 8), (2, 9),
-    (3, 12), (3, 25), (4, 29), (4, 30),
-}
-QUIET = ({key for key in TITLES if key[0] == 7}
-         | {(3, 11), (3, 24), (8, 39), (8, 40), (8, 42), (8, 43), (8, 45), (8, 46)})
 # Only events that already resolved names in the old formatter use its resolver.
 EXISTING_LOOKUPS = {(1, 2), (4, 13), (4, 14), (4, 15)}
 _ID = re.compile(r"[0-9]{1,8}", re.ASCII)
@@ -138,10 +132,9 @@ def format_event(category, event_id, extra, *, actor=None, boss_names=None):
     if title is None:
         return EventDisplay(name, "Unmapped guild event", visibility="diagnostic")
     if not isinstance(extra, (list, tuple)):
-        return EventDisplay(name, title, visibility="diagnostic")
+        return EventDisplay(name, title)
     a, b = _at(extra, 0), _at(extra, 1)
     display_actor = _text(actor) or "A guild member"
-    visibility = "staff" if key in STAFF_ONLY else "quiet" if key in QUIET else "channel"
     body = ""
 
     if key == (1, 1):
@@ -202,11 +195,8 @@ def format_event(category, event_id, extra, *, actor=None, boss_names=None):
         body = (f"**{honoree}** earned this week's honor." if honoree
                 else "A guild member earned this week's honor. See the in-game log for the recipient.")
 
-    details = {(3, 10), (4, 13), (4, 14), (4, 15), (4, 18), (4, 19),
-               (4, 28), (4, 37), (5, 21), (5, 22), (5, 23)}
-    if key in details and not body:
-        return EventDisplay(name, title, visibility="diagnostic")
-    return EventDisplay(name, title, body, visibility)
+    # Show every recognized event, even when only its title and timestamp are safe.
+    return EventDisplay(name, title, body)
 
 
 def iter_event_rows(event_logs):

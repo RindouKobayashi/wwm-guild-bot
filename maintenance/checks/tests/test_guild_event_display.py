@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import AsyncMock, patch
 
 from utility.guild_event_display import (
-    CATEGORY_NAMES, STAFF_ONLY, TITLES, format_event, iter_event_rows, lookup_player,
+    CATEGORY_NAMES, TITLES, format_event, iter_event_rows, lookup_player,
 )
 
 PID = "FixturePlayer001"
@@ -17,11 +17,16 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 class GuildEventDisplayTests(unittest.TestCase):
-    def test_all_47_installed_pairs_have_distinct_policies(self):
+    def test_all_47_installed_pairs_are_visible(self):
         self.assertEqual(set(CATEGORY_NAMES), set(range(1, 9)))
         self.assertEqual({ev for _, ev in TITLES}, set(range(1, 48)))
         self.assertEqual(len(TITLES), 47)
-        self.assertEqual(format_event(1, 5, [PID, 10403]).visibility, "staff")
+        for key, title in TITLES.items():
+            with self.subTest(key=key):
+                for extra in ([], [PID, 10403], None):
+                    event = format_event(*key, extra)
+                    self.assertEqual((event.visibility, event.title), ("channel", title))
+                    self.assertNotIn(PID, event.body)
         self.assertNotIn("Invited + Joined", format_event(1, 5, []).title)
         self.assertIn("joined", format_event(1, 1, []).title)
         self.assertIn("automatically", format_event(2, 9, []).title)
@@ -40,13 +45,13 @@ class GuildEventDisplayTests(unittest.TestCase):
                 self.assertNotIn("Boss", view.body)
                 self.assertNotIn("Lucky Seventeen", view.body)
         self.assertEqual(format_event(5, 21, [3, 550]).body, "Rank: **3**")
-        self.assertEqual(format_event(5, 21, ["oops", True]).visibility, "diagnostic")
+        self.assertEqual(format_event(5, 21, ["oops", True]).body, "")
 
-    def test_fortune_and_wall_routine_events_are_quiet(self):
+    def test_fortune_and_wall_routine_events_are_visible(self):
         for n in (31, 32, 33, 34, 35, 36, 47):
             with self.subTest(event=n):
                 view = format_event(7, n, [PID, 10403, 500, 500])
-                self.assertEqual(view.visibility, "quiet")
+                self.assertEqual(view.visibility, "channel")
                 self.assertNotIn("10403", view.body)
         first = format_event(7, 35, [PID, 10403, 5, 500])
         weekly = format_event(7, 36, [PID, 10403, 5, 500])
@@ -55,13 +60,11 @@ class GuildEventDisplayTests(unittest.TestCase):
         self.assertIn("500", first.body)
         self.assertEqual(format_event(4, 28, [11]).body, "Reached level 11.")
         for n in (39, 40, 42, 43, 45, 46):
-            self.assertEqual(format_event(8, n, []).visibility, "quiet")
+            self.assertEqual(format_event(8, n, []).visibility, "channel")
         for n in (38, 41, 44):
             view = format_event(8, n, [PID, 10403])
             self.assertEqual(view.visibility, "channel")
             self.assertNotIn(PID, view.body)
-        for key in STAFF_ONLY:
-            self.assertEqual(format_event(*key, []).visibility, "staff")
 
     def test_scheduled_times_and_safe_player_names(self):
         view = format_event("4", "13", [PID, 10403, [19, 15]], actor="@everyone *example*")
@@ -72,7 +75,7 @@ class GuildEventDisplayTests(unittest.TestCase):
         self.assertIsNone(lookup_player(7, 35, [PID, 10403]))
         self.assertIn("Day 6, 20:30", format_event(4, 18, [[6, 20, 30], [7, 19, 15]]).body)
         self.assertIn("Day 2, 18:15", format_event(4, 19, [5, [2, 18, 15]]).body)
-        self.assertEqual(format_event(4, 19, [5, [8, 25, 61]]).visibility, "diagnostic")
+        self.assertEqual(format_event(4, 19, [5, [8, 25, 61]]).body, "")
 
     def test_malformed_or_future_data_never_gets_published(self):
         self.assertEqual(format_event(13, 51, ["SECRET"]).visibility, "diagnostic")
@@ -107,9 +110,10 @@ class GuildEventCogTests(unittest.IsolatedAsyncioTestCase):
         cog = cogmod.EventLogCog(bot)
         cog._resolve_name = AsyncMock(return_value="@everyone *fixture*")
         payload = {"result": {"event_log": {"event_logs": {
-            "1": [[5, TS + 2, [PID, 10403]], [2, TS + 4, [PID, 10403]]],
+            "1": [[5, TS + 2, [PID, 10403]], [2, TS + 4, [PID, 10403]], [3, TS + 8, [PID, 10403]]],
             "4": [[28, TS + 3, [11]]], "5": [[21, TS + 1, [3, 2]]],
-            "7": [[35, TS + 6, [PID, 10403, 500, 500]]],
+            "7": [[35, TS + 6, [PID, 10403, 500, 500]], [31, TS + 9, [PID, 10403]],
+                  [32, TS + 10, []], [33, TS + 11, [200]]],
             "8": [[38, TS + 5, [PID, 10403]]],
             "13": [[51, TS + 7, ["DO NOT SHOW THIS"]]],
         }}}}
@@ -118,17 +122,21 @@ class GuildEventCogTests(unittest.IsolatedAsyncioTestCase):
                             get_last_timestamp=AsyncMock(return_value=TS),
                             set_last_timestamp=write_cursor, fetch_event_log_raw=AsyncMock(return_value=payload)):
             count = await cog._poll()
-        self.assertEqual(count, 7)  # examined, not number posted
-        write_cursor.assert_awaited_once_with(TS + 7)
-        self.assertEqual(channel.send.await_count, 4)
+        self.assertEqual(count, 10)
+        write_cursor.assert_awaited_once_with(TS + 11)
+        self.assertEqual(channel.send.await_count, 10)
         cog._resolve_name.assert_awaited_once_with(PID, 10403)
         adapter._wwm_api_post.assert_not_called()
         calls = [call.kwargs for call in channel.send.await_args_list]
         self.assertEqual([k["embed"].footer.text for k in calls],
-                         ["Guild War", "Events", "Members", "Wall of Glory"])
+                         ["Guild War", "Members", "Events", "Members", "Wall of Glory",
+                          "Fortune Tree", "Members", "Fortune Tree", "Fortune Tree", "Fortune Tree"])
         self.assertIn("Jesting Hero", calls[0]["embed"].description)
-        self.assertIn("Reached level 11", calls[1]["embed"].description)
-        self.assertIn("member left", calls[2]["embed"].title.lower())
+        self.assertIn("Member invited", calls[1]["embed"].title)
+        self.assertIn("Reached level 11", calls[2]["embed"].description)
+        self.assertIn("member left", calls[3]["embed"].title.lower())
+        self.assertIn("Member removed", calls[6]["embed"].title)
+        self.assertIn("watered", calls[7]["embed"].title)
         self.assertTrue(all(call["allowed_mentions"].to_dict() == {"parse": []} for call in calls))
         combined = " ".join(f"{call['embed'].title} {call['embed'].description}" for call in calls)
         for forbidden in ("10403", PID, "@everyone", "DO NOT SHOW THIS", "Invited + Joined"):
