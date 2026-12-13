@@ -283,7 +283,8 @@ class Maintenance:
         result = 'failed or interrupted'
         async def preflight(current):
             disk = await asyncio.to_thread(versions)
-            if any(disk[k]!=panel.running_versions[k] for k in ('runtime_id','asset_version')):
+            verified = getattr(panel, 'deployment_baseline', panel.running_versions)
+            if any(disk[k]!=verified[k] for k in ('runtime_id','asset_version')):
                 raise RuntimeError('Deployment changed. Review it before restarting manually.')
             now = time.time()
             child = sup.children.get('bot')

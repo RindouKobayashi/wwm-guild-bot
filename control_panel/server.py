@@ -24,6 +24,7 @@ from .storage import Store
 from .supervisor import BOT, Supervisor, FileLock
 from .incidents import Monitor
 from .version import versions
+from .updates import install_updates
 from .history import History, HistoryBusy
 
 PUBLIC = Path(__file__).parent/'public'
@@ -49,6 +50,7 @@ class Panel:
         self.monitor = Monitor()
         self.running_versions = versions()
         self.disk_versions = self.running_versions
+        self.deployment_baseline = self.running_versions
         self.operational_cache={'incidents':[],'operations':[],'updated_at':None}
         self.indexing_cache={'complete':False,'cursor':0,'target':None}
         self.authentication_mode=self.auth_mode()
@@ -144,7 +146,7 @@ class Panel:
                 self.status.update(incidents=self.operational_cache['incidents'], progress=getattr(self.supervisor,'progress',[]),
                     history_updated_at=self.operational_cache['updated_at'],indexing=self.indexing_cache,
                     versions={'running':self.running_versions,'disk':self.disk_versions,
-                        'restart_required':any(self.running_versions[k]!=self.disk_versions[k] for k in ('runtime_id','asset_version'))})
+                        'restart_required':any(self.deployment_baseline[k]!=self.disk_versions[k] for k in ('runtime_id','asset_version'))})
                 if tick % 12 == 0:
                     self.enqueue({'kind': 'metric', 'time': now, 'source': 'panel', 'environment': self.environment,
                                   'data': host})
@@ -344,6 +346,7 @@ def create_app(panel):
     app = web.Application(middlewares=[security], client_max_size=1024*1024)
     from .operations import install
     panel.workspace = install(app, panel)
+    install_updates(app, panel)
     from .device import install as install_devices
     panel.devices = install_devices(app, panel)
     async def status(request):

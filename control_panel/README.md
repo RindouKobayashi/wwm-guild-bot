@@ -159,3 +159,25 @@ For a read-only local fixture preview, run `python -m control_panel.tests.previe
 React Bits SpotlightCard, MagicBento and AnimatedContent are bundled locally. MagicBento's demo artwork/icon dependencies were removed; runtime data replaces the demo content. Client-only directives were removed for this Vite app. See `REACT-BITS-LICENSE.md` and `THIRD_PARTY.md`. Reduced motion and keyboard focus are supported.
 
 Actual Raspberry Pi hardware, its Tailscale route and live game login must be validated on that device; local tests do not establish remote production readiness.
+
+## Bot-only updates (opt-in)
+
+Restart the panel manually once to install this feature. On the Pi, enable it for the normal
+launcher with `WWM_PANEL_BOT_UPDATES=1 bash run.sh`. Git must already be configured to fetch
+non-interactively over HTTPS or SSH from `origin`, with the current branch tracking an origin
+branch. The panel does not request or expose Git credentials. Leave this option off on hosts
+that should not receive remote deployment actions.
+
+**Updates → Check for changes** fetches into a panel-specific Git ref. It does not edit the
+checkout or stop any service. Review the exact commit and the list of changed files. The
+review expires after ten minutes. When ready, type the displayed host and environment
+and choose **Apply update and restart bot**. Only bot entry-point or cog changes, optionally
+accompanied by offline tests, qualify. Panel, Activity, shared utility, assets, requirements,
+and all other changes are manual; a dirty or diverged branch is refused.
+
+The panel fast-forwards only to the reviewed commit, then requests a graceful bot-only
+restart. It refuses while the bot is busy or another launch or maintenance action is pending.
+Success requires a fresh heartbeat from the replacement process at the reviewed revision.
+If Git updated but the bot did not start or become ready, read the separate failure in
+Services and inspect the logs; the panel does not automatically retry, force-stop, reset,
+or roll back. Keep SSH for recovery and panel self-updates.
