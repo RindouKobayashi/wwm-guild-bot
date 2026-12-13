@@ -1038,43 +1038,39 @@ async def get_bulk_topics_likes(
         return {}
 
     logger.debug(f"Bulk topics likes: fetching for {len(targets)} targets")
-    coros = [get_topics_likes(uuid, hostnum) for uuid, hostnum in targets]
+    async def fetch_count(uuid, hostnum):
+        try:
+            result = await get_topics_likes(uuid, hostnum)
+        except Exception as exc:
+            # Keep only the error type, not the exception traceback or payload.
+            logger.debug("Bulk topics likes: request failed (%s)", type(exc).__name__)
+            return 0, 'failed'
+        if result is None:
+            return 0, 'timeout'
+        if not isinstance(result, dict):
+            return 0, 'failed'
+
+        data = result.get('result')
+        if data is None or data == {}:
+            return 0, 'empty'
+        topic = data.get(129, data.get('129')) if isinstance(data, dict) else None
+        count = topic.get('n_likes', 0) if isinstance(topic, dict) else 0
+        # Reject malformed counts instead of retaining arbitrary response data.
+        return (count if isinstance(count, int) else 0), 'data'
+
+    # Extract the count inside each request task so gather keeps only small
+    # results while slower requests finish. The queue and cap stay the same.
+    coros = [fetch_count(uuid, hostnum) for uuid, hostnum in targets]
     results = await run_concurrent(coros, max_concurrency=max_concurrency)
     logger.debug(f"Bulk topics likes: all {len(targets)} requests completed")
     likes: Dict[str, int] = {}
-    # Debug counters
-    _none_count = 0
-    _empty_count = 0
-    _data_count = 0
+    _none_count = _empty_count = _data_count = 0
     for (uuid, _), result in zip(targets, results):
-        n = 0
-        if result is None:
-            _none_count += 1
-            logger.debug(f"Bulk topics likes: result is None (timeout) for {uuid}")
-        elif isinstance(result, dict):
-            result_data = result.get('result')
-            if result_data is None or result_data == {}:
-                _empty_count += 1
-                # Log first 5 empty results with full response for debugging
-                #if _empty_count <= 5:
-                logger.debug(f"Bulk topics likes: empty result for {uuid}, full response = {result}")
-            else:
-                _data_count += 1
-                # Log all responses with data
-                logger.debug(f"Bulk topics likes: data result for {uuid}, full response = {result_data}")
-                # Handle both int and string keys from the API
-                if isinstance(result_data, dict):
-                    topic_129 = None
-                    for key in (129, "129"):
-                        if key in result_data:
-                            topic_129 = result_data[key]
-                            break
-                    if topic_129 is None:
-                        topic_129 = {}
-                    if isinstance(topic_129, dict):
-                        n = topic_129.get('n_likes', 0)
-        else:
-            logger.debug(f"Bulk topics likes: unexpected result type for {uuid}: {type(result).__name__}")
+        # An individually cancelled request can still be returned by gather.
+        n, kind = result if isinstance(result, tuple) else (0, 'failed')
+        _none_count += kind == 'timeout'
+        _empty_count += kind == 'empty'
+        _data_count += kind == 'data'
         likes[uuid] = n
     logger.debug(f"Bulk topics likes: summary — {_data_count} with data, {_empty_count} empty, {_none_count} timeouts")
     return likes
