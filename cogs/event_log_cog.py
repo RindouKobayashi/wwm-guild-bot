@@ -8,7 +8,7 @@ from typing import Dict, List, Any, Optional, Set, Tuple
 from settings import logger, BASE_DIR, WWM_UID, WWM_FULL_GUILD_URL, CLUB_ID, WWM_REDIS_PLAYER_URL
 from utility.wwm import _wwm_api_post
 from utility.api_constants import BOSS_NAMES
-from utility.guild_event_display import format_event, iter_event_rows, lookup_player
+from utility.guild_event_display import DIGEST, STAFF_ONLY, format_event, iter_event_rows, lookup_players
 
 # -----------------------------------------------------------------------------
 # Database path
@@ -98,6 +98,34 @@ async def get_channel_id() -> Optional[int]:
     return int(val) if val and int(val) > 0 else None
 
 
+async def get_staff_channel_id() -> Optional[int]:
+    val = await get_config("staff_channel_id", "0")
+    return int(val) if val.isascii() and val.isdecimal() and int(val) > 0 else None
+
+
+def is_staff_channel(channel, guild):
+    """Fail closed: hidden from everyone and all non-managing human roles."""
+    if not isinstance(channel, discord.TextChannel) or guild is None or channel.guild.id != guild.id:
+        return False
+    if channel.permissions_for(guild.default_role).view_channel:
+        return False
+    for role in guild.roles:
+        if not role.is_bot_managed():
+            permissions = channel.permissions_for(role)
+            if permissions.view_channel and not (permissions.manage_guild or permissions.administrator):
+                return False
+    for member, overwrite in channel.overwrites.items():
+        if isinstance(member, discord.Role) or overwrite.view_channel is not True:
+            continue
+        # Unresolved overwrite targets are not safe to treat as staff.
+        if not isinstance(member, discord.Member):
+            return False
+        permissions = channel.permissions_for(member)
+        if not (member.bot or permissions.manage_guild or permissions.administrator):
+            return False
+    return True
+
+
 async def get_last_timestamp() -> int:
     val = await get_config("last_timestamp", "0")
     return int(val)
@@ -143,8 +171,8 @@ class EventLogCog(commands.Cog):
 
     @app_commands.command(name="event_log_setup", description="Set the channel for event log posts")
     @app_commands.default_permissions(administrator=True)
-    async def event_log_setup(self, interaction: discord.Interaction):
-        view = EventLogChannelSelect(self)
+    async def event_log_setup(self, interaction: discord.Interaction, staff: bool = False):
+        view = EventLogChannelSelect(self, staff=staff)
         await interaction.response.send_message(
             "📋 Select the channel where event log messages should be posted:",
             view=view, ephemeral=True,
@@ -196,11 +224,27 @@ class EventLogCog(commands.Cog):
         if not new_events:
             return 0
 
-        # Process events in chronological order
+        # No staff events can fall back to the ordinary guild event channel.
+        staff_channel = None
+        if any((e["category_id"], e["event_id"]) in STAFF_ONLY for e in new_events):
+            staff_id = await get_staff_channel_id()
+            candidate = self.bot.get_channel(staff_id) if staff_id else None
+            if staff_id != channel_id and is_staff_channel(candidate, getattr(channel, "guild", None)):
+                staff_channel = candidate
         posted = 0
+        digest = []
+        lookup_budget = [16]
         for event in new_events:
             try:
-                if await self._post_event(channel, event):
+                key = (event["category_id"], event["event_id"])
+                destination = staff_channel if key in STAFF_ONLY else channel
+                if destination is None:
+                    continue
+                if key in DIGEST:
+                    display = await self._describe_event(event, lookup_budget)
+                    digest.append(f"**{display.title}** · <t:{event['timestamp']}:t>" +
+                                  (f"\n{display.body}" if display.body else ""))
+                elif await self._post_event(destination, event, lookup_budget):
                     posted += 1
             except Exception as e:
                 logger.error(
@@ -208,22 +252,48 @@ class EventLogCog(commands.Cog):
                     event["category_id"], event["event_id"], type(e).__name__,
                 )
 
+        if digest:
+            # Conservative aggregate size; all individual display fields are bounded.
+            page = ""
+            for entry in digest:
+                if len(page) + len(entry) + 2 > 3500:
+                    await self._send_digest(channel, page)
+                    posted += 1
+                    page = ""
+                page += ("\n\n" if page else "") + entry
+            if page:
+                await self._send_digest(channel, page)
+                posted += 1
         max_ts = max(e["timestamp"] for e in new_events)
         await set_last_timestamp(max_ts)
         return posted
 
-    async def _post_event(self, channel: discord.TextChannel, event: Dict) -> bool:
-        cat, ev, extra = event["category_id"], event["event_id"], event["extra"]
-        display = format_event(cat, ev, extra, boss_names=BOSS_NAMES)
-        if display.visibility != "channel":
-            logger.debug("Unmapped guild event (%s, %s)", cat, ev)
-            return False
+    async def _send_digest(self, channel, entries):
+        await channel.send(embed=discord.Embed(title="Guild activity digest", description=entries),
+                           allowed_mentions=discord.AllowedMentions.none())
 
-        player = lookup_player(cat, ev, extra)
-        if player:
-            display = format_event(
-                cat, ev, extra, actor=await self._resolve_name(*player), boss_names=BOSS_NAMES,
-            )
+    async def _describe_event(self, event, lookup_budget):
+        cat, ev, extra = event["category_id"], event["event_id"], event["extra"]
+        people = []
+        for pair in lookup_players(cat, ev, extra):
+            if pair is None:
+                people.append(None)
+                continue
+            cached = f"{pair[0]}@{pair[1]}" in self._name_cache
+            if not cached and lookup_budget[0] <= 0:
+                people.append(None)
+                continue
+            if not cached:
+                lookup_budget[0] -= 1
+            people.append(await self._resolve_name(*pair))
+        names = people + [None, None]
+        return format_event(cat, ev, extra, actor=names[0], target=names[1], boss_names=BOSS_NAMES)
+
+    async def _post_event(self, channel: discord.TextChannel, event: Dict, lookup_budget=None) -> bool:
+        display = await self._describe_event(event, [16] if lookup_budget is None else lookup_budget)
+        if display.visibility == "diagnostic":
+            logger.debug("Unmapped guild event (%s, %s)", event["category_id"], event["event_id"])
+            return False
         icon, color = {
             "Members": ("👥", discord.Color.green),
             "Construction": ("🏗️", discord.Color.orange),
@@ -242,30 +312,27 @@ class EventLogCog(commands.Cog):
 
     # --- Name Resolution ---
 
-    async def _resolve_name(self, pid: str, hostnum: int = 10403) -> str:
-        """Get player nickname from PID using the correct hostnum."""
-        if not isinstance(pid, str) or len(pid) != 16:
-            return truncate_pid(pid)
+    async def _resolve_name(self, pid: str, hostnum: int = 10403) -> Optional[str]:
+        """Return only a resolved name, never a raw identifier or prefix."""
         cache_key = f"{pid}@{hostnum}"
         if cache_key in self._name_cache:
             return self._name_cache[cache_key]
         name = await resolve_player_name(pid, hostnum)
-        if len(self._name_cache) >= 4096 and cache_key not in self._name_cache:
-            self._name_cache.pop(next(iter(self._name_cache)))
         if name:
+            if len(self._name_cache) >= 4096:
+                self._name_cache.pop(next(iter(self._name_cache)))
             self._name_cache[cache_key] = name
-            return name
-        self._name_cache[cache_key] = truncate_pid(pid)
-        return truncate_pid(pid)
+        return name
 
 
 # -----------------------------------------------------------------------------
 # Channel Selector View
 # -----------------------------------------------------------------------------
 class EventLogChannelSelect(discord.ui.View):
-    def __init__(self, cog: EventLogCog):
+    def __init__(self, cog: EventLogCog, *, staff: bool = False):
         super().__init__(timeout=120)
         self.cog = cog
+        self.staff = staff
 
     @discord.ui.select(
         cls=ChannelSelect,
@@ -273,9 +340,27 @@ class EventLogChannelSelect(discord.ui.View):
         placeholder="Select a text channel...",
     )
     async def channel_select(self, interaction: discord.Interaction, select: ChannelSelect):
-        channel = select.values[0]
-        await set_config("channel_id", str(channel.id))
-        await interaction.response.send_message(f"✅ Event log channel set to {channel.mention}", ephemeral=True)
+        selected = select.values[0]
+        if not interaction.guild or not interaction.permissions.administrator:
+            await interaction.response.send_message("Only a server administrator can configure this log.", ephemeral=True)
+            return
+        if self.staff:
+            channel = interaction.guild.get_channel(selected.id)
+            if selected.id == await get_channel_id() or not is_staff_channel(channel, interaction.guild):
+                await interaction.response.send_message(
+                    "Choose a separate text channel visible only to administrators or roles with Manage Server.",
+                    ephemeral=True,
+                )
+                return
+            await set_config("staff_channel_id", str(selected.id))
+            message = f"Staff guild log channel set to {selected.mention}."
+        else:
+            if selected.id == await get_staff_channel_id():
+                await interaction.response.send_message("Select a different channel from the staff log.", ephemeral=True)
+                return
+            await set_config("channel_id", str(selected.id))
+            message = f"Event log channel set to {selected.mention}."
+        await interaction.response.send_message(message, ephemeral=True)
         self.stop()
 
 

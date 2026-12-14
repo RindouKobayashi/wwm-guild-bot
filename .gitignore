@@ -30,3 +30,11 @@ control_panel/node_modules/
 # Host-approved API profiles may reference private services
 control_panel/profiles.local.json
 control_panel/devices.local.json
+
+# Root-only files generated or configured on the deployment host.
+/nohup.out
+/nul
+/renew-login.bat
+/test_translate.py
+/venv/
+/youtube_cookies.txt
