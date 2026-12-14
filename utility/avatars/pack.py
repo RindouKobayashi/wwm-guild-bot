@@ -45,6 +45,14 @@ def catalog(folder=CATALOG):
         sha = row['sha256']
         if not re.fullmatch('[0-9a-f]{64}',sha) or row['file'] != 'layers/'+sha+'.png':
             raise ValueError('Invalid layer')
+    # This receipt is independent of the asset manifest so existing packs stay usable.
+    appearance = folder/'border-selection.json'
+    if appearance.is_file():
+        policy = json.loads(appearance.read_bytes())
+        if policy['catalog_sha256'] == revision:
+            if policy['carousel_open_in_reviewed_build'] is not False:
+                raise ValueError('Unverified avatar border selection policy')
+            pack['border_selection'] = policy
     return revision, pack
 
 
@@ -116,12 +124,20 @@ def equipped(pack, actor, data, background, border):
     background = {'0':'default', '1':'black'}.get(color, background)
     if background not in item['backgrounds']:
         background = 'default'
-    frames = data.get('frames')
-    # Game carousel starts on the first frame. Snapshot it for Discord.
-    choices = list(frames[:32]) if str(data.get('carousel_enabled'))=='2' and isinstance(frames,list) else []
-    choices.append(data.get('single_frame'))
-    known = set(item['borders']) | {'0'}
-    border = next((str(v) for v in choices if str(v) in known), border)
+    known = set(item['borders']) | set(item.get('settled_borders', {})) | {'0'}
+    if 'border_selection' in pack:
+        # The installed game's carousel date gate is closed. It reads single_frame
+        # and clears the border if its table row is absent; it never substitutes art.
+        # Retain the bot's configured fallback only when no appearance was supplied.
+        if any(key in data for key in ('head', 'single_frame', 'frames', 'carousel_enabled')):
+            selected = str(data.get('single_frame'))
+            border = selected if selected in known else '0'
+    else:
+        # Preserve legacy behavior for a pack without a matching game-rule receipt.
+        frames = data.get('frames')
+        choices = list(frames[:32]) if str(data.get('carousel_enabled'))=='2' and isinstance(frames,list) else []
+        choices.append(data.get('single_frame'))
+        border = next((str(v) for v in choices if str(v) in known), border)
     if border not in known:
         border = '100014'
     return background, border, normalize_transform(data.get('head_transform'), actor)

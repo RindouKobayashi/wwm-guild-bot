@@ -1,0 +1,16 @@
+{
+  "catalog_sha256": "c9075b3ab8c0a6d686a8e8cebb5aae30aa53c3d72acddec0fc61e95061a48b11",
+  "global_patch_sha256": "5c4a1cc3fe177377d1f20004aab6b13f296f9dc9bf4f49792d64c0e3fff7b484",
+  "frame_head_consts_row": 1,
+  "frame_head_consts_row_sha256": "495d711d7277acddd5f4a25605ce04e50318cee4c0413cdb07096cf6340a9906",
+  "carousel_start_time": [
+    2999,
+    12,
+    12,
+    0,
+    0,
+    0
+  ],
+  "carousel_open_in_reviewed_build": false,
+  "missing_frame_row": "clear"
+}

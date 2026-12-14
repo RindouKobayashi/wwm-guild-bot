@@ -77,10 +77,16 @@ class Catalogue(unittest.TestCase):
         def selected(**kwargs):
             return equipped(pack,actor,kwargs,'default','100014')[1]
         self.assertEqual(selected(single_frame=0),'0')
-        self.assertEqual(selected(single_frame=123456),'100014')
+        self.assertEqual(selected(),'100014')  # Bot fallback without appearance data.
+        self.assertEqual(selected(head='1'),'0')
+        for missing in (None, 100007, 100008, 100016, 123456):
+            self.assertEqual(selected(single_frame=missing),'0')
         self.assertEqual(selected(single_frame='100021',frames=[100014],carousel_enabled=1),'100021')
-        self.assertEqual(selected(single_frame=100014,frames=[100021],carousel_enabled=2),'100021')
+        self.assertEqual(selected(single_frame=100014,frames=[100021],carousel_enabled=2),'100014')
+        self.assertEqual(selected(single_frame=100016,frames=[100021],carousel_enabled=2),'0')
+        self.assertEqual(selected(frames=[100021],carousel_enabled=2),'0')
         self.assertEqual(selected(single_frame=100021,frames=[],carousel_enabled=2),'100021')
+        self.assertEqual(selected(single_frame=100021,frames=[0,100014],carousel_enabled=2),'100021')
         self.assertEqual(recipe(pack,actor,border='0')[1]['border'],'0')
 
     def test_cocos_offsets_and_clipping(self):

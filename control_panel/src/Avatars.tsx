@@ -62,12 +62,19 @@ export default function Avatars({csrf,production,fetchJSON}:Props){
   finally{if(id===generation.current)setBusy(false)}
  }
  const current=actors.find(a=>a.avatar===spec.actor)
+ const selectedBorder=current?.borders.find(b=>b.id===spec.border)
  const matches=actors.filter(a=>a.avatar.includes(q.trim().toLowerCase())&&(filter==='All'||label(a)===filter))
  const bot=stats?.bot, transfer=stats?.transfer
  const disabled=busy||!csrf
  const options=(name:string,field:keyof Spec,choices:string[])=><label>{name}
-  <select value={spec[field]} onChange={e=>select({...spec,[field]:field==='size'?+e.target.value:e.target.value})}>
-   {choices.map(c=><option key={c} value={c}>{({vx_in:'Entrance',vx_out:'Exit',vx_dati_in:'Special entrance',play:'Normal',still:'Still'} as Record<string,string>)[c]||c}</option>)}
+  <select value={spec[field]} onChange={e=>{
+   const value=e.target.value
+   const next={...spec,[field]:field==='size'?+value:value}
+   if(field==='border'&&spec.mode!=='play'&&spec.mode!=='still'&&
+      !current?.borders.find(b=>b.id===value)?.actions.includes(spec.mode)) next.mode='play'
+   select(next)
+  }}>
+   {choices.map(c=><option key={c} value={c}>{({vx_in:'Preview entrance',vx_out:'Preview exit',vx_dati_in:'Preview special entrance',play:'Normal (settled border)',still:'Still image'} as Record<string,string>)[c]||c}</option>)}
   </select></label>
  return <section className="av-room">
   {error&&<p role="alert">{error}</p>}
@@ -85,8 +92,9 @@ export default function Avatars({csrf,production,fetchJSON}:Props){
     <p>{image?'Rendered WebP':'Default still preview · build to see your selection'}</p>
     <div className="av-row">{options('Background','background',current.backgrounds)}
      {options('Border','border',current.borders.map(b=>b.id))}
-     {options('Playback','mode',['play','still',...(current.borders.find(b=>b.id===spec.border)?.actions||[])])}
+     {options('Playback','mode',['play','still',...(selectedBorder?.actions||[])])}
      {options('Size','size',['128','256'])}</div>
+    <p>Normal keeps the equipped border settled while the portrait can animate. Border effects play once in manual previews; they do not change equipped playback.</p>
     <div className="av-row"><button disabled={disabled||!bot?.ready} onClick={()=>run('build')}>Build WebP</button>
      <button disabled={disabled||!bot?.ready} onClick={()=>run('regenerate')}>Rebuild</button>
      {image&&<a href={image} download={spec.actor+'.webp'}>Download WebP</a>}</div>
