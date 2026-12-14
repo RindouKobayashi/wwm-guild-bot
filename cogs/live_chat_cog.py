@@ -3500,6 +3500,12 @@ class LiveChatCog(commands.Cog):
         if not handled_separately and view is None:
             # Reuse the existing embed builder to get the body text via Embed.description
             embed = await self.format_message_embed(msg)
+            # NPC 1082 (Guild Steward) already has a verified embed author;
+            # the V2 wrapper normally uses the raw player fields instead.
+            if str(ext.get("npc_msg_no")) == "1082" and embed.author.name == "Guild Steward":
+                author_name = embed.author.name
+                discord_mention = None
+                head_id = head_avatar_path = None
             body_text = (embed.description or "").strip()
             # Strip the timestamp line that `format_message_embed` appended
             # to the description — the ChatMessageView footer adds its own
