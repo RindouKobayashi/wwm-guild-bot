@@ -319,7 +319,11 @@ class GuildVerificationCog(commands.Cog):
                 logger.warning("Failed to get bulk player data for membership sync")
                 return
                 
-            players = bulk_data.get('result', {})
+            players = bulk_data.get('result')
+            if not isinstance(players, dict):
+                cycle_state('Malformed bulk player result; energy evaluation skipped')
+                logger.warning("Malformed bulk player result for membership sync")
+                return
             
             guild = self.bot.get_guild(settings.DISCORD_SERVER_ID)
             if not guild:
@@ -335,7 +339,8 @@ class GuildVerificationCog(commands.Cog):
                 return
                 
             for pid, player_data in players.items():
-                if pid not in pid_to_userid_map:
+                if pid not in pid_to_userid_map or not isinstance(player_data, dict) or not player_data:
+                    # Missing profiles say nothing about guild membership.
                     continue
                     
                 user_id = pid_to_userid_map[pid]
@@ -411,39 +416,42 @@ class GuildVerificationCog(commands.Cog):
         updates = []
         for user_id, threshold, cached_energy, cached_ts, was_above, last_alert_ts in subscribers:
             pid = userid_to_pid.get(user_id)
-            player_data = players.get(pid) if pid else None
-            if not player_data:
-                report(user_id,'Player missing from API response')
+            if not pid:
+                report(user_id, 'No linked player in this poll')
                 continue
-
-            base = player_data.get('base', {}) or {}
-            resources = player_data.get('gameplay_resources', {}) or {}
-            is_online = base.get('is_online', 0) == 1
-
-            energy, has_data, _regen = _compute_energy(resources, base, is_online)
+            player_data = players.get(pid)
+            profile_missing = player_data is None or player_data == {}
             extrapolated = False
+            regen = 0
 
-            # Online alerts require fresh data: spending makes old estimates unsafe.
-            if is_online and not has_data:
-                report(user_id,'Online but energy missing; cache invalidated',presence='online')
-                updates.append((user_id, 0, 0, int(was_above), last_alert_ts))
-                continue
-            # Unknown presence must not be treated as confirmed offline.
-            if base.get('is_online') not in (0, 1):
-                report(user_id,'Presence unknown; alert evaluation skipped')
-                continue
+            if profile_missing:
+                # A successful poll can omit long-offline profiles entirely.
+                # Project from the last real reading, not an assumed zero.
+                presence = 'unknown'
+                has_data = False
+            else:
+                base = player_data.get('base') if isinstance(player_data, dict) else None
+                if not isinstance(base, dict) or base.get('is_online') not in (0, 1):
+                    report(user_id, 'Presence unknown; alert evaluation skipped')
+                    continue
+                is_online = base['is_online'] == 1
+                presence = 'online' if is_online else 'offline'
+                resources = player_data.get('gameplay_resources', {}) or {}
+                energy, has_data, regen = _compute_energy(resources, base, is_online)
+                if is_online and not has_data:
+                    report(user_id, 'Online but energy missing; cache invalidated', presence='online')
+                    updates.append((user_id, 0, 0, int(was_above), last_alert_ts))
+                    continue
 
-            if not has_data:
-                # Live service dropped the reading (offline too long) — continue
-                # from our own last sighting instead of going blind.
+            if has_data:
+                cached_energy, cached_ts = energy, now_ts
+            else:
                 energy, extrapolated = extrapolate_energy(cached_energy, cached_ts, now_ts)
                 if energy is None:
-                    report(user_id,'No usable cached energy',presence='offline',cache_time=cached_ts)
+                    reason = 'Profile missing; no usable cached energy' if profile_missing else 'No usable cached energy'
+                    report(user_id, reason, presence=presence, cache_time=cached_ts)
                     logger.debug(f"Energy alert: no live or cached energy for {user_id}, skipping")
                     continue
-            else:
-                # Fresh reading — bank it so we survive the data disappearing.
-                cached_energy, cached_ts = energy, now_ts
 
             alert, new_was_above = should_alert(
                 energy, threshold, bool(was_above), last_alert_ts, now_ts
@@ -459,7 +467,13 @@ class GuildVerificationCog(commands.Cog):
                     # Keep this crossing eligible for another delivery attempt.
                     new_was_above = False
             reason=('Alert delivered' if delivered else 'Delivery unavailable; eligible for retry') if alert else ('Already notified for this recharge' if was_above and new_was_above else 'Cooldown active' if energy>=threshold and last_alert_ts and now_ts-last_alert_ts<ALERT_COOLDOWN else 'Waiting for threshold')
-            report(user_id,reason,energy=energy,source='cache_estimate' if extrapolated else 'api_plus_offline_regeneration' if _regen else 'api',presence='online' if is_online else 'offline',cache_time=cached_ts,threshold_time=now_ts+max(0,threshold-energy)*ENERGY_REGEN_SECONDS if not is_online else None)
+            if profile_missing:
+                reason = f'Profile missing; {reason}'
+            source = 'cache_estimate' if extrapolated else 'api_plus_offline_regeneration' if regen else 'api'
+            report(user_id, reason, energy=energy, source=source, presence=presence,
+                   cache_time=cached_ts,
+                   threshold_time=now_ts + max(0, threshold-energy) * ENERGY_REGEN_SECONDS
+                   if presence != 'online' else None)
             updates.append((user_id, cached_energy, cached_ts, int(new_was_above),
                             now_ts if delivered else last_alert_ts))
 
@@ -486,6 +500,9 @@ class GuildVerificationCog(commands.Cog):
                     f"**This is a sample** — your alert is working.\n"
                     f"Your energy is **{energy:,} / {MAX_ENERGY}** right now."
                     if is_test
+                    else f"Your energy is estimated at **{energy:,} / {MAX_ENERGY}**, "
+                         f"at or above your alert threshold of **{threshold:,}**."
+                    if extrapolated
                     else f"Your energy has risen to **{energy:,} / {MAX_ENERGY}**, "
                          f"at or above your alert threshold of **{threshold:,}**."
                 )
