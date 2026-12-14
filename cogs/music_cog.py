@@ -117,6 +117,7 @@ class MusicCog(commands.Cog):
             
             search_options = {
                 'format': 'bestaudio/best',
+                'noplaylist': True,
                 'quiet': True,
                 'no_warnings': True,
                 'extract_flat': 'in_playlist',
@@ -184,6 +185,8 @@ class MusicCog(commands.Cog):
             'outtmpl': f'data/temp_audio_{guild_id}_%(epoch)s.%(ext)s',
             'quiet': True,
             'no_warnings': True,
+            'age_limit': 0,
+            'cookiefile': 'youtube_cookies.txt',
         }
         with yt_dlp.YoutubeDL(ytdlp_options) as ytdlp:
             info = ytdlp.extract_info(download_url, download=True)
