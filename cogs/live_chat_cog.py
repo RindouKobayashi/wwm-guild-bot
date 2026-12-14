@@ -380,7 +380,7 @@ class ChatMessageView(LayoutView):
         ts: int,
         discord_mention: str = "",
         head_id = None,
-        head_avatar_path: Optional[str] = None,
+        head_avatar_path: Optional[str | bytes] = None,
         accent_color: int = 0x2ECC71,
         image_url: Optional[str] = None,
         image_files: Optional[List[discord.File]] = None,
@@ -392,9 +392,9 @@ class ChatMessageView(LayoutView):
 
         if head_avatar_path:
             # Preserve original extension so animated .webp avatars stay animated
-            thumb_ext = os.path.splitext(head_avatar_path)[1] or ".png"
+            thumb_ext = ".webp" if isinstance(head_avatar_path, bytes) else os.path.splitext(head_avatar_path)[1]
             thumb_filename = f"head_{head_id}{thumb_ext}"
-            self._files.append(discord.File(head_avatar_path, filename=thumb_filename))
+            self._files.append(discord.File(io.BytesIO(head_avatar_path) if isinstance(head_avatar_path, bytes) else head_avatar_path, filename=thumb_filename))
             # Group the author name and the message body (which already includes
             # the [Translated] block from format_message_embed) into a single
             # Section so they render alongside the avatar thumbnail as one
@@ -444,7 +444,7 @@ class EmotionMessageView(LayoutView):
         emotion_id,
         emotion_path: str,
         head_id = None,
-        head_avatar_path: Optional[str] = None,
+        head_avatar_path: Optional[str | bytes] = None,
         static_preview: bool = False,
     ):
         super().__init__(timeout=None)
@@ -467,9 +467,9 @@ class EmotionMessageView(LayoutView):
 
         if head_avatar_path:
             # Preserve original extension so animated .webp avatars stay animated
-            thumb_ext = os.path.splitext(head_avatar_path)[1] or ".png"
+            thumb_ext = ".webp" if isinstance(head_avatar_path, bytes) else os.path.splitext(head_avatar_path)[1]
             thumb_filename = f"head_{head_id}{thumb_ext}"
-            self._files.append(discord.File(head_avatar_path, filename=thumb_filename))
+            self._files.append(discord.File(io.BytesIO(head_avatar_path) if isinstance(head_avatar_path, bytes) else head_avatar_path, filename=thumb_filename))
             section = Section(accessory=Thumbnail(media=f"attachment://{thumb_filename}"))
             section.add_item(TextDisplay(f"**{author_name}**"))
             container_children.append(section)
@@ -544,7 +544,7 @@ class ItemShareMessageView(LayoutView):
         discord_mention: str = "",
         caption: str = "",
         head_id=None,
-        head_avatar_path: Optional[str] = None,
+        head_avatar_path: Optional[str | bytes] = None,
     ):
         super().__init__(timeout=None)
         self._files: List[discord.File] = []
@@ -565,9 +565,9 @@ class ItemShareMessageView(LayoutView):
 
         if head_avatar_path:
             # Preserve original extension so animated .webp avatars stay animated
-            thumb_ext = os.path.splitext(head_avatar_path)[1] or ".png"
+            thumb_ext = ".webp" if isinstance(head_avatar_path, bytes) else os.path.splitext(head_avatar_path)[1]
             thumb_filename = f"head_{head_id}{thumb_ext}"
-            self._files.append(discord.File(head_avatar_path, filename=thumb_filename))
+            self._files.append(discord.File(io.BytesIO(head_avatar_path) if isinstance(head_avatar_path, bytes) else head_avatar_path, filename=thumb_filename))
             section = Section(accessory=Thumbnail(media=f"attachment://{thumb_filename}"))
             section.add_item(TextDisplay(f"**{author_name}**"))
             for child in body_children[1:]:
@@ -3280,8 +3280,8 @@ class LiveChatCog(commands.Cog):
                         if bts != {0, 1}:
                             continue
                         # Both genders present — check which ones actually have files
-                        has_female = self._avatar_path(h, BODY_TYPE_FEMALE) is not None
-                        has_male = self._avatar_path(h, BODY_TYPE_MALE) is not None
+                        has_female = self._has_avatar(h, BODY_TYPE_FEMALE)
+                        has_male = self._has_avatar(h, BODY_TYPE_MALE)
                         if has_female and not has_male:
                             self.seen_head_map.discard((h, BODY_TYPE_MALE))
                         elif has_male and not has_female:
@@ -3374,11 +3374,8 @@ class LiveChatCog(commands.Cog):
         nickname = msg.get("nickname", "Unknown")
         level = msg.get("level", 0) or 0
         sender_pid = msg.get("from_pid", None)
-        head_id = msg.get("head_id", None)
-        # Body type of the sender (0=female, 1=male). Falls back to None
-        # if the API doesn't return it for this message shape.
-        raw_body_type = msg.get("body_type", None)
-        body_type: Optional[int] = raw_body_type if raw_body_type in (0, 1) else None
+        from utility.avatars import service as avatars
+        head_id, body_type = avatars.normalize(msg.get("head_id"), msg.get("body_type"))
 
         rank_name = self._get_rank_name(sender_pid)
         author_name = (
@@ -3389,7 +3386,7 @@ class LiveChatCog(commands.Cog):
         discord_mention = self._get_discord_mention(sender_pid)
         # Body-type aware lookup: male/female senders may have different
         # avatar mappings under their respective subfolders.
-        head_avatar_path = self._avatar_path(head_id, body_type)
+        head_avatar_path = await avatars.resolve(head_id, body_type, limit=getattr(getattr(channel, "guild", None), "filesize_limit", avatars.LIMIT))
         channel_type = msg.get("channel", "club_chat")
         accent_color = {
             "club_chat": 0x2ECC71,
@@ -3640,50 +3637,9 @@ class LiveChatCog(commands.Cog):
         }
         return custom_rank_names.get(highest_rank_id, highest_rank_name)
 
-    def _avatar_path(self, head_id, body_type: Optional[int] = None) -> Optional[str]:
-        """Return absolute path to a local avatar for the given (head_id, body_type), or None.
-
-        Lookup priority (most preferred → least preferred):
-            body_type=0 (female): still_female → animated_female → still_shared → animated_shared
-            body_type=1 (male):   still_male   → animated_male   → still_shared → animated_shared
-            body_type=None:       still_shared → animated_shared
-
-        Legacy fallback: if no file is found in any of the 6 mapped subfolders,
-        also check the flat `data/avatars/mapped/{head_id}.{ext}` path so any
-        pre-existing flat-style mappings keep working until the user migrates
-        them into the new subfolders.
-        """
-        if head_id is None:
-            return None
-        head_str = str(head_id).strip()
-        if not head_str:
-            return None
-
-        # Determine which subfolders to search, in priority order.
-        if body_type in (0, 1):
-            search_dirs = AVATARS_MAPPED_LOOKUP_ORDER_BY_BODY_TYPE[body_type]
-        else:
-            # Unknown / missing body_type → only shared.
-            search_dirs = [
-                AVATARS_MAPPED_STILL_SHARED_DIR,
-                AVATARS_MAPPED_ANIMATED_SHARED_DIR,
-            ]
-
-        for d in search_dirs:
-            for ext in (".png", ".webp"):
-                candidate = d / f"{head_str}{ext}"
-                if candidate.exists() and candidate.is_file():
-                    return str(candidate)
-
-        # Legacy flat-file fallback. Existing files like
-        # data/avatars/mapped/1037.webp keep working until you move them
-        # into the appropriate subfolder.
-        for ext in (".png", ".webp"):
-            candidate = AVATARS_MAPPED_DIR / f"{head_str}{ext}"
-            if candidate.exists() and candidate.is_file():
-                return str(candidate)
-
-        return None
+    def _has_avatar(self, head_id, body_type=None) -> bool:
+        from utility.avatars.service import available
+        return available(head_id, body_type)
 
     def _list_avatar_files(
         self,
@@ -4067,7 +4023,7 @@ class LiveChatCog(commands.Cog):
         if not head_str:
             return False
         # Already on disk (in any of the 6 mapped subfolders, or via legacy fallback) -> nothing to do
-        if self._avatar_path(head_str, body_type) is not None:
+        if self._has_avatar(head_str, body_type):
             return False
         # Already prompted once for this (head_id, body_type) -> don't keep spamming the button
         if (head_str, body_type) in self.seen_head_map:

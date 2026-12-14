@@ -5,6 +5,7 @@ import os
 import tempfile
 import time
 import asyncio
+import io
 from discord import app_commands
 from discord.ext import commands, tasks
 from discord.ui import LayoutView, Container, TextDisplay, Separator, ActionRow, Thumbnail, Section, MediaGallery, Button, Select
@@ -1077,8 +1078,8 @@ class PlayerProfileView(LayoutView):
         kongfu_sub: str = None,
         kongfu_role: str = None,
         is_verified: bool = False,
-        # Head avatar from data/avatars/mapped/
-        head_avatar_path: str = None,
+        # Rendered WebP bytes or an approved local file
+        head_avatar_path: str | bytes = None,
         head_id=None,
         body_type=None,
         sender_pid: str = None,
@@ -1334,9 +1335,10 @@ class PlayerProfileView(LayoutView):
         if compact_header:
             header_text = f"# {str(self.player_nickname)[:100]} | {str(self.number_id)[:30]}"
         if self.head_avatar_path:
-            head_ext = os.path.splitext(self.head_avatar_path)[1] or ".png"
+            generated = isinstance(self.head_avatar_path, bytes)
+            head_ext = ".webp" if generated else os.path.splitext(self.head_avatar_path)[1]
             head_filename = f"head_pfp{head_ext}"
-            self._files.append(discord.File(self.head_avatar_path, filename=head_filename))
+            self._files.append(discord.File(io.BytesIO(self.head_avatar_path) if generated else self.head_avatar_path, filename=head_filename))
             section = Section(accessory=Thumbnail(media=f"attachment://{head_filename}"))
             section.add_item(TextDisplay(header_text))
             inner.append(section)
@@ -1384,6 +1386,31 @@ class PlayerProfileView(LayoutView):
         
         return Container(*inner, accent_color=BLURPLE)
     
+    async def upgrade_avatar(self, message):
+        """Edit only the initial, untouched profile while the view is active."""
+        from utility.avatars import service as avatars
+        if message is None or not isinstance(self.head_avatar_path, bytes) or not avatars.runtime:
+            return
+        service = avatars.runtime
+        actor = avatars.variant(service.pack, self.head_id, self.body_type)
+        if not actor or self.head_avatar_path != service.previews.get(actor):
+            return
+        initial = tuple(self.children)
+        key, _ = service.default(actor, 256)
+        try:
+            event = service.pending.get(key)
+            if event:
+                await asyncio.wait_for(event.wait(), 25)
+            data = await service.get(key)
+            if (not data or self.is_finished() or initial != tuple(self.children)
+                    or len(data) > getattr(message.guild, 'filesize_limit', avatars.LIMIT)):
+                return
+            self.head_avatar_path = data
+            self._build_overview()
+            await message.edit(view=self, attachments=self._resolve_files())
+        except (TimeoutError, discord.HTTPException, OSError):
+            logger.debug("Kept the initial avatar preview")
+
     def _resolve_files(self) -> list:
         """Return a copy of attached discord.File objects (e.g. head avatar)."""
         return list(getattr(self, "_files", []))
@@ -3565,53 +3592,14 @@ class WWMCog(commands.Cog):
         jieyi_name = jieyi.get('jieyi_name')
         jieyi_text = jieyi.get('jieyi_text')
 
-        # Head avatar
-        head_avatar_path = None
-        head_id_value = None
-        body_type_val = None
-        try:
-            head_data = data.get('head', {}) if isinstance(data, dict) else {}
-            if isinstance(head_data, dict):
-                head_id_value = head_data.get('head')
-                if head_id_value:
-                    raw_bt = base_data.get('body_type') if isinstance(base_data, dict) else None
-                    body_type_val = raw_bt if raw_bt in (0, 1) else None
-                    candidates = []
-                    if body_type_val in (0, 1):
-                        from utility.avatar_paths import (
-                            AVATARS_MAPPED_LOOKUP_ORDER_BY_BODY_TYPE,
-                        )
-                        for d in AVATARS_MAPPED_LOOKUP_ORDER_BY_BODY_TYPE[body_type_val]:
-                            for ext in (".png", ".webp"):
-                                candidates.append(d / f"{head_id_value}{ext}")
-                    else:
-                        from utility.avatar_paths import (
-                            AVATARS_MAPPED_STILL_MALE_DIR,
-                            AVATARS_MAPPED_ANIMATED_MALE_DIR,
-                            AVATARS_MAPPED_STILL_FEMALE_DIR,
-                            AVATARS_MAPPED_ANIMATED_FEMALE_DIR,
-                            AVATARS_MAPPED_STILL_SHARED_DIR,
-                            AVATARS_MAPPED_ANIMATED_SHARED_DIR,
-                        )
-                        for d in (
-                            AVATARS_MAPPED_STILL_MALE_DIR,
-                            AVATARS_MAPPED_ANIMATED_MALE_DIR,
-                            AVATARS_MAPPED_STILL_FEMALE_DIR,
-                            AVATARS_MAPPED_ANIMATED_FEMALE_DIR,
-                            AVATARS_MAPPED_STILL_SHARED_DIR,
-                            AVATARS_MAPPED_ANIMATED_SHARED_DIR,
-                        ):
-                            for ext in (".png", ".webp"):
-                                candidates.append(d / f"{head_id_value}{ext}")
-                    from utility.avatar_paths import AVATARS_MAPPED_DIR
-                    for ext in (".png", ".webp"):
-                        candidates.append(AVATARS_MAPPED_DIR / f"{head_id_value}{ext}")
-                    for candidate in candidates:
-                        if candidate.exists() and candidate.is_file():
-                            head_avatar_path = str(candidate)
-                            break
-        except Exception as head_err:
-            logger.warning(f"Failed to resolve head avatar: {head_err}")
+        from utility.avatars import service as avatars
+        head = data.get('head')
+        head_id_value, body_type_val = avatars.normalize(
+            head.get('head') if isinstance(head, dict) else None,
+            base_data.get('body_type') if isinstance(base_data, dict) else None)
+        head_avatar_path = await avatars.resolve(
+            head_id_value, body_type_val, 256,
+            getattr(getattr(interaction, 'guild', None), 'filesize_limit', avatars.LIMIT))
 
         # Fetch player homestead info
         # Note: homeland_info is now fetched in parallel above
@@ -3848,6 +3836,7 @@ class WWMCog(commands.Cog):
                 view=view,
                 attachments=files,
             )
+            view.avatar_task = asyncio.create_task(view.upgrade_avatar(view._original_message))
 
         except Exception as e:
             logger.error(f"Player search failed: {str(e)}", exc_info=True)
@@ -6328,8 +6317,8 @@ class GuildInfoView(LayoutView):
                 await interaction.followup.send(f"❌ Could not load profile for {nickname_label}", ephemeral=True)
                 return
             
-            view._original_message = None
-            await interaction.followup.send(view=view, files=files, ephemeral=True)
+            view._original_message = await interaction.followup.send(view=view, files=files, ephemeral=True, wait=True)
+            view.avatar_task = asyncio.create_task(view.upgrade_avatar(view._original_message))
 
         except Exception as e:
             logger.error(f"Failed to show profile for {nickname_label} (number_id={number_id}): {e}", exc_info=True)

@@ -19,6 +19,8 @@ def versions():
              'control_panel/telemetry.py','control_panel/jobs.py','control_panel/storage.py','control_panel/public/index.html']
     files += sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (ROOT/'cogs').glob('*_cog.py'))
     files += sorted(str(path.relative_to(ROOT)).replace('\\','/') for path in (ROOT/'control_panel').glob('*.py'))
+    files += ['assets/avatars/release.sha256']
+    files += sorted(path.relative_to(ROOT).as_posix() for path in (ROOT/'utility/avatars').glob('*.py'))
     hashes = {}
     for name in files:
         path = ROOT/name

@@ -96,6 +96,8 @@ async def main():
                    'Reviewed inline emoji sync: %s', inline_sync['state'])
         emit('log', {'level':'WARNING' if inline_sync['state']=='incomplete' else 'INFO',
                      'message':'Reviewed inline emoji sync: '+inline_sync['state'], 'service':'bot'})
+        from utility.avatars import service as avatars
+        await avatars.start(environment)
         await bot.start(settings.DISCORD_API_TOKEN)
     except KeyboardInterrupt:
         logger.info("Keyboard Interrupt received. Shutting down the bot.")
@@ -106,6 +108,8 @@ async def main():
         bridge = getattr(bot, "panel_bridge", None)
         if bridge:
             await bridge.close()
+        from utility.avatars import service as avatars
+        await avatars.close()
         logger.info("Closing bot...")
         await bot.close()
         from utility.wwm import close_session

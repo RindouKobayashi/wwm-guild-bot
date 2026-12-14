@@ -346,6 +346,8 @@ def create_app(panel):
     app = web.Application(middlewares=[security], client_max_size=1024*1024)
     from .operations import install
     panel.workspace = install(app, panel)
+    from .avatars import install as install_avatars
+    install_avatars(app, panel)
     install_updates(app, panel)
     from .device import install as install_devices
     panel.devices = install_devices(app, panel)
