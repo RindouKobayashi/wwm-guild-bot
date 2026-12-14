@@ -88,6 +88,12 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(selected(single_frame=100021,frames=[],carousel_enabled=2),'100021')
         self.assertEqual(selected(single_frame=100021,frames=[0,100014],carousel_enabled=2),'100021')
         self.assertEqual(recipe(pack,actor,border='0')[1]['border'],'0')
+        for variant, mode in (('1-female','still'), ('97-female','play'), ('1063-female','still')):
+            with self.subTest(variant=variant):
+                _, spec = recipe(pack,variant,border='0',mode='play')
+                self.assertEqual((spec['border'],spec['mode']),('0',mode))
+                with self.assertRaisesRegex(ValueError,'Unsupported combination'):
+                    recipe(pack,variant,border='0',mode='vx_in')
 
     def test_cocos_offsets_and_clipping(self):
         from utility.avatars.renderer import portrait_transform

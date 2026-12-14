@@ -74,7 +74,7 @@ export default function Avatars({csrf,production,fetchJSON}:Props){
       !current?.borders.find(b=>b.id===value)?.actions.includes(spec.mode)) next.mode='play'
    select(next)
   }}>
-   {choices.map(c=><option key={c} value={c}>{({vx_in:'Preview entrance',vx_out:'Preview exit',vx_dati_in:'Preview special entrance',play:'Normal (settled border)',still:'Still image'} as Record<string,string>)[c]||c}</option>)}
+   {choices.map(c=><option key={c} value={c}>{({vx_in:'Preview entrance',vx_out:'Preview exit',vx_dati_in:'Preview special entrance',play:'Normal (settled border)',still:'Still image','0':'No border'} as Record<string,string>)[c]||c}</option>)}
   </select></label>
  return <section className="av-room">
   {error&&<p role="alert">{error}</p>}
@@ -91,7 +91,7 @@ export default function Avatars({csrf,production,fetchJSON}:Props){
     <div className="av-canvas"><img alt={'Portrait '+spec.actor} src={image||base+'preview/'+spec.actor}/></div>
     <p>{image?'Rendered WebP':'Default still preview · build to see your selection'}</p>
     <div className="av-row">{options('Background','background',current.backgrounds)}
-     {options('Border','border',current.borders.map(b=>b.id))}
+     {options('Border','border',[...new Set([...current.borders.map(b=>b.id),'0'])])}
      {options('Playback','mode',['play','still',...(selectedBorder?.actions||[])])}
      {options('Size','size',['128','256'])}</div>
     <p>Normal keeps the equipped border settled while the portrait can animate. Border effects play once in manual previews; they do not change equipped playback.</p>
