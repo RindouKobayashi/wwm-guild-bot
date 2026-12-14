@@ -78,6 +78,7 @@ async def main():
         signal.signal(signal.SIGBREAK, shutdown_signal)
     elif os.name != 'nt':
         loop.add_signal_handler(signal.SIGTERM, shutdown_signal)
+    avatars = None
     try:
         from utility.emoji_startup import startup as sync_reviewed_icons
         environment = 'production' if settings.branch == 'main' else 'test'
@@ -108,8 +109,8 @@ async def main():
         bridge = getattr(bot, "panel_bridge", None)
         if bridge:
             await bridge.close()
-        from utility.avatars import service as avatars
-        await avatars.close()
+        if avatars is not None:
+            await avatars.close()
         logger.info("Closing bot...")
         await bot.close()
         from utility.wwm import close_session

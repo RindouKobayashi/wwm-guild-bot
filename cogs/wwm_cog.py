@@ -1393,16 +1393,19 @@ class PlayerProfileView(LayoutView):
             return
         service = avatars.runtime
         actor = avatars.variant(service.pack, self.head_id, self.body_type)
-        if not actor or self.head_avatar_path != service.previews.get(actor):
+        if isinstance(self.head_avatar_path, avatars.Preview):
+            key = self.head_avatar_path.render_key
+        elif actor and self.head_avatar_path == service.previews.get(actor):
+            key, _ = service.default(actor, 256)
+        else:
             return
         initial = tuple(self.children)
-        key, _ = service.default(actor, 256)
         try:
             event = service.pending.get(key)
             if event:
                 await asyncio.wait_for(event.wait(), 25)
             data = await service.get(key)
-            if (not data or self.is_finished() or initial != tuple(self.children)
+            if (not data or data == self.head_avatar_path or self.is_finished() or initial != tuple(self.children)
                     or len(data) > getattr(message.guild, 'filesize_limit', avatars.LIMIT)):
                 return
             self.head_avatar_path = data
@@ -3599,7 +3602,7 @@ class WWMCog(commands.Cog):
             base_data.get('body_type') if isinstance(base_data, dict) else None)
         head_avatar_path = await avatars.resolve(
             head_id_value, body_type_val, 256,
-            getattr(getattr(interaction, 'guild', None), 'filesize_limit', avatars.LIMIT))
+            getattr(getattr(interaction, 'guild', None), 'filesize_limit', avatars.LIMIT), head_data=head)
 
         # Fetch player homestead info
         # Note: homeland_info is now fetched in parallel above

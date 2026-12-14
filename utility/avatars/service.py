@@ -8,10 +8,13 @@ import sys
 import time
 from collections import Counter
 
-import psutil
+try:
+    import psutil
+except ImportError:
+    psutil = None
 
 from .cache import Cache, atomic, read_checked, score
-from .pack import ROOT, CATALOG, LIMIT, catalog, installed, normalize, variant, recipe, digest
+from .pack import equipped, ROOT, CATALOG, LIMIT, catalog, installed, normalize, variant, recipe, digest
 
 log = logging.getLogger(__name__)
 runtime = None
@@ -37,7 +40,15 @@ def local(head, body, override=False, limit=LIMIT):
                 continue
 
 
-async def resolve(head, body, size=128, limit=LIMIT):
+class Preview(bytes):
+    """Carry the exact eventual render key through the initial Discord upload."""
+    def __new__(cls, data, key):
+        result = super().__new__(cls, data)
+        result.render_key = key
+        return result
+
+
+async def resolve(head, body, size=128, limit=LIMIT, *, head_data=None):
     head,body = normalize(head,body)
     limit = min(limit,LIMIT)
     override = local(head,body,True,limit)
@@ -47,19 +58,30 @@ async def resolve(head, body, size=128, limit=LIMIT):
         try:
             actor = variant(runtime.pack,head,body)
             if actor:
-                key,spec = runtime.default(actor,size)
+                key,spec = runtime.default(actor,size,head_data)
                 preview = runtime.previews.get(actor)
+                personalized = ('transform' in spec or spec['border']!='100014'
+                                or spec['background']!='default')
                 # This exact rendition already ships in Git. Avoid a worker and disk copy.
                 if (preview and len(preview)<=limit and size==128 and spec['mode']=='still'
-                        and spec['border']=='100014' and spec['background']=='default'):
+                        and not personalized):
                     runtime.count['bundled'] += 1
                     return preview
                 data = await runtime.request(key,spec,1 if size==128 else 0)
                 if data and len(data)<=limit:
                     return data
+                first = runtime.first.get(key)
+                if personalized and first is not None:
+                    # Wait only for the first frame, never the complete animation.
+                    try:
+                        initial = await asyncio.wait_for(asyncio.shield(first), .85 if size==128 else 1.5)
+                        if initial and len(initial)<=limit:
+                            return Preview(initial,key)
+                    except asyncio.TimeoutError:
+                        pass
                 if preview and len(preview)<=limit:
                     runtime.count['preview'] += 1
-                    return preview
+                    return Preview(preview,key)
         except Exception:
             log.exception('Avatar unavailable, using local mapping')
     return local(head,body,limit=limit)
@@ -95,6 +117,7 @@ class Service:
         self.queue = asyncio.PriorityQueue(32)
         self.serial = itertools.count()
         self.pending = {}
+        self.first = {}
         self.failed = {}
         self.count = Counter()
         self.tasks = []
@@ -127,15 +150,15 @@ class Service:
             self.cache.dirty=True
 
     async def open(self):
+        if psutil is None:
+            log.warning("Avatar prewarming paused because psutil is unavailable. On-demand rendering remains enabled.")
         await asyncio.to_thread(self.load)
         self.tasks = [asyncio.create_task(self.worker()) for _ in range(2 if os.name=='nt' else 1)]
         self.tasks.append(asyncio.create_task(self.maintain()))
 
-    def default(self,actor,size):
-        try:
-            return recipe(self.pack,actor,self.background,self.border,size)
-        except ValueError:
-            return recipe(self.pack,actor,size=size)
+    def default(self,actor,size,head_data=None):
+        bg,border,transform = equipped(self.pack,actor,head_data,self.background,self.border)
+        return recipe(self.pack,actor,bg,border,size,transform=transform)
 
     async def close(self):
         self.tasks.extend(self.loading.values())
@@ -169,6 +192,8 @@ class Service:
             self.warming = asyncio.create_task(self.warm())
 
     async def warm(self):
+        if psutil is None:
+            return
         for key,row in self.popular():
             if self.pending or psutil.cpu_percent()>75:
                 return
@@ -234,6 +259,7 @@ class Service:
             return
         self.failed.pop(key,None)
         self.pending[key]=asyncio.Event()
+        self.first[key]=asyncio.get_running_loop().create_future()
         self.queue.put_nowait((priority,next(self.serial),key,spec))
         self.count['queued']+=1
 
@@ -244,7 +270,18 @@ class Service:
             sys.executable,'-B','-m','utility.avatars.worker',str(self.folder),json.dumps(spec),
             cwd=ROOT,env=env,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL)
         try:
-            data,_ = await asyncio.wait_for(proc.communicate(),60)
+            async def collect():
+                length = int.from_bytes(await proc.stdout.readexactly(4),'big')
+                if length>LIMIT:
+                    raise ValueError('Oversize avatar preview')
+                if length:
+                    first = await proc.stdout.readexactly(length)
+                    if first[8:12]!=b'WEBP':
+                        raise ValueError('Invalid avatar preview')
+                    key,_ = recipe(self.pack,**spec)
+                    self.first[key].set_result(first)
+                return await proc.communicate()
+            data,_ = await asyncio.wait_for(collect(),60)
             if proc.returncode or not 0<len(data)<=LIMIT or data[8:12]!=b'WEBP':
                 raise ValueError('Encoder returned no usable WebP')
             return data
@@ -264,6 +301,8 @@ class Service:
                 data = await self.encode(spec)
                 elapsed=time.monotonic()-started
                 self.cache.remember(key,data)
+                if not self.first[key].done():
+                    self.first[key].set_result(data)
                 self.count['rendered']+=1
                 async with self.lock:
                     row=self.cache.touch(key,spec,0)
@@ -280,6 +319,9 @@ class Service:
                 self.count['failures']+=1
                 log.exception('WebP render failed for %s',spec['actor'])
             finally:
+                first = self.first.pop(key)
+                if not first.done():
+                    first.set_result(None)
                 self.pending.pop(key).set()
                 self.queue.task_done()
 

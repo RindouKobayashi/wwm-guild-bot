@@ -3375,7 +3375,8 @@ class LiveChatCog(commands.Cog):
         level = msg.get("level", 0) or 0
         sender_pid = msg.get("from_pid", None)
         from utility.avatars import service as avatars
-        head_id, body_type = avatars.normalize(msg.get("head_id"), msg.get("body_type"))
+        from utility.avatars.pack import chat_head
+        head_id, body_type, head_data = chat_head(msg)
 
         rank_name = self._get_rank_name(sender_pid)
         author_name = (
@@ -3386,7 +3387,9 @@ class LiveChatCog(commands.Cog):
         discord_mention = self._get_discord_mention(sender_pid)
         # Body-type aware lookup: male/female senders may have different
         # avatar mappings under their respective subfolders.
-        head_avatar_path = await avatars.resolve(head_id, body_type, limit=getattr(getattr(channel, "guild", None), "filesize_limit", avatars.LIMIT))
+        head_avatar_path = await avatars.resolve(
+            head_id, body_type, head_data=head_data,
+            limit=getattr(getattr(channel, "guild", None), "filesize_limit", avatars.LIMIT))
         channel_type = msg.get("channel", "club_chat")
         accent_color = {
             "club_chat": 0x2ECC71,

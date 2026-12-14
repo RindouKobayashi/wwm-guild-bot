@@ -1,5 +1,6 @@
 """Only the reviewed manifest and preview set belong in Git."""
 import hashlib
+import math
 import json
 import re
 from pathlib import Path
@@ -76,15 +77,72 @@ def variant(pack, head, body):
     return key if key in pack['avatars'] else None
 
 
-def recipe(pack, actor, background='default', border='100014', size=128, mode='play'):
+def chat_head(message):
+    """The nested snapshot is authoritative, older messages only have head_id."""
+    data = message.get('head_data')
+    data = dict(data) if isinstance(data, dict) else {}
+    body = message.get('body_type')
+    head, body = normalize(data.get('head'), body)
+    if not head:
+        head, body = normalize(message.get('head_id'), message.get('body_type'))
+    data.setdefault('back_color', message.get('head_back_color'))
+    return head, body, data
+
+
+def normalize_transform(raw, actor):
+    if not isinstance(raw, dict):
+        return None
+    if 'head' in raw and normalize(raw['head'], None)[0] != actor.split('-')[0]:
+        return None
+    defaults = dict(scale_x=1, scale_y=1, x=0, y=0, rotation=0)
+    out = {}
+    for key, default in defaults.items():
+        value = raw.get(key, default)
+        if type(value) not in (float, int) or not -360 <= value <= 360 or not math.isfinite(value):
+            return None
+        out[key] = round(float(value), 6) or 0.0
+    for axis in ('x', 'y'):
+        scale = out['scale_'+axis]
+        if not 1 <= scale <= 10 or abs(out[axis]) > (scale-1)/2 + .001:
+            return None
+    out['rotation'] %= 360
+    return out if out != defaults else None
+
+
+def equipped(pack, actor, data, background, border):
+    data = data if isinstance(data, dict) else {}
+    item = pack['avatars'][actor]
+    color = str(data.get('back_color'))
+    background = {'0':'default', '1':'black'}.get(color, background)
+    if background not in item['backgrounds']:
+        background = 'default'
+    frames = data.get('frames')
+    # Game carousel starts on the first frame. Snapshot it for Discord.
+    choices = list(frames[:32]) if str(data.get('carousel_enabled'))=='2' and isinstance(frames,list) else []
+    choices.append(data.get('single_frame'))
+    known = set(item['borders']) | {'0'}
+    border = next((str(v) for v in choices if str(v) in known), border)
+    if border not in known:
+        border = '100014'
+    return background, border, normalize_transform(data.get('head_transform'), actor)
+
+
+def recipe(pack, actor, background='default', border='100014', size=128, mode='play', transform=None):
     opts = manifest_options(pack, actor)
     frame = next((b for b in opts['borders'] if b['id']==border), None)
+    if border=='0':
+        frame = dict(actions=[], default='settled')
     if (not frame or background not in opts['backgrounds'] or type(size)!=int
             or size not in (128,256) or mode not in ['play','still',*frame['actions']]):
         raise ValueError('Unsupported combination')
     if mode=='play' and not opts['portrait_animated'] and frame['default']=='settled':
         mode='still'
     spec = dict(actor=actor, background=background, border=border, size=size, mode=mode)
+    if transform is not None:
+        clean = normalize_transform(transform, actor)
+        if not clean:
+            raise ValueError('Invalid portrait adjustment')
+        spec['transform'] = clean
     item = pack['avatars'][actor]
     keys = list(item.get('foreground',[]))
     if item.get('prepared_bases'):
@@ -95,16 +153,17 @@ def recipe(pack, actor, background='default', border='100014', size=128, mode='p
     if mode in frame['actions']:
         clip = (pack['border_entrances'] if mode=='vx_in' else pack['border_actions'][mode])[border]
         keys.append(clip['layer'])
-    else:
+    elif border!='0':
         keys.append(item['borders'].get(border) or item['settled_borders'][border])
     identity = ['webp-v1-q82',spec,item['durations_ms'],item['loop'],item.get('still_sample'),item.get('endpoint_proof_sha256'),clip,
                 [pack['layers'][key]['sha256'] for key in keys]]
     return digest(json.dumps(identity,sort_keys=True).encode()),spec
 
 
-def render(folder, spec):
+def render(folder, spec, on_first=None):
     from .renderer import render_webp
     mode = spec['mode']
     return render_webp(folder,spec['actor'],spec['background'],spec['border'],
                        animated=mode!='still',max_side=spec['size'],quality=82,
+                       transform=spec.get('transform'), on_first=on_first,
                        border_action=None if mode in ('play','still') else mode)

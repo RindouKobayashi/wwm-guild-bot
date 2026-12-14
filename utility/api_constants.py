@@ -313,6 +313,7 @@ CLUB_CHAT_MESSAGE_FIELDS = {
     "channel",
     "ts",
     "head_id",
+    "head_data",
     "head_back_color",
     "hostnum",
     "body_type",

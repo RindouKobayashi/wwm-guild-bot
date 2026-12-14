@@ -32,3 +32,16 @@ class DiscordViews(unittest.IsolatedAsyncioTestCase):
             message.edit.assert_awaited_once()
             self.assertEqual(message.edit.await_args.kwargs['attachments'][0].fp.read(),replacement)
             profile.stop()
+
+            # Personalized first frames must upgrade to their own animation, even
+            # when a different look for the same portrait is already cached.
+            key,_=app.default('14-male',256,dict(single_frame=100021))
+            initial=service.Preview(app.previews['1-female'],key)
+            equipped=PlayerProfileView('Fixture','0000000000',head_id='14',body_type=1,head_avatar_path=initial)
+            app.cache.remember(key,preview)
+            message.edit.reset_mock()
+            with patch.object(service,'runtime',app):
+                await equipped.upgrade_avatar(message)
+            message.edit.assert_awaited_once()
+            self.assertEqual(message.edit.await_args.kwargs['attachments'][0].fp.read(),preview)
+            equipped.stop()

@@ -1,6 +1,7 @@
 """Compose prepared avatar layers into WebP using only Pillow."""
 
 import argparse
+import math
 from contextlib import ExitStack, contextmanager
 from hashlib import sha256
 from io import BytesIO
@@ -208,9 +209,37 @@ def manifest_options(manifest, avatar):
                 backgrounds=sorted(actor['backgrounds']),borders=borders)
 
 
+def portrait_transform(canvas, transform):
+    """Map output pixels back into the centered, clipped game portrait.
+
+    The game sizes the square frame to 1.387 times its portrait. Cocos
+    positions are Y-up, rotation is clockwise. Pillow uses inverse mapping.
+    """
+    cx, cy = canvas[0]/2, canvas[1]/2
+    side = 2 * round(min(canvas)/(2*1.387))
+    left, top = round(cx-side/2), round(cy-side/2)
+    box = (left, top, left+side, top+side)
+    angle = math.radians(transform['rotation'])
+    cos, sin = math.cos(angle), math.sin(angle)
+    dx = side*(.5-transform['x'])
+    dy = side*(.5+transform['y'])
+    a,b = cos/transform['scale_x'],sin/transform['scale_x']
+    d,e = -sin/transform['scale_y'],cos/transform['scale_y']
+    matrix = (a,b,cx-a*dx-b*dy,d,e,cy-d*dx-e*dy)
+
+    def apply(frame):
+        # Preserve premultiplied channel values through resampling.
+        pixels = Image.merge('RGBa',frame.split()).transform(
+            (side,side),Image.Transform.AFFINE,matrix,Image.Resampling.BILINEAR)
+        result = Image.new('RGBA',canvas)
+        result.paste(Image.merge('RGBA',pixels.split()),box)
+        return result
+    return apply
+
+
 def render_webp(bundle, avatar, background, border, *, animated=True, quality=82, lossless=False,
                 max_side=None, border_entrance=False, settled_border=False, border_action=None,
-                cancelled=None):
+                cancelled=None, transform=None, on_first=None):
     """Return attachment bytes without writing, network access or native rendering."""
     if not features.check('webp'):
         raise RuntimeError('This Pillow installation needs WebP support')
@@ -233,8 +262,8 @@ def render_webp(bundle, avatar, background, border, *, animated=True, quality=82
     border_layer = (settled.get(border) if settled_border else actor['borders'].get(border))
     if border_layer is None:
         border_layer = actor['borders'].get(border) if settled_border else settled.get(border)
-    if (background not in actor['backgrounds'] or border_layer is None
-            or settled_border and layers[border_layer]['frames']!=1):
+    if (background not in actor['backgrounds'] or (border_layer is None and border!='0')
+            or settled_border and border_layer is not None and layers[border_layer]['frames']!=1):
         raise ValueError('This avatar has no prepared layer for that combination')
     if actor.get('prepared_bases'):
         order = [actor['prepared_bases'][background]]
@@ -263,8 +292,12 @@ def render_webp(bundle, avatar, background, border, *, animated=True, quality=82
             raise ValueError('Border action and portrait clocks do not match')
         # WebP can only loop the entire file. Play the original action once.
         loop = 1
-    order.extend([border_layer,*actor.get('foreground', [])])
-    if not 2 <= len(order) <= 5:
+    portrait_count = len(order)
+    adjust = portrait_transform(canvas, transform) if transform else None
+    if border_layer is not None:
+        order.append(border_layer)
+    order.extend(actor.get('foreground', []))
+    if not 1 <= len(order) <= 5:
         raise ValueError('Unsupported layer count')
     # The portrait and its synchronized shell keep the measured endpoint.
     source_only = actor.get('endpoint_proof_sha256')
@@ -295,8 +328,12 @@ def render_webp(bundle, avatar, background, border, *, animated=True, quality=82
                 raise InterruptedError('Preview cancelled')
             combined = assets[0](index)
             for i in range(1, len(assets)):
+                if adjust and i==portrait_count:
+                    combined = adjust(combined)
                 combined = (apply_overlay(combined, fixed[i]) if i in fixed
                             else over(combined, assets[i](index)))
+            if adjust and len(assets)==portrait_count:
+                combined = adjust(combined)
             premultiplied = Image.merge('RGBa', combined.split())
             if output_size != canvas:
                 premultiplied = premultiplied.resize(output_size, Image.Resampling.LANCZOS)
@@ -305,6 +342,10 @@ def render_webp(bundle, avatar, background, border, *, animated=True, quality=82
         options = dict(format='WEBP', quality=quality, method=1, lossless=lossless)
         if count > 1:
             image = CompositedFrames(compose, count)
+            if on_first:
+                with BytesIO() as preview:
+                    image.first.save(preview, **options)
+                    on_first(preview.getvalue())
             options.update(save_all=True, duration=delays, loop=loop)
         else:
             image = compose(0 if animated else still)
