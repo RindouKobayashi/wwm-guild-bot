@@ -161,6 +161,32 @@ class DeviceHTTPTests(unittest.IsolatedAsyncioTestCase):
         path=self.manager.backup_directory()/(job['result']['id']+'.zip')
         import zipfile
         with zipfile.ZipFile(path) as archive:self.assertIn('schedule.db',archive.namelist());self.assertIn('manifest.json',archive.namelist())
+    async def test_energy_inspector_resolves_local_discord_names(self):
+        directory=self.root/'data';directory.mkdir()
+        from contextlib import closing
+        with closing(sqlite3.connect(directory/'guild_verification.db')) as db:
+            uid=123456789012345678
+            db.execute('CREATE TABLE energy_alerts(user_id INTEGER PRIMARY KEY, threshold, is_enabled, last_energy, last_seen_ts, was_above, last_alert_ts)')
+            db.executemany('INSERT INTO energy_alerts VALUES(?,100,1,0,0,0,NULL)',[(uid,),(uid+1,)])
+            db.commit()
+            response=await self.client.get('/api/energy-alerts',headers=self.headers)
+            self.assertEqual(response.status,200)
+            items=(await response.json())['items']
+            self.assertEqual(items[0]['discord_user_id'],str(uid))
+            self.assertIsNone(items[0]['discord_display_name'])
+            db.execute('CREATE TABLE verified_members(user_id INTEGER PRIMARY KEY, username TEXT)')
+            db.execute('INSERT INTO verified_members VALUES(?,?)',(uid,'verified-handle'))
+            db.commit()
+            response=await self.client.get('/api/energy-alerts',headers=self.headers)
+            self.assertEqual((await response.json())['items'][0]['discord_display_name'],'verified-handle')
+            db.execute('ALTER TABLE energy_alerts ADD COLUMN discord_display_name TEXT')
+            db.execute('UPDATE energy_alerts SET discord_display_name=? WHERE user_id=?',('Gamer Display',uid))
+            db.commit()
+            response=await self.client.get('/api/energy-alerts',headers=self.headers)
+            items=(await response.json())['items']
+            self.assertEqual(items[0]['discord_display_name'],'Gamer Display')
+            self.assertIsNone(items[1]['discord_display_name'])
+
     async def test_energy_inspector_does_not_call_game(self):
         response=await self.client.get('/api/energy-alerts',headers=self.headers);self.assertEqual(response.status,200);self.assertFalse((await response.json())['observations_available'])
 

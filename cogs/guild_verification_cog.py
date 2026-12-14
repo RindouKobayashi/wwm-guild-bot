@@ -184,7 +184,8 @@ class GuildVerificationCog(commands.Cog):
                     last_seen_ts INTEGER NOT NULL DEFAULT 0,
                     was_above INTEGER NOT NULL DEFAULT 0,
                     last_alert_ts INTEGER,
-                    updated_at TIMESTAMP NOT NULL
+                    updated_at TIMESTAMP NOT NULL,
+                    discord_display_name TEXT
                 )
             ''')
 
@@ -194,6 +195,7 @@ class GuildVerificationCog(commands.Cog):
                 ("last_seen_ts", "ALTER TABLE energy_alerts ADD COLUMN last_seen_ts INTEGER NOT NULL DEFAULT 0"),
                 ("was_above", "ALTER TABLE energy_alerts ADD COLUMN was_above INTEGER NOT NULL DEFAULT 0"),
                 ("last_alert_ts", "ALTER TABLE energy_alerts ADD COLUMN last_alert_ts INTEGER"),
+                ("discord_display_name", "ALTER TABLE energy_alerts ADD COLUMN discord_display_name TEXT"),
             ]:
                 try:
                     await conn.execute(ddl)
@@ -644,24 +646,26 @@ class GuildVerificationCog(commands.Cog):
             )
             return await cursor.fetchone()
 
-    async def save_energy_alert(self, user_id: int, threshold: int, is_enabled: bool = True):
+    async def save_energy_alert(self, user_id: int, threshold: int, is_enabled: bool = True, discord_display_name: str | None = None):
         """Update preferences while preserving cached readings and delivery cooldown."""
         async with aiosqlite.connect(DB_PATH) as conn:
             await conn.execute(
                 "INSERT INTO energy_alerts "
-                "(user_id, threshold, is_enabled, last_energy, last_seen_ts, was_above, last_alert_ts, updated_at) "
-                "VALUES (?, ?, ?, 0, 0, 0, NULL, ?) "
+                "(user_id, threshold, is_enabled, last_energy, last_seen_ts, was_above, last_alert_ts, updated_at, discord_display_name) "
+                "VALUES (?, ?, ?, 0, 0, 0, NULL, ?, ?) "
                 "ON CONFLICT(user_id) DO UPDATE SET threshold = excluded.threshold, "
-                "is_enabled = excluded.is_enabled, was_above = 0, updated_at = excluded.updated_at",
-                (user_id, threshold, int(is_enabled), datetime.utcnow()),
+                "is_enabled = excluded.is_enabled, was_above = 0, updated_at = excluded.updated_at, "
+                "discord_display_name = COALESCE(excluded.discord_display_name, energy_alerts.discord_display_name)",
+                (user_id, threshold, int(is_enabled), datetime.utcnow(), (discord_display_name or "").strip()[:80] or None),
             )
             await conn.commit()
 
-    async def set_energy_alert_enabled(self, user_id: int, enabled: bool):
+    async def set_energy_alert_enabled(self, user_id: int, enabled: bool, discord_display_name: str | None = None):
         async with aiosqlite.connect(DB_PATH) as conn:
             await conn.execute(
-                "UPDATE energy_alerts SET is_enabled = ?, updated_at = ? WHERE user_id = ?",
-                (int(enabled), datetime.utcnow(), user_id),
+                "UPDATE energy_alerts SET is_enabled = ?, updated_at = ?, "
+                "discord_display_name = COALESCE(?, discord_display_name) WHERE user_id = ?",
+                (int(enabled), datetime.utcnow(), (discord_display_name or "").strip()[:80] or None, user_id),
             )
             await conn.commit()
 
@@ -1150,7 +1154,7 @@ class EnergyAlertView(discord.ui.View):
             return
         await interaction.response.defer()
         new_state = not self.is_enabled
-        await self.cog.set_energy_alert_enabled(self.owner_id, new_state)
+        await self.cog.set_energy_alert_enabled(self.owner_id, new_state, interaction.user.display_name)
         await self._refresh(interaction, f"✅ Alerts **{'enabled' if new_state else 'paused'}**.")
 
     async def _handle_reset(self, interaction: discord.Interaction):
@@ -1235,7 +1239,7 @@ class EnergyThresholdModal(discord.ui.Modal, title="Set Energy Alert Threshold")
             )
             return
 
-        await self.cog.save_energy_alert(self.owner_id, value, is_enabled=True)
+        await self.cog.save_energy_alert(self.owner_id, value, is_enabled=True, discord_display_name=interaction.user.display_name)
 
         view = EnergyAlertView(
             cog=self.cog,

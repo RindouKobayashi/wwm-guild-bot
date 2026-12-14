@@ -63,7 +63,7 @@ class History:
 
     async def read(self,method,*args,**kwargs):
         if self.closing:raise HistoryBusy('History reader is shutting down.')
-        cacheable=method in ('analytics','command_summary')
+        cacheable=method in ('analytics','command_summary','wwm_api_health')
         cache_kwargs=dict(kwargs)
         if method=='analytics' and 'range_seconds' in kwargs:
             seconds=int(kwargs.pop('range_seconds'))

@@ -352,7 +352,11 @@ def create_app(panel):
     from .device import install as install_devices
     panel.devices = install_devices(app, panel)
     async def status(request):
-        return web.json_response(dict(panel.status, csrf=panel.csrf, busy=panel.busy, storage_error=panel.storage_error,
+        try:
+            api_health = await panel.history.read('wwm_api_health')
+        except HistoryBusy:
+            api_health = {'state': 'Unknown', 'message': 'Recent API telemetry is temporarily unavailable.'}
+        return web.json_response(dict(panel.status, wwm_api_health=api_health, csrf=panel.csrf, busy=panel.busy, storage_error=panel.storage_error,
             performance=dict(panel.history.performance(),writer_queue=panel.pending.qsize(),health_sample_delay_ms=panel.health_delay_ms),
             indexing=panel.indexing_cache,storage=panel.storage_cache))
 

@@ -296,8 +296,17 @@ class Devices:
             if not path.exists():return []
             db=sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=.2)
             try:
-                rows=db.execute('SELECT e.user_id,e.threshold,e.is_enabled,e.last_energy,e.last_seen_ts,e.was_above,e.last_alert_ts FROM energy_alerts e ORDER BY e.user_id LIMIT 500').fetchall()
-                return [dict(zip(('user_id','threshold','enabled','last_energy','last_seen','was_above','last_alert'),row)) for row in rows]
+                energy_cols={row[1] for row in db.execute('PRAGMA table_info(energy_alerts)')}
+                verified_cols={row[1] for row in db.execute('PRAGMA table_info(verified_members)')}
+                cached="NULLIF(TRIM(e.discord_display_name), '')" if 'discord_display_name' in energy_cols else 'NULL'
+                has_verified={'user_id','username'} <= verified_cols
+                fallback="NULLIF(TRIM(v.username), '')" if has_verified else 'NULL'
+                join=' LEFT JOIN verified_members v ON v.user_id=e.user_id' if has_verified else ''
+                rows=db.execute(
+                    'SELECT e.user_id,e.threshold,e.is_enabled,e.last_energy,e.last_seen_ts,e.was_above,e.last_alert_ts,'
+                    f'COALESCE({cached},{fallback}) FROM energy_alerts e{join} ORDER BY e.user_id LIMIT 500'
+                ).fetchall()
+                return [dict(zip(('user_id','threshold','enabled','last_energy','last_seen','was_above','last_alert','discord_display_name'),row)) for row in rows]
             except sqlite3.Error:return []
             finally:db.close()
         items=await self.local_io(collect);observations={};cycle={}
@@ -310,7 +319,8 @@ class Devices:
         except Exception:pass
         now=time.time()
         for item in items:
-            observation=observations.get(str(item['user_id']))
+            item['discord_user_id']=str(item['user_id'])
+            observation=observations.get(item['discord_user_id'])
             item['evaluation']=observation
             item['reason']='Paused' if not item['enabled'] else observation.get('reason') if observation and now-observation['time']<120 else 'No recent evaluation report; cached values alone do not prove current energy.'
             item['cooldown_remaining']=max(0,3600-(now-item['last_alert'])) if item['last_alert'] else 0

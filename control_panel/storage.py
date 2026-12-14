@@ -118,6 +118,10 @@ class Store(WorkspaceStore):
         item = json.loads(row[0]); item['data']['explanation'] = failure_reason(item['data'])
         return item
 
+    def wwm_api_health(self):
+        from .api_health import recent_api_health
+        return recent_api_health(self.db)
+
     def analytics(self, **filters):
         return metadata.aggregate(self.db, **filters)
 
