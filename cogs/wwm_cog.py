@@ -23,6 +23,10 @@ from utility.wwm import get_player_info, get_club_hostnums, get_full_guild_info,
 from settings import WWM_UID, WWM_TOKEN, WWM_API_URL, logger, CLUB_ID, BASE_DIR
 from utility.api_constants import SCHOOL_NAMES, SCHOOL_RANKING, SCHOOL_EMOTES, get_kongfu_ids_from_player, classify_kongfu_role, VOTE_COUNTS
 from utility.wwm import get_sect_election_ranking, resolve_player_identifier
+from utility.sect_art import (
+    respond_with_sect_banner, sect_candidate_text, sect_card, sect_clip_nickname,
+    sect_display_units, sect_profile_number_id,
+)
 from utility.affix_mapper import map_data, init_db, load_affix_csv, load_equipment_names, get_equipment_name
 from utility.affix_display import format_affix_range
 from utility.item_names import load_item_names, get_item_name
@@ -2985,6 +2989,10 @@ class WWMCog(commands.Cog):
         self.last_known_applications = {}
         self.pending_apps_channel_id = 1443104374837608529
         self.online_players_button_presses = 0
+        self._sect_profile_cooldowns = commands.CooldownMapping.from_cooldown(
+            1, 10.0, lambda interaction: interaction.user.id,
+        )
+        self._sect_profile_pending = set()
 
     player_group = app_commands.Group(
         name="player",
@@ -3041,42 +3049,88 @@ class WWMCog(commands.Cog):
                 return
 
             sect_emoji = SCHOOL_EMOTES.get(school_id, "")
-            embed = discord.Embed(
-                title=f"{sect_emoji} {SCHOOL_NAMES[school_id]} — Top Election Candidates",
-                color=0x9B59B6,
+            title = f"{sect_emoji} {SCHOOL_NAMES[school_id]} · Sect Election"
+            candidates = rank_list[:count]
+            total_candidates = result.get("rank_total_len", len(rank_list))
+            # Standard elections select ten. Masked Troupe elects seven Virtuosos.
+            # Midnight Blades here ranks Sufferer Commanders, not Chief Elders.
+            cutoff, role = {
+                2: (7, "Virtuoso spots"),
+                6: (10, "Sufferer Commander spots"),
+            }.get(school_id, (10, None))
+            top_heading = f"### Top {cutoff}" + (f" · {role}" if role else "")
+            lines = [f"-# Showing {len(candidates)} of {total_candidates} candidates"]
+            medals = ["🥇", "🥈", "🥉"]
+            name_slots = []
+            profile_options = {}
+            for idx, entry in enumerate(candidates, start=1):
+                base = (entry.get("player_info") or {}).get("base") or {}
+                nickname = base.get("nickname", "Unknown")
+                level = sect_candidate_text(base.get("level", "?"), 24)
+                raw_number_id = base.get("number_id", "N/A")
+                number_id = sect_candidate_text(raw_number_id, 32)
+                try:
+                    score = f"{entry.get('score', 0):,}"
+                except (TypeError, ValueError):
+                    score = "?"
+                if len(score) > 32:
+                    score = "?"
+                votes = f"**{score}** votes"
+                if idx == 1:
+                    lines.extend([None, top_heading])
+                elif idx == cutoff + 1:
+                    lines.extend([None, f"### Outside the top {cutoff}"])
+                rank = medals[idx - 1] if idx <= 3 else f"**#{idx}**"
+                name_slots.append((len(lines), rank, nickname, votes))
+                lines.extend([f"{rank} **** · {votes}", f"Lv. {level} · ID `{number_id}`"])
+                profile_id = sect_profile_number_id(raw_number_id)
+                if profile_id and profile_id not in profile_options:
+                    profile_options[profile_id] = sect_clip_nickname(f"#{idx} {nickname}", markdown=False)
+
+            # Discord counts all Text Displays together. Reserve fixed rankings and
+            # metadata first, then shorten display names after Markdown escaping.
+            overhead = sect_display_units(f"## {title.strip()}") + sum(
+                sect_display_units(line) + 1 for line in lines if line is not None
             )
+            budget = 3900 - overhead
+            if budget < 0:
+                lines = ["The standings exceed Discord's display limit. Try a smaller candidate count."]
+            else:
+                name_budget = min(100, budget // len(name_slots))
+                for position, rank, nickname, votes in name_slots:
+                    display = sect_clip_nickname(nickname, name_budget)
+                    lines[position] = f"{rank} **{display}** · {votes}"
 
-            medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
-            for idx, entry in enumerate(rank_list):
-                player_info = entry.get('player_info', {})
-                base = player_info.get('base', {})
-                head = player_info.get('head', {})
+            def build_view(filename):
+                view = LayoutView(timeout=180)
+                controls = []
+                if profile_options:
+                    select = discord.ui.Select(
+                        placeholder="View a player profile\u2026",
+                        options=[discord.SelectOption(label=label, value=number_id)
+                                 for number_id, label in profile_options.items()],
+                        min_values=1, max_values=1,
+                    )
 
-                nickname = base.get('nickname', 'Unknown')
-                level = base.get('level', '?')
-                number_id = base.get('number_id', 'N/A')
-                score = entry.get('score', 0)
-                pid = entry.get('pid') or player_info.get('id')
+                    async def open_profile(click: discord.Interaction):
+                        if click.user.id != interaction.user.id:
+                            await click.response.send_message(
+                                "Run `/sect election` to browse profiles from your own results.", ephemeral=True,
+                            )
+                            return
+                        if len(select.values) != 1 or select.values[0] not in profile_options:
+                            await click.response.send_message("That candidate is unavailable.", ephemeral=True)
+                            return
+                        await self._open_sect_candidate_profile(click, select.values[0])
 
-                rank_medal = medals[idx] if idx < len(medals) else f"{idx+1}."
+                    select.callback = open_profile
+                    controls.append(discord.ui.ActionRow(select))
+                view.add_item(sect_card(title, lines, 0x9B59B6, filename, *controls))
+                return view
 
-                # Build value string
-                value_parts = [f"Lv.{level}  |  Votes: **{score:,}**  |  ID: {number_id}"]
-                value_str = "  |  ".join(value_parts)
-                embed.add_field(
-                    name=f"{rank_medal} {nickname}",
-                    value=value_str,
-                    inline=False
-                )
-
-                # Add a separator after the 10th entry to mark the cutoff
-                if idx == 9:
-                    embed.add_field(name="━" * 30, value="*Entries beyond top 10*", inline=False)
-
-            total_candidates = result.get('rank_total_len', len(rank_list))
-            embed.set_footer(text=f"Total candidates: {total_candidates}")
-
-            await interaction.edit_original_response(content=None, embed=embed)
+            await respond_with_sect_banner(
+                interaction.edit_original_response, build_view, interaction, school_id, edit=True,
+            )
 
         except Exception as e:
             logger.error(f"Sect election command failed: {str(e)}", exc_info=True)
@@ -3086,6 +3140,46 @@ class WWMCog(commands.Cog):
                 color=discord.Color.red()
             )
             await interaction.edit_original_response(content=None, embed=embed)
+
+    async def _open_sect_candidate_profile(self, interaction: discord.Interaction, number_id: str):
+        """Post the existing player search card without replacing the election standings."""
+        if not WWM_UID or not WWM_TOKEN:
+            await interaction.response.send_message("Player profiles are unavailable right now.", ephemeral=True)
+            return
+        user_id = interaction.user.id
+        if user_id in self._sect_profile_pending:
+            await interaction.response.send_message("A profile lookup is already running.", ephemeral=True)
+            return
+        if self._sect_profile_cooldowns.update_rate_limit(interaction):
+            await interaction.response.send_message("Wait a few seconds before opening another profile.", ephemeral=True)
+            return
+
+        self._sect_profile_pending.add(user_id)
+        files = []
+        try:
+            # Acknowledge the component without editing the standings. Only a
+            # successful lookup creates a public follow-up; errors stay private.
+            await interaction.response.defer(thinking=False)
+            try:
+                view, profile_files = await self._build_player_profile_view(number_id, interaction, ephemeral=False)
+                files = profile_files or []
+                if view is None:
+                    await interaction.followup.send("That player's profile is unavailable.", ephemeral=True)
+                    return
+                message = await interaction.followup.send(
+                    view=view, files=files, ephemeral=False, wait=True,
+                    allowed_mentions=discord.AllowedMentions.none(),
+                )
+            except Exception:
+                logger.exception("Sect election profile lookup failed")
+                await interaction.followup.send("Couldn't open that profile. Try again in a moment.", ephemeral=True)
+                return
+            view._original_message = message
+            view.avatar_task = asyncio.create_task(view.upgrade_avatar(message))
+        finally:
+            for file in files:
+                file.close()
+            self._sect_profile_pending.discard(user_id)
 
     async def _init_database(self):
         (BASE_DIR / "data").mkdir(exist_ok=True)

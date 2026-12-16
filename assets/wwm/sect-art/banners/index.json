@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "steam_build": 27220841,
+  "banners": {
+    "1": {
+      "filename": "well-of-heaven.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "3c72dce30e5d97716f1d52c19bea4ee91a4ab82cd9fa62116d7e966a11df8fa6",
+      "asset_id": "A8D7D72D39366535"
+    },
+    "2": {
+      "filename": "masked-troupe.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "f6af0732337b46ac3781f9ad0286f4db1aa6ccb7f912f75822dd25d07ede2c7e",
+      "asset_id": "F47EBFE738663739"
+    },
+    "3": {
+      "filename": "raging-tides.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "bd5826068b8293cce85ada7789719d2a8d813c3fe4e39c06892b5961d969d7e0",
+      "asset_id": "F7362F8964636162"
+    },
+    "4": {
+      "filename": "silver-needle.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "09e5b2a3e7ccce75763cd5e25f9698200b682018ed85129200de3a09c2e353d8",
+      "asset_id": "159DAC5F62386130"
+    },
+    "5": {
+      "filename": "lone-cloud.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "d72209e3c214dae27ede3e9f59f4dc900772bdec7e212b5df8d43456aef3e0ed",
+      "asset_id": "63ABB92A33363237"
+    },
+    "6": {
+      "filename": "midnight-blades.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "0a89f2c7d120c22e24d155f619013d41294bb6c276bcb238351d01856dd8e340",
+      "asset_id": "D3DF0BE431366566"
+    },
+    "8": {
+      "filename": "inkbound-order.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "4664fc3dfd364bb9118f88e6137ee831f7a3208951c934a3193be35ea535d721",
+      "asset_id": "5C0F475C65393139"
+    },
+    "10": {
+      "filename": "hollow-vale.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "67cd2d49a30e725fb27a284daf1ddd04efdfc4eaa34a602542b770ab2254b544",
+      "asset_id": "B9F67A6938616439"
+    },
+    "11": {
+      "filename": "nine-mortal-ways.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "4b78b8a74f545420b0f438e1bc4920fdd04ad7c9497634e1e25bf555b74460f7",
+      "asset_id": "CE84DC4A35366335"
+    },
+    "12": {
+      "filename": "velvet-shade.png",
+      "size": [
+        880,
+        172
+      ],
+      "sha256": "6e0f5234eb34fe241bb16b5b9bf5ed396b1e34fb24ce91c638d1a6489dd094bc",
+      "asset_id": "215526C164303863"
+    },
+    "13": {
+      "filename": "mohist-hill.png",
+      "size": [
+        880,
+        192
+      ],
+      "sha256": "69b326dd98eb1666c8a3bf7bc1d6e9a0ca5ae19bd580533df6c6b5a61020e98a",
+      "asset_id": "FC608F3B66633663"
+    }
+  }
+}

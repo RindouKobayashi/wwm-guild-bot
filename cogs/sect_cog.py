@@ -13,6 +13,7 @@ from deepdiff import DeepDiff
 import settings
 from utility.wwm import get_sect_election_ranking, get_school_chief_history, get_bulk_players_info_multi_hostnum, get_bulk_players_info
 from utility.api_constants import SCHOOL_NAMES, SCHOOL_EMOTES, SCHOOL_RANKING, VOTE_COUNTS
+from utility.sect_art import respond_with_sect_banner, sect_candidate_text, sect_card
 from settings import logger, BASE_DIR
 
 # Database for sect election snapshots
@@ -1001,7 +1002,7 @@ class SectCog(commands.Cog):
             await self._parent_view._show_session(interaction, session_num)
 
 
-    class SectHistoryView(discord.ui.View):
+    class SectHistoryView(discord.ui.LayoutView):
         """Paginated view for sect election history index + session details."""
 
         def __init__(self, cog: 'SectCog', school_id: int, author_id: int):
@@ -1019,11 +1020,12 @@ class SectCog(commands.Cog):
             self.total_sessions = 0
             self._loaded = False
             self._message: Optional[discord.Message] = None
+            self.banner_filename: Optional[str] = None
 
-            # Remove all default items first
+        def _render(self, title, lines, colour, *rows):
             self.clear_items()
-            # Placeholder items will be added once _load is done
-            self._back_to_index = self._make_back_button()
+            self.add_item(sect_card(title, lines, colour, self.banner_filename, *rows))
+            return self
 
         async def _load(self):
             """Load session list from database."""
@@ -1054,16 +1056,11 @@ class SectCog(commands.Cog):
         async def _show_index(self, interaction: Optional[discord.Interaction] = None):
             """Show the paginated session index."""
             await self._load()
-            self.clear_items()
-
             if self.total_sessions == 0:
-                embed = discord.Embed(
-                    title=f"{self.emoji} {self.label} — Election History",
-                    description="📭 No election history found.",
-                    color=PURPLE
-                )
+                title = f"{self.emoji} {self.label} - Election History"
+                self._render(title, ["No election history found."], PURPLE)
                 if interaction:
-                    await interaction.response.edit_message(embed=embed, view=self)
+                    await interaction.response.edit_message(view=self)
                 return
 
             total_pages = max(1, (self.total_sessions + self.page_size - 1) // self.page_size)
@@ -1078,20 +1075,10 @@ class SectCog(commands.Cog):
             end = min(start + self.page_size, self.total_sessions)
             page_sessions = self.sessions[start:end]
 
-            embed = discord.Embed(
-                title=f"{self.emoji} {self.label} — Election History Index",
-                description=f"**{self.total_sessions}** past election sessions • Page **{self.current_page + 1}/{total_pages}**",
-                color=PURPLE
-            )
-
-            for sess_num, ts in page_sessions:
-                embed.add_field(
-                    name=f"Session {sess_num}",
-                    value=f"<t:{ts}:D> <t:{ts}:R>",
-                    inline=True
-                )
-
-            embed.set_footer(text="Use the dropdown or modal to view a session")
+            title = f"{self.emoji} {self.label} - Election History Index"
+            lines = [f"**{self.total_sessions}** past election sessions · Page **{self.current_page + 1}/{total_pages}**"]
+            lines.extend(f"**Session {num}** · <t:{ts}:D> <t:{ts}:R>" for num, ts in page_sessions)
+            lines.append("-# Use the dropdown or buttons below to explore.")
 
             # Build nav buttons
             prev_btn = discord.ui.Button(
@@ -1152,16 +1139,17 @@ class SectCog(commands.Cog):
                 )
             session_select = self.cog.SessionSelect(self, select_options)
 
-            self.add_item(prev_btn)
-            self.add_item(jump_btn)
-            self.add_item(next_btn)
-            self.add_item(session_select)
+            def build_view(filename):
+                self.banner_filename = filename
+                return self._render(
+                    title, lines, PURPLE,
+                    discord.ui.ActionRow(prev_btn, jump_btn, next_btn),
+                    discord.ui.ActionRow(session_select),
+                )
 
             if interaction:
-                await interaction.response.edit_message(embed=embed, view=self)
-            else:
-                # Initial send
-                pass
+                await interaction.response.edit_message(view=build_view(self.banner_filename))
+            return build_view
 
         async def _show_session(self, interaction: discord.Interaction, session_number: int):
             """Show details for a specific session number by editing the original message."""
@@ -1185,66 +1173,30 @@ class SectCog(commands.Cog):
             ts_int, election_json = row
             chief_dict = json.loads(election_json)
 
-            # Show a loading indicator by editing the message
-            loading_embed = discord.Embed(
-                title=f"{self.emoji} {self.label} — Session #{session_number}",
-                description="🔄 Fetching player data...",
-                color=BLURPLE
-            )
-            self.clear_items()
-            await interaction.response.edit_message(embed=loading_embed, view=self)
+            # Keep the same attached gallery across the loading and results cards.
+            title = f"{self.emoji} {self.label} - Election Session #{session_number}"
+            self._render(title, ["Fetching player data…"], BLURPLE)
+            await interaction.response.edit_message(view=self)
 
-            # Resolve player info via bulk API call
             sorted_rankings, pid_to_nickname, pid_to_number_id = await self.cog._resolve_player_info_for_history(chief_dict)
-
-            if not sorted_rankings:
-                await interaction.edit_original_response(
-                    content=f"⚠️ No ranking data found in session {session_number}.",
-                    embed=None,
-                    view=self
-                )
-                return
-
-            # Build embed
-            embed = discord.Embed(
-                title=f"{self.emoji} {self.label} — Election Session #{session_number}",
-                description=f"<t:{ts_int}:F>",
-                color=BLURPLE
-            )
-
+            lines = [f"<t:{ts_int}:F>"]
             medals = ["🥇", "🥈", "🥉"]
-            lines = []
             for entry in sorted_rankings[:20]:
-                rank = entry['rank']
-                pid = entry['pid']
-                votes = entry['votes']
-
-                nickname = pid_to_nickname.get(pid, 'Unknown')
-                number_id = pid_to_number_id.get(pid, '?')
-
-                if rank <= 3:
-                    prefix = medals[rank - 1]
-                else:
-                    prefix = f"**#{rank}**"
-
-                lines.append(f"{prefix} **{nickname}** (`{number_id}`) — {votes:,} votes")
-
-            embed.description += f"\n\n" + "\n".join(lines)
-
+                rank, pid, votes = entry["rank"], entry["pid"], entry["votes"]
+                nickname = sect_candidate_text(pid_to_nickname.get(pid, "Unknown"))
+                number_id = sect_candidate_text(pid_to_number_id.get(pid, "?"), 32)
+                prefix = medals[rank - 1] if 1 <= rank <= 3 else f"**#{rank}**"
+                lines.append(f"{prefix} **{nickname}** ({number_id}) · {votes:,} votes")
+            if not sorted_rankings:
+                lines.append("No ranking data found in this session.")
             if len(sorted_rankings) > 20:
-                embed.set_footer(text=f"Showing top 20 of {len(sorted_rankings)} candidates")
+                lines.append(f"-# Showing top 20 of {len(sorted_rankings)} candidates.")
+            lines.append(f"-# {self.total_sessions} total election sessions on record.")
 
-            embed.add_field(
-                name="📚 Total Sessions",
-                value=f"There are **{self.total_sessions}** total election sessions on record.",
-                inline=False
+            self._render(title, lines, BLURPLE, discord.ui.ActionRow(self._make_back_button()))
+            await interaction.edit_original_response(
+                view=self, allowed_mentions=discord.AllowedMentions.none(),
             )
-
-            # Build view with back button
-            self.clear_items()
-            self.add_item(self._back_to_index)
-
-            await interaction.edit_original_response(embed=embed, view=self)
 
         async def interaction_check(self, interaction: discord.Interaction) -> bool:
             if interaction.user.id != self.author_id:
@@ -1286,84 +1238,14 @@ class SectCog(commands.Cog):
             return
 
         view = self.SectHistoryView(self, school_id, interaction.user.id)
-        await view._load()
-
-        # Build initial index embed
-        total_pages = max(1, (view.total_sessions + view.page_size - 1) // view.page_size)
-        start = 0
-        end = min(view.page_size, view.total_sessions)
-        page_sessions = view.sessions[start:end]
-
-        embed = discord.Embed(
-            title=f"{view.emoji} {view.label} — Election History Index",
-            description=f"**{view.total_sessions}** past election sessions • Page **1/{total_pages}**",
-            color=PURPLE
+        build_view = await view._show_index()
+        if build_view is None:
+            await interaction.response.send_message("No election history found.", ephemeral=True)
+            return
+        await respond_with_sect_banner(
+            interaction.response.send_message, build_view, interaction, school_id,
         )
-
-        for sess_num, ts in page_sessions:
-            embed.add_field(
-                name=f"Session {sess_num}",
-                value=f"<t:{ts}:D> <t:{ts}:R>",
-                inline=True
-            )
-
-        embed.set_footer(text="Use the dropdown or buttons below to explore")
-
-        # Build initial UI
-        view.clear_items()
-
-        next_btn = discord.ui.Button(
-            label="Next ▶",
-            style=discord.ButtonStyle.primary,
-            disabled=(view.total_sessions <= view.page_size),
-            row=0,
-        )
-        async def next_cb(btn_interaction: discord.Interaction):
-            if btn_interaction.user.id != interaction.user.id:
-                await btn_interaction.response.send_message("❌ This menu isn't for you.", ephemeral=True)
-                return
-            view.current_page = 1
-            await view._show_index(btn_interaction)
-        next_btn.callback = next_cb
-
-        jump_btn = discord.ui.Button(
-            label="🔢 Jump to Session",
-            style=discord.ButtonStyle.secondary,
-            row=0,
-        )
-        async def jump_cb(btn_interaction: discord.Interaction):
-            if btn_interaction.user.id != interaction.user.id:
-                await btn_interaction.response.send_message("❌ This menu isn't for you.", ephemeral=True)
-                return
-            modal = self.SessionJumpModal()
-            modal.view = view
-            await btn_interaction.response.send_modal(modal)
-        jump_btn.callback = jump_cb
-
-        select_options = []
-        for sess_num, ts in page_sessions:
-            from datetime import datetime
-            dt = datetime.fromtimestamp(ts)
-            select_options.append(
-                discord.SelectOption(
-                    label=f"Session {sess_num}",
-                    description=dt.strftime("%Y-%m-%d"),
-                    value=str(sess_num),
-                )
-            )
-        session_select = self.SessionSelect(view, select_options)
-
-        if view.total_sessions > view.page_size:
-            view.add_item(next_btn)
-        view.add_item(jump_btn)
-        view.add_item(session_select)
-
-        await interaction.response.send_message(embed=embed, view=view)
-
-        # Store the message for later edits
         view._message = await interaction.original_response()
-
-    # ── Sect Votes Command ──────────────────────────────────────────
 
     @app_commands.command(name="sect-votes", description="Check remaining votes for players in the market watchlist by sect")
     @app_commands.describe(sect="Which sect to check")
