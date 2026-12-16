@@ -23,6 +23,7 @@ from utility.wwm import get_player_info, get_club_hostnums, get_full_guild_info,
 from settings import WWM_UID, WWM_TOKEN, WWM_API_URL, logger, CLUB_ID, BASE_DIR
 from utility.api_constants import SCHOOL_NAMES, SCHOOL_RANKING, SCHOOL_EMOTES, get_kongfu_ids_from_player, classify_kongfu_role, VOTE_COUNTS
 from utility.wwm import get_sect_election_ranking, resolve_player_identifier
+from utility.sect_history import live_election_cutoff, live_election_score
 from utility.sect_art import (
     respond_with_sect_banner, sect_candidate_text, sect_card, sect_clip_nickname,
     sect_display_units, sect_profile_number_id,
@@ -3052,13 +3053,10 @@ class WWMCog(commands.Cog):
             title = f"{sect_emoji} {SCHOOL_NAMES[school_id]} · Sect Election"
             candidates = rank_list[:count]
             total_candidates = result.get("rank_total_len", len(rank_list))
-            # Standard elections select ten. Masked Troupe elects seven Virtuosos.
-            # Midnight Blades here ranks Sufferer Commanders, not Chief Elders.
-            cutoff, role = {
-                2: (7, "Virtuoso spots"),
-                6: (10, "Sufferer Commander spots"),
-            }.get(school_id, (10, None))
-            top_heading = f"### Top {cutoff}" + (f" · {role}" if role else "")
+            cutoff, role = live_election_cutoff(school_id)
+            top_heading = f"### Top {cutoff}" if cutoff else "### Current standings"
+            if role:
+                top_heading += f" · {role}"
             lines = [f"-# Showing {len(candidates)} of {total_candidates} candidates"]
             medals = ["🥇", "🥈", "🥉"]
             name_slots = []
@@ -3069,20 +3067,14 @@ class WWMCog(commands.Cog):
                 level = sect_candidate_text(base.get("level", "?"), 24)
                 raw_number_id = base.get("number_id", "N/A")
                 number_id = sect_candidate_text(raw_number_id, 32)
-                try:
-                    score = f"{entry.get('score', 0):,}"
-                except (TypeError, ValueError):
-                    score = "?"
-                if len(score) > 32:
-                    score = "?"
-                votes = f"**{score}** votes"
+                score_text = live_election_score(school_id, entry.get("score"))
                 if idx == 1:
                     lines.extend([None, top_heading])
-                elif idx == cutoff + 1:
+                elif cutoff and idx == cutoff + 1:
                     lines.extend([None, f"### Outside the top {cutoff}"])
                 rank = medals[idx - 1] if idx <= 3 else f"**#{idx}**"
-                name_slots.append((len(lines), rank, nickname, votes))
-                lines.extend([f"{rank} **** · {votes}", f"Lv. {level} · ID `{number_id}`"])
+                name_slots.append((len(lines), rank, nickname, score_text))
+                lines.extend([f"{rank} **** · {score_text}", f"Lv. {level} · ID `{number_id}`"])
                 profile_id = sect_profile_number_id(raw_number_id)
                 if profile_id and profile_id not in profile_options:
                     profile_options[profile_id] = sect_clip_nickname(f"#{idx} {nickname}", markdown=False)
@@ -3097,9 +3089,9 @@ class WWMCog(commands.Cog):
                 lines = ["The standings exceed Discord's display limit. Try a smaller candidate count."]
             else:
                 name_budget = min(100, budget // len(name_slots))
-                for position, rank, nickname, votes in name_slots:
+                for position, rank, nickname, score_text in name_slots:
                     display = sect_clip_nickname(nickname, name_budget)
-                    lines[position] = f"{rank} **{display}** · {votes}"
+                    lines[position] = f"{rank} **{display}** · {score_text}"
 
             def build_view(filename):
                 view = LayoutView(timeout=180)

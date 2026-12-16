@@ -1,6 +1,7 @@
 """Offline command tests. No bot startup, credentials, Discord, or game traffic."""
 import ast
 import asyncio
+import datetime
 import io
 import logging
 import hashlib
@@ -14,7 +15,7 @@ import discord
 from discord.ext import commands
 from discord.webhook.async_ import async_context, handle_message_parameters
 
-from utility import sect_art
+from utility import sect_art, sect_history
 
 ROOT = Path(__file__).resolve().parents[3]
 BANNER_URL = "attachment://sect-1.png"
@@ -32,6 +33,10 @@ def load_node(file, name, nested=None, **scope):
              "sect_clip_nickname": sect_art.sect_clip_nickname,
              "sect_display_units": sect_art.sect_display_units,
              "sect_profile_number_id": sect_art.sect_profile_number_id,
+             "archived_rankings": sect_history.archived_rankings,
+             "history_result_lines": sect_history.history_result_lines,
+             "live_election_cutoff": sect_history.live_election_cutoff,
+             "live_election_score": sect_history.live_election_score,
              "sect_card": sect_art.sect_card, "LayoutView": discord.ui.LayoutView,
              "SCHOOL_NAMES": {1: "Well of Heaven"}, "SCHOOL_EMOTES": {},
              "PURPLE": 1, "BLURPLE": 2, **scope}
@@ -186,7 +191,9 @@ class SectBannerTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual([item["type"] for item in children], types)
                     text = "\n".join(item["content"] for item in children if item["type"] == 10)
                     self.assertIn(f"Showing {displayed} of 25 candidates", text)
-                    self.assertEqual(text.count("** votes"), displayed)
+                    unit = "Iridescent Flag votes" if school_id == 2 else "Karma Points"
+                    self.assertEqual(text.count(f"** {unit}"), displayed)
+                    self.assertNotIn("** votes", text)
                     top = children[4]["content"]
                     self.assertTrue(top.startswith(f"### Top {cutoff} · {role}\n"))
                     if displayed >= cutoff:
@@ -198,6 +205,54 @@ class SectBannerTests(unittest.IsolatedAsyncioTestCase):
                             f"### Outside the top {cutoff}\n**#{cutoff + 1}** **Candidate {cutoff + 1}** "
                         ))
                         self.assertIn(f"Lv. 100 · ID `{cutoff + 1:010d}`", outside)
+
+    async def test_live_election_labels_all_eleven_schools_and_does_not_invent_scores_or_cutoffs(self):
+        expected = {
+            1: ("Well of Heaven", "votes", 10),
+            2: ("Masked Troupe", "Iridescent Flag votes", 7),
+            3: ("Raging Tides", "wine votes", 10),
+            4: ("Silver Needle", "votes", 10),
+            5: ("Lone Cloud", None, None),
+            6: ("Midnight Blades", "Karma Points", 10),
+            8: ("Inkbound Order", None, None),
+            10: ("Hollow Vale", None, None),
+            11: ("Nine Mortal Ways", "votes", 10),
+            12: ("Velvet Shade", "votes", 10),
+            13: ("Mohist Hill", "weighted review score", 10),
+        }
+        table = json.loads((ROOT / "assets/wwm/current/tables.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(expected), {int(sid) for sid in table["api_constants"]["school_names"] if int(sid) != 100})
+        for sid, (school, unit, cutoff) in expected.items():
+            with self.subTest(school=school):
+                rows = [{
+                    "player_info": {"base": {"nickname": f"Candidate {i}", "number_id": str(4000000000+i)}},
+                    "ud": {"ts": 1781234567},
+                } for i in range(12)]
+                rows[0]["score"] = 12345
+                rows[2]["score"] = 0
+                rows[3]["score"] = {"rank_wjg_elder_hl": [1, 20, 3]}
+                fetch = AsyncMock(return_value={"code": 0, "result": {"rank_list": rows}})
+                cmd = load_node("wwm_cog.py", "sect_election",
+                                SCHOOL_NAMES={sid: school}, get_sect_election_ranking=fetch)
+                interaction = SimpleNamespace(response=SimpleNamespace(send_message=AsyncMock()),
+                                              edit_original_response=AsyncMock())
+                await cmd(None, interaction, SimpleNamespace(value=str(sid)), 12)
+                fetch.assert_awaited_once_with(sid, limit=12)
+                children = serialize(interaction.edit_original_response.await_args.kwargs)["components"][0]["components"]
+                text = "\n".join(item["content"] for item in children if item["type"] == 10)
+                self.assertIn(f"**12,345** {unit}" if unit else "Score: **12,345**", text)
+                self.assertIn(f"**0** {unit}" if unit else "Score: **0**", text)
+                self.assertEqual(text.count("Score unavailable"), 10)
+                if cutoff:
+                    self.assertIn(f"### Top {cutoff}", text)
+                    self.assertIn(f"### Outside the top {cutoff}", text)
+                else:
+                    self.assertIn("### Current standings", text)
+                    self.assertNotIn("Outside the top", text)
+                    self.assertNotIn("votes", text)
+                self.assertNotIn("1781234567", text)
+                self.assertNotIn("Erudition", text)
+                self.assertEqual(len(children[-1]["components"][0]["options"]), 12)
 
     async def test_masked_troupe_keeps_its_cutoff_when_banner_is_rejected(self):
         rows = [
@@ -419,6 +474,314 @@ class SectBannerTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("No election data", args["embed"].description)
                 self.assertNotIn("attachments", args)
 
+    async def test_status_labels_existing_scores_without_extra_requests_or_false_zeroes(self):
+        expected = {
+            1: "votes", 2: "Iridescent Flag votes", 3: "wine votes", 4: "votes",
+            5: None, 6: "Karma Points", 8: None, 10: None, 11: "votes", 12: "votes",
+            13: "weighted review score",
+        }
+        for sid, unit in expected.items():
+            with self.subTest(sid=sid):
+                cmd = load_node("sect_cog.py", "sect_status", SCHOOL_NAMES={sid: "Test school"},
+                                settings=SimpleNamespace(SECT_CHANNELS={"example": 124}),
+                                WELL_OF_HEAVEN_ID=1, GMT8_TZ=datetime.timezone(datetime.timedelta(hours=8)),
+                                datetime=datetime)
+                actor = SimpleNamespace(sect_states={sid: {"last_snapshot": [
+                    {"nickname": "Player 1", "votes": 10000},
+                    {"nickname": "Player 2", "votes": 0},
+                    {"nickname": "Player 3", "votes": None},
+                    {"nickname": "Player 4", "votes": 4},
+                ], "last_snapshot_ts": 1797162675, "thread_id": 125}},
+                                        sect_hourly_task=SimpleNamespace(is_running=lambda:True),
+                                        _resolve_school_id_from_key=lambda k:sid)
+                send = AsyncMock()
+                await cmd(actor, SimpleNamespace(response=SimpleNamespace(send_message=send)), str(sid))
+                send.assert_awaited_once()
+                data = send.await_args.kwargs
+                self.assertTrue(data["ephemeral"])
+                fields = {f.name:f.value for f in data["embed"].fields}
+                self.assertIn("<#124>",fields["Channel"])
+                self.assertIn("<#125>",fields["Thread"])
+                self.assertIn("1797162675",fields["Last Snapshot"])
+                top = fields["Current Top 3"]
+                self.assertIn(f"**10,000** {unit}" if unit else "Score: **10,000**", top)
+                self.assertIn(f"**0** {unit}" if unit else "Score: **0**", top)
+                self.assertIn("**Player 3** · Score unavailable", top)
+                self.assertNotIn("Player 4", top)
+                self.assertLessEqual(sect_art.sect_display_units(top),1024)
+                actor.sect_states[sid]["last_snapshot"] = [{"nickname": "_" * 1000}, None]
+                await cmd(actor, SimpleNamespace(response=SimpleNamespace(send_message=send)), str(sid))
+                top = next(f.value for f in send.await_args.kwargs["embed"].fields if f.name == "Current Top 3")
+                self.assertEqual(top.count("Score unavailable"), 2)
+                self.assertIn("**Unknown**", top)
+                self.assertLessEqual(sect_art.sect_display_units(top),1024)
+
+    async def test_history_renders_saved_places_even_when_identity_lookup_is_partial_or_fails(self):
+        chief = {
+            "1": ["internal-a", 101, 0, {"hs_rank": [1, 0, 1794743734]}],
+            "2": ["internal-b", 101, 0, {"rank_wjg_elder_hl": [1, 131400, 1794661200]}],
+            "3": ["internal-c", 102, 0, {"rank_wjg_elder_education": [1, 4858065, 1794661200]}],
+        }
+        partial = {"code": 0, "result": {
+            "internal-a":{"base":None}, "internal-b": None,
+            "internal-c":{"base":{"nickname":"Teacher","number_id":4000000001}},
+            "unrequested":{"base":{"nickname":"Do not show","number_id":"1234567890"}},
+        }}
+        for incoming in (partial, {"code": 0, "result": None}, {"code": 0, "result":[]},
+                         {"code": 0, "result": {"internal-a": {"base":{"nickname":[], "number_id":{}}}}},
+                         None, TimeoutError("simulated timeout"), OSError("simulated connection failure")):
+            with self.subTest(incoming=type(incoming).__name__):
+                lookup = AsyncMock(side_effect=incoming) if isinstance(incoming, Exception) else AsyncMock(return_value=incoming)
+                resolver = load_node("sect_cog.py", "_resolve_player_info_for_history",
+                                     get_bulk_players_info_multi_hostnum=lookup)
+                cursor = SimpleNamespace(fetchone=AsyncMock(return_value=(1794743734,json.dumps(chief))))
+                db = AsyncMock()
+                db.__aenter__.return_value = SimpleNamespace(execute=AsyncMock(return_value=cursor))
+                view_type = load_node("sect_cog.py", "SectCog", "SectHistoryView",
+                                      aiosqlite=SimpleNamespace(connect=lambda _:db),
+                                      SCHOOL_NAMES={8:"Inkbound Order"})
+                cog = SimpleNamespace(db_path="unused",_resolve_player_info_for_history=lambda data: resolver(None,data))
+                view = view_type(cog, 8, 7)
+                view._loaded = True
+                view.total_sessions = 1
+                view.banner_filename = "sect-8.png"
+                edits=[]
+                async def record(**kwargs):
+                    edits.append(serialize(kwargs))
+                interaction = SimpleNamespace(response=SimpleNamespace(edit_message=record),
+                                              edit_original_response=record,user=SimpleNamespace(id=7))
+                with self.assertLogs(level=logging.DEBUG) if isinstance(incoming, Exception) else patch.object(asyncio, "wait_for", wraps=asyncio.wait_for) as checked:
+                    await view._show_session(interaction, 1)
+                if not isinstance(incoming, Exception):
+                    checked.assert_awaited_once()
+                    self.assertEqual(checked.await_args.kwargs["timeout"], 10)
+                self.assertEqual(len(edits),2)
+                roster = "\n".join(x["content"] for x in edits[-1]["components"][0]["components"] if x["type"] == 10)
+                self.assertIn("**#1** **Unknown** · War of Words #1", roster)
+                self.assertIn("**#2** **Unknown** · Erudition #1", roster)
+                if incoming is partial:
+                    self.assertIn("**#3** **Teacher** (`4000000001`) · Teaching #1", roster)
+                    self.assertNotIn("Player details unavailable",roster)
+                else:
+                    self.assertIn("**#3** **Unknown** · Teaching #1", roster)
+                    self.assertIn("Player details unavailable", roster)
+                self.assertNotIn("internal-", roster)
+                self.assertNotIn("Do not show", roster)
+                btn = next(x for x in view.walk_children() if isinstance(x,discord.ui.Button) and x.label=="View tracks")
+                await btn.callback(interaction)
+                tracks = "\n".join(x["content"] for x in edits[-1]["components"][0]["components"] if x["type"] == 10)
+                self.assertIn("131,400** Erudition points", tracks)
+                self.assertIn("4,858,065** Teaching points", tracks)
+                self.assertIn("### Debate · War of Words\n**#1** **Unknown**", tracks)
+                lookup.assert_awaited_once_with({101:["internal-a","internal-b"],102:["internal-c"]},fields=["base"])
+                cursor.fetchone.assert_awaited_once()
+
+    async def test_inkbound_archived_session_shows_two_track_placements_for_same_dean(self):
+        # Shape observed in saved session 1: one Dean appeared in two tracks.
+        chief = {
+            "3": ["b", 101, 0, {"hs_rank": [2, 0, 1794743734]}],
+            "1": ["a", 101, 0, {
+                "hs_rank": [1, 0, 1794743734],
+                "rank_wjg_elder_hl": [1, 131400, 1794661200],
+            }],
+            "2": ["t", 102, 0, {"rank_wjg_elder_education": [1, 4858065, 1794661200]}],
+        }
+        lookup = AsyncMock(return_value={"result": {
+            "a": {"base": {"nickname": "Two Tracks", "number_id": "0123456789"}},
+            "b": {"base": {"nickname": "Debater"}},
+            "t": {"base": {"nickname": "Teacher"}},
+        }})
+        resolver = load_node("sect_cog.py", "_resolve_player_info_for_history",
+                             get_bulk_players_info_multi_hostnum=lookup)
+        cursor = SimpleNamespace(fetchone=AsyncMock(return_value=(1794743734, json.dumps(chief))))
+        db = AsyncMock()
+        db.__aenter__.return_value = SimpleNamespace(execute=AsyncMock(return_value=cursor))
+        view_type = load_node("sect_cog.py", "SectCog", "SectHistoryView",
+                              aiosqlite=SimpleNamespace(connect=lambda _: db),
+                              SCHOOL_NAMES={8: "Inkbound Order"})
+        cog = SimpleNamespace(db_path="unused", _resolve_player_info_for_history=lambda data: resolver(None, data))
+        view = view_type(cog, 8, 7)
+        view._loaded = True
+        view.sessions = [(1, 1794743734)]
+        view.total_sessions = 1
+        view.banner_filename = "sect-8.png"
+        edits = []
+        async def record(**kwargs):
+            edits.append(serialize(kwargs))
+        interaction = SimpleNamespace(response=SimpleNamespace(edit_message=record, send_message=AsyncMock()),
+                                      edit_original_response=record, user=SimpleNamespace(id=7))
+        await view._show_session(interaction, 1)
+
+        def view_text():
+            final = edits[-1]["components"][0]["components"]
+            return "\n".join(x["content"] for x in final if x["type"] == 10)
+
+        self.assertEqual(len(edits), 2)
+        roster = view_text()
+        self.assertIn("### Dean roster", roster)
+        self.assertEqual(roster.count("Two Tracks"), 1)
+        self.assertIn("**#1** **Two Tracks** (`0123456789`) · Erudition #1 · War of Words #1", roster)
+        self.assertIn("**#2** **Teacher** · Teaching #1", roster)
+        self.assertIn("**#3** **Debater** · War of Words #2", roster)
+        self.assertLess(roster.index("Teacher"), roster.index("Debater"))
+        self.assertIn("**3** archived entries", roster)
+
+        tracks_button = next(i for i in view.walk_children() if isinstance(i, discord.ui.Button)
+                             and i.label == "View tracks")
+        denied = SimpleNamespace(response=SimpleNamespace(send_message=AsyncMock()), user=SimpleNamespace(id=8))
+        await tracks_button.callback(denied)
+        self.assertTrue(denied.response.send_message.await_args.kwargs["ephemeral"])
+        self.assertEqual(len(edits), 2)
+        await tracks_button.callback(interaction)
+        tracks = view_text()
+        self.assertEqual(tracks.count("Two Tracks"), 2)
+        self.assertIn("**#1** **Two Tracks** (`0123456789`) · **131,400** Erudition points", tracks)
+        self.assertIn("**#1** **Teacher** · **4,858,065** Teaching points", tracks)
+        self.assertIn("### Debate · War of Words\n**#1** **Two Tracks** (`0123456789`)\n**#2** **Debater**", tracks)
+        back = next(i for i in view.walk_children() if isinstance(i, discord.ui.Button)
+                    and i.label == "Back to roster")
+        await back.callback(interaction)
+        self.assertEqual(view_text(), roster)
+        self.assertEqual(len(edits), 4)
+        lookup.assert_awaited_once_with({101: ["a", "b"], 102: ["t"]}, fields=["base"])
+        cursor.fetchone.assert_awaited_once()
+        for out in edits:
+            self.assertNotIn("attachments", out)
+            media = out["components"][0]["components"][0]
+            self.assertEqual(media["items"][0]["media"]["url"], "attachment://sect-8.png")
+        for content in (roster, tracks):
+            self.assertEqual(content.count("<t:"), 1)
+            self.assertNotIn("1794661200", content)
+            self.assertNotIn("votes", content)
+        self.assertEqual(edits[-1]["components"][0]["components"][-1]["components"][0]["custom_id"], "back_to_index")
+
+    def test_inkbound_roster_keeps_first_archived_place_merges_badges_and_does_not_merge_unknowns(self):
+        chief = {
+            "11": [None, 101, 0, {"hs_rank": [5, 0, 1]}],
+            "6": ["a", 101, 0, {"hs_rank": [3, 0, 1], "rank_wjg_elder_hl": [1, 1250, 1]}],
+            "2": ["a", 101, 0, {"hs_rank": [2, 0, 1]}],
+            "9": [None, 101, 0, {}],
+            "12": ["b", 101, 0, {"made_up": [1, 999999, 1]}],
+        }
+        rows = sect_history.archived_rankings(chief)
+        text = "\n".join(x or "" for x in sect_history.history_result_lines(
+            8, rows, {"a": "Dean A", "b": "Dean B"}, {},
+        ))
+        self.assertEqual(text.count("Dean A"), 1)
+        self.assertIn("**#2** **Dean A** · Erudition #1 · War of Words #2", text)
+        self.assertIn("**#9** **Unknown** · Track placement unavailable", text)
+        self.assertIn("**#11** **Unknown** · War of Words #5", text)
+        self.assertIn("**#12** **Dean B** · Track placement unavailable", text)
+        self.assertNotIn("**#6**", text)
+        self.assertNotIn("999", text)
+        self.assertIn("incomplete, duplicated or unrecognized", text)
+
+    def test_inkbound_roster_and_track_card_budgets(self):
+        chief = {str(i): [str(i), 100, 0, {
+            "rank_wjg_elder_hl": [i, 2200 + i, 1],
+            "rank_wjg_elder_education": [i, 4400 + i, 1],
+            "hs_rank": [i, 0, 1],
+        }] for i in range(1, 25)}
+        rows = sect_history.archived_rankings(chief)
+        names = {str(i): "_" * 60 + "🦀" * 40 for i in range(1, 25)}
+        number_ids = {str(i): str(4000000000 + i) for i in range(1, 25)}
+        for show_tracks in (False, True):
+            with self.subTest(show_tracks=show_tracks):
+                view = discord.ui.LayoutView()
+                lines = ["**Recorded:** <t:1797162675:f>"] + sect_history.history_result_lines(
+                    8, rows, names, number_ids, inkbound_tracks=show_tracks,
+                )
+                view.add_item(sect_art.sect_card("Inkbound Order - Election Session #2", lines, 1, "sect-8.png",
+                                                discord.ui.ActionRow(discord.ui.Button(label="Back"),
+                                                                     discord.ui.Button(label="Toggle"))))
+                parts = [i.content for i in view.walk_children() if isinstance(i, discord.ui.TextDisplay)]
+                combined = "\n".join(parts)
+                self.assertLessEqual(sect_art.sect_display_units(combined), 3900)
+                self.assertLessEqual(view.total_children_count, 40)
+                if show_tracks:
+                    self.assertIn("Erudition · Scholars' Hearth", combined)
+                    self.assertIn("### Teaching", combined)
+                    self.assertIn("Debate · War of Words", combined)
+                    self.assertIn("Showing 20 of 72 saved results", combined)
+                else:
+                    self.assertIn("Dean roster", combined)
+                    self.assertIn("`4000000020`) · Erudition #20 · Teaching #20 · War of Words #20", combined)
+                    self.assertIn("Showing 20 of 24 saved results", combined)
+
+    def test_history_units_only_use_votes_where_supported(self):
+        expected = {
+            1:("Hall Masters","votes"), 2:("Virtuosos","Iridescent Flag votes"),
+            3:("Marshals","wine votes"), 4:("Divine Healers","votes"),
+            6:("Sufferers' Trials","Karma Points"), 11:("Clan Masters","votes"),
+            12:("Flower Messengers","votes"), 13:("Grand Artisans","weighted review score"),
+            5:("Archived standings","score"), 10:("Archived standings","score"),
+        }
+        data=sect_history.archived_rankings({"1":["x",10,3445,{}]})
+        for sid, (group,unit) in expected.items():
+            with self.subTest(sid=sid):
+                lines = sect_history.history_result_lines(sid,data,{"x":"Candidate"},{})
+                self.assertIn(f"### {group}",lines)
+                self.assertTrue(any(f"**3,445** {unit}" in (line or "") for line in lines))
+
+    def test_history_unknown_fields_do_not_become_votes_or_totals(self):
+        raw = {"bogus": ["ignored", 101, 37, {}], "2": ["a", 101, 0, {"future_track":[1,9000]}],
+               "1": ["b", 101, "n/a", {"rank_wjg_elder_hl":[1,None,7], "hs_rank": [2,0,7]}],
+               "3": ["c", 101, 0, {"rank_wjg_elder_education":[False,4,7]}]}
+        rows = sect_history.archived_rankings(raw)
+        self.assertEqual([r["rank"] for r in rows], [1,2,3])
+        text = "\n".join(x or "" for x in sect_history.history_result_lines(8, rows, {"b":"Candidate"}, {}, inkbound_tracks=True))
+        self.assertIn("value unavailable", text)
+        self.assertIn("unrecognized", text)
+        self.assertIn("**#2** **Candidate**", text)
+        self.assertNotIn("9,000", text)
+        self.assertNotIn("votes", text)
+        self.assertEqual(sect_history.archived_rankings({"1":[{},2]}), [])
+        self.assertEqual(sect_history.archived_rankings([]), [])
+
+    def test_history_measures_escaped_text_and_component_limits(self):
+        rows = sect_history.archived_rankings({str(i):[f"p{i}",10,2000+i,{}] for i in range(1,24)})
+        names={f"p{i}":"_"*60+"\U0001F980"*40 for i in range(1,24)}
+        number_ids={f"p{i}":str(4000000000+i) for i in range(1,24)}
+        lines=["**Recorded:** <t:1797162675:f>"] + sect_history.history_result_lines(1,rows,names,number_ids)
+        view = discord.ui.LayoutView()
+        view.add_item(sect_art.sect_card("Well of Heaven - Election Session #48", lines, 1, "sect-1.png",
+                                        discord.ui.ActionRow(discord.ui.Button(label="Back"))))
+        parts=[i.content for i in view.walk_children() if isinstance(i,discord.ui.TextDisplay)]
+        combined="\n".join(parts)
+        self.assertLessEqual(sect_art.sect_display_units(combined), 3900)
+        self.assertLessEqual(view.total_children_count, 40)
+        self.assertEqual(combined.count("** votes"),20)
+        self.assertIn("**2,020** votes", combined)
+        self.assertIn("`4000000020`", combined)
+        self.assertIn("Showing 20 of 23 saved results",combined)
+
+    async def test_empty_history_stays_ephemeral_with_optional_banner(self):
+        async def run(allowed):
+            cursor = SimpleNamespace(fetchall=AsyncMock(return_value=[]))
+            db = AsyncMock()
+            db.__aenter__.return_value = SimpleNamespace(execute=AsyncMock(return_value=cursor))
+            view_type = load_node("sect_cog.py", "SectCog", "SectHistoryView",
+                                  aiosqlite=SimpleNamespace(connect=lambda _: db), SCHOOL_NAMES={5:"Lone Cloud"})
+            cmd = load_node("sect_cog.py", "sect_history")
+            cog = SimpleNamespace(db_path="unused", SectHistoryView=view_type)
+            send = AsyncMock()
+            interaction = SimpleNamespace(response=SimpleNamespace(send_message=send),
+                                          user=SimpleNamespace(id=7),
+                                          original_response=AsyncMock(),
+                                          app_permissions=SimpleNamespace(attach_files=allowed))
+            await cmd(cog,interaction,"5")
+            cursor.fetchall.assert_awaited_once()
+            send.assert_awaited_once()
+            args = dict(send.await_args.kwargs)
+            self.assertTrue(args.pop("ephemeral"))
+            payload = serialize(args)
+            children = payload["components"][0]["components"]
+            self.assertEqual([x["type"] for x in children], [12,10,10] if allowed else [10,10])
+            self.assertIn("No saved results",children[-1]["content"])
+            self.assertEqual("attachments" in payload, allowed)
+        await run(True)
+        await run(False)
+
     async def test_history_initial_and_navigation_keep_gallery_no_reupload(self):
         class RecordingResponse:
             def __init__(self):
@@ -434,7 +797,8 @@ class SectBannerTests(unittest.IsolatedAsyncioTestCase):
         def session_select(_, options):
             return discord.ui.Select(options=options)
 
-        resolve = AsyncMock(return_value=([{"rank": 1, "pid": "x", "votes": 42}], {"x": "Test"}, {"x": "9"}))
+        resolve = AsyncMock(return_value=(sect_history.archived_rankings({"1": ["x", 7, 42, {}]}),
+                                          {"x": "Test"}, {"x": "9"}))
         cog = SimpleNamespace(db_path="unused", SessionSelect=session_select, _resolve_player_info_for_history=resolve)
         view = view_type(cog, 1, 7)
         view._loaded = True

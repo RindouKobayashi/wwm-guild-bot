@@ -13,7 +13,8 @@ from deepdiff import DeepDiff
 import settings
 from utility.wwm import get_sect_election_ranking, get_school_chief_history, get_bulk_players_info_multi_hostnum, get_bulk_players_info
 from utility.api_constants import SCHOOL_NAMES, SCHOOL_EMOTES, SCHOOL_RANKING, VOTE_COUNTS
-from utility.sect_art import respond_with_sect_banner, sect_candidate_text, sect_card
+from utility.sect_art import respond_with_sect_banner, sect_card, sect_clip_nickname
+from utility.sect_history import archived_rankings, history_result_lines, live_election_score
 from settings import logger, BASE_DIR
 
 # Database for sect election snapshots
@@ -425,55 +426,57 @@ class SectCog(commands.Cog):
     async def _resolve_player_info_for_history(self, chief_dict: dict) -> Tuple[List[dict], Dict[str, str], Dict[str, str]]:
         """Given a chief dict from election history, resolve PIDs to nicknames and number_ids.
         
-        Groups PIDs by their hostnum and makes a single multi-hostnum API call
-        so the server can resolve all players at once.
+        Groups PIDs by hostnum for one bounded, best-effort lookup. Archived
+        rankings remain available even if the identity response is incomplete.
 
         Returns:
-            sorted_rankings: List of {rank, pid, hostnum, votes} sorted by rank
+            sorted_rankings: Ordered {rank, pid, hostnum, score, tracks} records
             pid_to_nickname: Dict mapping pid -> nickname
             pid_to_number_id: Dict mapping pid -> number_id
         """
-        # Group PIDs by hostnum from the chief dict
+        sorted_rankings = archived_rankings(chief_dict)
         hostnum2pids: Dict[int, List[str]] = {}
-        for rank_str, entry in chief_dict.items():
-            if isinstance(entry, list) and len(entry) >= 3:
-                pid = entry[0]
-                hostnum = entry[1]
-                hostnum2pids.setdefault(hostnum, []).append(pid)
+        for entry in sorted_rankings:
+            pid, hostnum = entry["pid"], entry["hostnum"]
+            if pid and hostnum:
+                players = hostnum2pids.setdefault(hostnum, [])
+                if pid not in players:
+                    players.append(pid)
 
-        # Bulk fetch player info across all hostnums in one call
-        player_data = None
-        if hostnum2pids:
-            try:
-                player_data = await get_bulk_players_info_multi_hostnum(hostnum2pids, fields=["base"])
-            except Exception as e:
-                logger.error(f"Failed to bulk fetch player info across hostnums: {e}")
-
-        # Build lookup maps
+        # The roster and track placements do not depend on live player data.
         pid_to_nickname = {}
         pid_to_number_id = {}
-        if player_data and 'result' in player_data:
-            for pid, data in player_data['result'].items():
-                base = data.get('base', {})
-                pid_to_nickname[pid] = base.get('nickname', 'Unknown')
-                pid_to_number_id[pid] = str(base.get('number_id', ''))
-            logger.debug(f"Resolved {len(pid_to_nickname)} player nicknames for history across {len(hostnum2pids)} hostnums")
+        if not hostnum2pids:
+            return sorted_rankings, pid_to_nickname, pid_to_number_id
 
-        # Sort rankings by rank number
-        sorted_rankings = []
-        for rank_str, entry in chief_dict.items():
-            if isinstance(entry, list) and len(entry) >= 3:
-                try:
-                    rank = int(rank_str)
-                except (ValueError, TypeError):
-                    continue
-                sorted_rankings.append({
-                    'rank': rank,
-                    'pid': entry[0],
-                    'hostnum': entry[1],
-                    'votes': entry[2],
-                })
-        sorted_rankings.sort(key=lambda x: x['rank'])
+        try:
+            player_data = await asyncio.wait_for(
+                get_bulk_players_info_multi_hostnum(hostnum2pids, fields=["base"]),
+                timeout=10,
+            )
+        except Exception as exc:
+            logger.warning("Sect history player lookup unavailable (%s)", type(exc).__name__)
+            return sorted_rankings, pid_to_nickname, pid_to_number_id
+
+        players = player_data.get("result") if isinstance(player_data, dict) else None
+        if not isinstance(players, dict):
+            return sorted_rankings, pid_to_nickname, pid_to_number_id
+
+        requested_pids = {pid for pids in hostnum2pids.values() for pid in pids}
+        for pid in requested_pids:
+            data = players.get(pid)
+            base = data.get("base") if isinstance(data, dict) else None
+            if not isinstance(base, dict):
+                continue
+            name = base.get("nickname")
+            if isinstance(name, str) and name.strip():
+                pid_to_nickname[pid] = name
+            number = base.get("number_id")
+            if type(number) is int and 0 <= number < 10**32:
+                number = str(number)
+            if isinstance(number, str) and number.isascii() and number.isdecimal() and len(number) <= 32:
+                pid_to_number_id[pid] = number
+        logger.debug("Resolved %s history nicknames across %s hosts", len(pid_to_nickname), len(hostnum2pids))
 
         return sorted_rankings, pid_to_nickname, pid_to_number_id
 
@@ -951,13 +954,16 @@ class SectCog(commands.Cog):
         
         last_snapshot = state.get('last_snapshot')
         if last_snapshot:
-            top3 = last_snapshot[:3]
-            top3_str = "\n".join(
-                f"{'🥇' if i==0 else '🥈' if i==1 else '🥉'} {c['nickname']} — {c['votes']:,} votes"
-                for i, c in enumerate(top3)
-            )
-            embed.add_field(name="Current Top 3", value=top3_str, inline=False)
-        
+            rows = []
+            for medal, candidate in zip(("🥇", "🥈", "🥉"), last_snapshot[:3]):
+                row = candidate if isinstance(candidate, dict) else {}
+                name = row.get("nickname")
+                name = sect_clip_nickname(name if isinstance(name, str) else "Unknown")
+                # Stored snapshots call this field "votes" for all sects.
+                score = live_election_score(school_id, row.get("votes"))
+                rows.append(f"{medal} **{name}** · {score}")
+            embed.add_field(name="Current Top 3", value="\n".join(rows), inline=False)
+
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
@@ -1049,7 +1055,8 @@ class SectCog(commands.Cog):
                 row=0,
             )
             async def back_cb(interaction: discord.Interaction):
-                await self._show_index(interaction)
+                if await self.interaction_check(interaction):
+                    await self._show_index(interaction)
             btn.callback = back_cb
             return btn
 
@@ -1058,10 +1065,12 @@ class SectCog(commands.Cog):
             await self._load()
             if self.total_sessions == 0:
                 title = f"{self.emoji} {self.label} - Election History"
-                self._render(title, ["No election history found."], PURPLE)
+                def build_empty(filename):
+                    self.banner_filename = filename
+                    return self._render(title, ["No saved results for this sect."], PURPLE)
                 if interaction:
-                    await interaction.response.edit_message(view=self)
-                return
+                    await interaction.response.edit_message(view=build_empty(self.banner_filename))
+                return build_empty
 
             total_pages = max(1, (self.total_sessions + self.page_size - 1) // self.page_size)
 
@@ -1153,6 +1162,8 @@ class SectCog(commands.Cog):
 
         async def _show_session(self, interaction: discord.Interaction, session_number: int):
             """Show details for a specific session number by editing the original message."""
+            if not await self.interaction_check(interaction):
+                return
             await self._load()
 
             # Fetch from DB
@@ -1171,32 +1182,50 @@ class SectCog(commands.Cog):
                 return
 
             ts_int, election_json = row
-            chief_dict = json.loads(election_json)
+            try:
+                chief_dict = json.loads(election_json)
+            except (TypeError, ValueError):
+                logger.warning("Could not read saved sect history for school %s session %s", self.school_id, session_number)
+                chief_dict = {}
 
             # Keep the same attached gallery across the loading and results cards.
             title = f"{self.emoji} {self.label} - Election Session #{session_number}"
             self._render(title, ["Fetching player data…"], BLURPLE)
             await interaction.response.edit_message(view=self)
 
-            sorted_rankings, pid_to_nickname, pid_to_number_id = await self.cog._resolve_player_info_for_history(chief_dict)
-            lines = [f"<t:{ts_int}:F>"]
-            medals = ["🥇", "🥈", "🥉"]
-            for entry in sorted_rankings[:20]:
-                rank, pid, votes = entry["rank"], entry["pid"], entry["votes"]
-                nickname = sect_candidate_text(pid_to_nickname.get(pid, "Unknown"))
-                number_id = sect_candidate_text(pid_to_number_id.get(pid, "?"), 32)
-                prefix = medals[rank - 1] if 1 <= rank <= 3 else f"**#{rank}**"
-                lines.append(f"{prefix} **{nickname}** ({number_id}) · {votes:,} votes")
-            if not sorted_rankings:
-                lines.append("No ranking data found in this session.")
-            if len(sorted_rankings) > 20:
-                lines.append(f"-# Showing top 20 of {len(sorted_rankings)} candidates.")
-            lines.append(f"-# {self.total_sessions} total election sessions on record.")
-
-            self._render(title, lines, BLURPLE, discord.ui.ActionRow(self._make_back_button()))
+            rankings, nicknames, number_ids = await self.cog._resolve_player_info_for_history(chief_dict)
+            self._render_session(title, ts_int, rankings, nicknames, number_ids)
             await interaction.edit_original_response(
                 view=self, allowed_mentions=discord.AllowedMentions.none(),
             )
+
+        def _render_session(self, title, ts, rankings, nicknames, number_ids, *, inkbound_tracks=False):
+            entry_label = "archived entries" if self.school_id == 8 else "archived players"
+            lines = [f"**Recorded:** <t:{ts}:f> · **{len(rankings)}** {entry_label}"]
+            lines.extend(history_result_lines(
+                self.school_id, rankings, nicknames, number_ids, inkbound_tracks=inkbound_tracks,
+            ))
+            if rankings and not nicknames and not number_ids:
+                lines.append("-# Player details unavailable. Rankings are from the saved results.")
+            lines.append(f"-# {self.total_sessions} total election sessions on record.")
+            buttons = [self._make_back_button()]
+            if self.school_id == 8 and rankings:
+                toggle = discord.ui.Button(
+                    label="Back to roster" if inkbound_tracks else "View tracks",
+                    style=discord.ButtonStyle.primary,
+                )
+
+                async def toggle_view(interaction: discord.Interaction):
+                    if not await self.interaction_check(interaction):
+                        return
+                    self._render_session(
+                        title, ts, rankings, nicknames, number_ids, inkbound_tracks=not inkbound_tracks,
+                    )
+                    await interaction.response.edit_message(view=self, allowed_mentions=discord.AllowedMentions.none())
+
+                toggle.callback = toggle_view
+                buttons.append(toggle)
+            self._render(title, lines, BLURPLE, discord.ui.ActionRow(*buttons))
 
         async def interaction_check(self, interaction: discord.Interaction) -> bool:
             if interaction.user.id != self.author_id:
@@ -1220,31 +1249,13 @@ class SectCog(commands.Cog):
             await interaction.response.send_message("❌ Invalid sect.", ephemeral=True)
             return
 
-        # Check if there's any history
-        async with aiosqlite.connect(self.db_path) as db:
-            cursor = await db.execute(
-                "SELECT COUNT(*) FROM sect_election_history WHERE school_id = ?",
-                (school_id,)
-            )
-            row = await cursor.fetchone()
-            count = row[0] if row else 0
-
-        if count == 0:
-            label = SCHOOL_NAMES.get(school_id, 'Unknown')
-            await interaction.response.send_message(
-                f"📭 No election history found for {label}. The bot may still be backfilling data on first startup.",
-                ephemeral=True
-            )
-            return
-
         view = self.SectHistoryView(self, school_id, interaction.user.id)
         build_view = await view._show_index()
-        if build_view is None:
-            await interaction.response.send_message("No election history found.", ephemeral=True)
-            return
-        await respond_with_sect_banner(
-            interaction.response.send_message, build_view, interaction, school_id,
-        )
+
+        async def send(**kwargs):
+            await interaction.response.send_message(**kwargs, ephemeral=not view.total_sessions)
+
+        await respond_with_sect_banner(send, build_view, interaction, school_id)
         view._message = await interaction.original_response()
 
     @app_commands.command(name="sect-votes", description="Check remaining votes for players in the market watchlist by sect")
