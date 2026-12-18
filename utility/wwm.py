@@ -1169,7 +1169,8 @@ async def get_sect_election_ranking(school_id: int, limit: int = 5) -> Optional[
     return await _wwm_api_post(url, payload)
 
 
-async def get_rank_list(rank_name: str, page: int = 1, pid: str = None) -> Optional[Dict[str, Any]]:
+async def get_rank_list(rank_name: str, page: int = 1, pid: str = None,
+                        *, native_wire_page: bool = False) -> Optional[Dict[str, Any]]:
     """Fetch a page of a leaderboard from the rank_get_ranklist endpoint.
 
     Args:
@@ -1178,6 +1179,8 @@ async def get_rank_list(rank_name: str, page: int = 1, pid: str = None) -> Optio
         page: 1-indexed page number (20 results per page).
         pid: Optional player PID to include in the response so the API
             can return that player's own entry in ``my_data``/``my_rank``.
+        native_wire_page: Send the client's 0-indexed wire page, keeping
+            the same bounds. Opt-in to preserve existing browsing behavior.
 
     Returns:
         API response dict with 'code' and 'result', or None on failure.
@@ -1194,7 +1197,7 @@ async def get_rank_list(rank_name: str, page: int = 1, pid: str = None) -> Optio
         "hostnum": 10001,
         "fuzzy_info": {},
         "rank_name": rank_name,
-        "page": page,
+        "page": page - 1 if native_wire_page else page,
         "params": {},
         "start": start,
         "end": end,

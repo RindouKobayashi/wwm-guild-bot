@@ -38,7 +38,7 @@ How the leaderboard payload works (``utility.wwm.get_rank_list``)
 
   * HR/ST scores are *negative seconds* (e.g. -450.119 -> "7:30.119");
     Cutie Clash scores are points.
-  * ``my_rank`` of -1 means "the requested pid is not on this board".
+  * ``my_rank`` of -1 means "no personal rank was returned"; the player can still be a teammate.
   * Team boards expose ``ud.leader_id`` / ``ud.members`` / per-pid ``hostnum``.
 """
 import asyncio
@@ -60,6 +60,7 @@ from utility.dungeon_assets import DungeonAssets
 from utility.abyss_rankings import AbyssAssets, AbyssRankingView
 from utility.api_constants import SCHOOL_NAMES
 from utility.wwm import get_bulk_players_info_multi_hostnum, get_rank_list
+from utility.ranking_team_runs import TeamBoardCache
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -203,7 +204,8 @@ def _parse_aliases(raw: Optional[str]) -> List[str]:
 def _art_images(banner):
     if not banner or not banner.get("path"):
         return []
-    return banner.get("images") or [banner]
+    images = banner.get("images") or [banner]
+    return images if len(images) <= 10 else []
 
 
 def _art_filename(index):
@@ -215,6 +217,56 @@ def _art_gallery(banner):
         "attachment://" + _art_filename(i),
         description="Original game dungeon artwork: " + image.get("boss_name", "Dungeon selection card"))
         for i, image in enumerate(_art_images(banner))))
+
+
+def _ranking_title(rank_type, dungeon_id, rank_name, dungeon_label):
+    meta = RANKING_TYPES.get(rank_type, {})
+    name = discord.utils.escape_mentions(discord.utils.escape_markdown(str(dungeon_label or _rank_name_to_display(rank_name))))
+    title = f"# 🏆 {meta.get('emoji', '')} {meta.get('label', rank_type.upper())} — {name}"
+    if dungeon_id is not None:
+        title += f"\n`id {dungeon_id}` · `{rank_name}`"
+    return title
+
+
+def _ranking_header(text, banner):
+    inner = [TextDisplay(text)]
+    if _art_images(banner):
+        inner.extend((_art_gallery(banner), TextDisplay("-# Original dungeon selection artwork")))
+    inner.append(Separator(spacing=discord.SeparatorSpacing.small))
+    return inner
+
+
+async def _edit_ranking_card(interaction, view, *, keep_attachments=False):
+    if keep_attachments:
+        # This is another view of the very same message. Discord retains the
+        # current attachments when the attachments parameter is omitted.
+        view._rebuild()
+        await interaction.edit_original_response(
+            content=None, embed=None, view=view,
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
+        return
+    # Use the original reviewed art and attachment names, or fall back as the old
+    # board does. Rebuild only after verifying every referenced file opens.
+    files = []
+    try:
+        for index, image in enumerate(_art_images(view.banner)):
+            files.append(discord.File(image["path"], filename=_art_filename(index)))
+    except OSError:
+        logger.warning("Dungeon gallery unavailable; rendering text leaderboard")
+        for file in files:
+            file.close()
+        files = []
+        view.banner = None
+    try:
+        view._rebuild()
+        await interaction.edit_original_response(
+            content=None, embed=None, attachments=files, view=view,
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
+    finally:
+        for file in files:
+            file.close()
 
 
 def _split_type_prefix(query: str) -> Tuple[Optional[str], str]:
@@ -377,9 +429,12 @@ class RankingEntryChoiceView(LayoutView):
     """Disambiguation / type picker: choose which entry to open."""
 
     def __init__(self, cog, title: str, candidates: List[dict], target_pid: Optional[str] = None,
-                 owner_id: Optional[int] = None):
+                 owner_id: Optional[int] = None, runs_player: Optional[str] = None,
+                 page: int = 1):
         super().__init__(timeout=120)
         self.cog = cog
+        self.runs_player = runs_player
+        self.page = page
         self.candidates = candidates
         self.target_pid = target_pid
         self.owner_id = owner_id
@@ -415,9 +470,18 @@ class RankingEntryChoiceView(LayoutView):
             return
         entry = next((c for c in self.candidates
                       if c["rank_type"] == rank_type and c["dungeon_id"] == dungeon_id), None)
+        if entry is None:
+            await interaction.followup.send("Invalid leaderboard selection.", ephemeral=True)
+            return
+        if self.target_pid and self.runs_player and rank_type in ("hr", "st"):
+            await self.cog.show_player_runs(
+                interaction, rank_type, dungeon_id, self.target_pid, self.runs_player,
+                page=self.page, dungeon_label=entry.get("name"),
+            )
+            return
         await self.cog.show_ranking_results(
             interaction, rank_type, dungeon_id, target_pid=self.target_pid,
-            dungeon_label=(entry or {}).get("name"),
+            dungeon_label=entry.get("name"),
         )
 
     async def on_timeout(self):
@@ -600,9 +664,10 @@ class RankingResultsView(LayoutView):
 
     def __init__(self, cog, rank_type: str, dungeon_id, rank_name: str, page: int = 1,
                  dungeon_label: Optional[str] = None, target_pid: Optional[str] = None,
-                 owner_id: Optional[int] = None):
+                 owner_id: Optional[int] = None, runs_back=None):
         super().__init__(timeout=180)
         self.cog = cog
+        self.runs_back = runs_back
         self.rank_type = rank_type
         self.dungeon_id = dungeon_id
         self.rank_name = rank_name
@@ -625,12 +690,7 @@ class RankingResultsView(LayoutView):
         self._rebuild()
 
     def _title(self) -> str:
-        meta = RANKING_TYPES.get(self.rank_type, {})
-        name = discord.utils.escape_mentions(discord.utils.escape_markdown(str(self.dungeon_label or _rank_name_to_display(self.rank_name))))
-        title = f"# 🏆 {meta.get('emoji', '')} {meta.get('label', self.rank_type.upper())} — {name}"
-        if self.dungeon_id is not None:
-            title += f"\n`id {self.dungeon_id}` · `{self.rank_name}`"
-        return title
+        return _ranking_title(self.rank_type, self.dungeon_id, self.rank_name, self.dungeon_label)
 
     def _rebuild(self):
         self.clear_items()
@@ -642,14 +702,7 @@ class RankingResultsView(LayoutView):
             header_lines.append(f"📊 **Total Entries:** {self.total_entries}")
         header_lines.append(f"📍 **Page {self.page}/{self.total_pages}**")
 
-        inner_items = [
-            TextDisplay("\n".join(header_lines)),
-            Separator(spacing=discord.SeparatorSpacing.small),
-        ]
-
-        if _art_images(self.banner):
-            inner_items.insert(1, _art_gallery(self.banner))
-            inner_items.insert(2, TextDisplay("-# Original dungeon selection artwork"))
+        inner_items = _ranking_header("\n".join(header_lines), self.banner)
 
         if self.rank_list:
             lines = []
@@ -781,9 +834,20 @@ class RankingResultsView(LayoutView):
         )
         back_btn.callback = self._handle_back
         back_row.add_item(back_btn)
+        if self.runs_back is not None:
+            runs_button = Button(label="Back to Player Runs", style=discord.ButtonStyle.primary,
+                                 custom_id="ranking_back_to_runs")
+            runs_button.callback = self._handle_back_to_runs
+            back_row.add_item(runs_button)
         inner_items.append(back_row)
 
         self.add_item(Container(*inner_items, accent_color=RANKING_ACCENT))
+
+    async def _handle_back_to_runs(self, interaction):
+        if not await ensure_owner(interaction, self):
+            return
+        await interaction.response.defer()
+        await _edit_ranking_card(interaction, self.runs_back, keep_attachments=True)
 
     async def _handle_prev(self, interaction: discord.Interaction):
         if not await ensure_owner(interaction, self):
@@ -793,6 +857,7 @@ class RankingResultsView(LayoutView):
             await self.cog.show_ranking_results(
                 interaction, self.rank_type, self.dungeon_id, page=self.page - 1,
                 target_pid=self.target_pid, dungeon_label=self.dungeon_label, jump_to_target=False,
+                runs_back=self.runs_back,
             )
 
     async def _handle_next(self, interaction: discord.Interaction):
@@ -803,6 +868,7 @@ class RankingResultsView(LayoutView):
             await self.cog.show_ranking_results(
                 interaction, self.rank_type, self.dungeon_id, page=self.page + 1,
                 target_pid=self.target_pid, dungeon_label=self.dungeon_label, jump_to_target=False,
+                runs_back=self.runs_back,
             )
 
     async def _handle_back(self, interaction: discord.Interaction):
@@ -833,52 +899,7 @@ class RankingResultsView(LayoutView):
         rank_num = entry_data['rank']
 
         if self.rank_type in ("hr", "st"):
-            ud = entry.get('ud', {}) or {}
-            members = ud.get('members', []) or []
-            hostnum2pids: Dict[int, List[str]] = {}
-            for pid in members:
-                hostnum = (ud.get(pid, {}) or {}).get('hostnum', 10595)
-                hostnum2pids.setdefault(hostnum, []).append(pid)
-
-            try:
-                bulk = await get_bulk_players_info_multi_hostnum(hostnum2pids, fields=["base"])
-            except Exception as e:
-                logger.error(f"Failed to fetch team members: {e}", exc_info=True)
-                await interaction.followup.send(f"❌ Failed to load team: `{str(e)}`", ephemeral=True)
-                return
-
-            member_list = []
-            if bulk and bulk.get('code') == 0:
-                players = bulk.get('result', {})
-                for pid in members:
-                    base = players.get(pid, {}).get('base', {})
-                    school_id = base.get('school', 0)
-                    school_name = SCHOOL_NAMES.get(school_id) if school_id in SCHOOL_NAMES else None
-                    member_list.append({
-                        'pid': pid,
-                        'hostnum': (ud.get(pid, {}) or {}).get('hostnum', 10595),
-                        'nickname': base.get('nickname', 'Unknown'),
-                        'level': base.get('level', 0),
-                        'number_id': str(base.get('number_id', '') or ''),
-                        'is_online': base.get('is_online', 0) == 1,
-                        'school_name': school_name,
-                    })
-
-            if not member_list:
-                await interaction.followup.send("❌ Could not load team members.", ephemeral=True)
-                return
-
-            team_view = TeamDetailView(
-                cog=self.cog,
-                rank_type=self.rank_type,
-                rank_name=self.rank_name,
-                rank_num=rank_num,
-                score=entry.get('score', 0),
-                members=member_list,
-                back_view=self,
-                owner_id=self.owner_id,
-            )
-            await interaction.edit_original_response(content=None, embed=None, view=team_view)
+            await _show_ranking_team(self, interaction, entry, rank_num)
         else:
             base = _entry_player_base(entry)
             number_id = str(base.get('number_id', '') or '')
@@ -904,11 +925,228 @@ class RankingResultsView(LayoutView):
                     if isinstance(sub, ActionRow):
                         for item in sub.children:
                             item.disabled = True
+
+
+async def _show_ranking_team(self, interaction, entry, rank_num, *, back_label=None):
+    ud = entry.get('ud', {}) or {}
+    members = ud.get('members', []) or []
+    if not members:
+        await interaction.followup.send('No team roster is available for this run.', ephemeral=True)
+        return
+    hostnum2pids: Dict[int, List[str]] = {}
+    for pid in members:
+        hostnum = (ud.get(pid, {}) or {}).get('hostnum', 10595)
+        hostnum2pids.setdefault(hostnum, []).append(pid)
+
+    try:
+        bulk = await get_bulk_players_info_multi_hostnum(hostnum2pids, fields=["base"])
+    except Exception as e:
+        if back_label is not None:
+            logger.warning("Could not load selected team roster")
+            await interaction.followup.send('Could not load this roster. Try again in a moment.', ephemeral=True)
+            return
+        logger.error(f"Failed to fetch team members: {e}", exc_info=True)
+        await interaction.followup.send(f"❌ Failed to load team: `{str(e)}`", ephemeral=True)
+        return
+
+    member_list = []
+    if bulk and bulk.get('code') == 0:
+        players = bulk.get('result') or {}
+        if not isinstance(players, dict):
+            players = {}
+        for pid in members:
+            player_data = players.get(pid)
+            base = player_data.get('base') if isinstance(player_data, dict) else None
+            if not isinstance(base, dict):
+                base = {}
+            school_id = base.get('school', 0)
+            school_name = SCHOOL_NAMES.get(school_id) if school_id in SCHOOL_NAMES else None
+            member_list.append({
+                'pid': pid,
+                'hostnum': (ud.get(pid, {}) or {}).get('hostnum', 10595),
+                'nickname': base.get('nickname', 'Unknown'),
+                'level': base.get('level', 0),
+                'number_id': str(base.get('number_id', '') or ''),
+                'is_online': base.get('is_online', 0) == 1,
+                'school_name': school_name,
+            })
+
+    if not member_list:
+        await interaction.followup.send("❌ Could not load team members.", ephemeral=True)
+        return
+
+    team_view = TeamDetailView(
+        cog=self.cog,
+        rank_type=self.rank_type,
+        rank_name=self.rank_name,
+        rank_num=rank_num,
+        score=entry.get('score', 0),
+        members=member_list,
+        back_view=self,
+        owner_id=self.owner_id,
+        back_label=back_label,
+    )
+    if back_label is not None:
+        await interaction.edit_original_response(
+            content=None, embed=None, view=team_view, allowed_mentions=discord.AllowedMentions.none(),
+        )
+    else:
+        await interaction.edit_original_response(content=None, embed=None, view=team_view)
+
+
+class PlayerRunsLoadingView(LayoutView):
+    """Use the locally known board card while the run search is in progress."""
+
+    def __init__(self, rank_type, dungeon_id, rank_name, dungeon_label, banner, nickname):
+        super().__init__()
+        self.title = _ranking_title(rank_type, dungeon_id, rank_name, dungeon_label)
+        self.banner = banner
+        self.nickname = PlayerRunsView._label(nickname)
+        self.scope = f"{rank_type.upper()}:{dungeon_id}"
+        self._rebuild()
+
+    def _rebuild(self):
+        self.clear_items()
+        inner = _ranking_header(self.title, self.banner)
+        inner.append(TextDisplay(f"**Checking {self.nickname}’s runs…**\n"
+                                 f"-# Checking only {self.scope} · Published leaderboard only"))
+        self.add_item(Container(*inner, accent_color=RANKING_ACCENT))
+
+
+_DEFAULT_BANNER = object()
+
+
+class PlayerRunsView(LayoutView):
+    """Fixed results on one board, with a one-click roster for each run."""
+
+    RUNS_PER_PAGE = 6
+
+    def __init__(self, cog, rank_type, dungeon_id, rank_name, dungeon_label,
+                 nickname, snapshot, runs, owner_id, page=1, *, banner=_DEFAULT_BANNER):
+        super().__init__(timeout=180)
+        self.cog = cog
+        self.rank_type = rank_type
+        self.dungeon_id = dungeon_id
+        self.rank_name = rank_name
+        if banner is _DEFAULT_BANNER:
+            banner = cog.dungeon_assets.get(rank_type, dungeon_id) if hasattr(cog, "dungeon_assets") else None
+        self.banner = banner
+        self.dungeon_label = dungeon_label or (self.banner or {}).get("title")
+        self.nickname = nickname
+        self.snapshot = snapshot
+        self.runs = runs
+        self.owner_id = owner_id
+        self.total_pages = max(1, (len(runs) + self.RUNS_PER_PAGE - 1) // self.RUNS_PER_PAGE)
+        self.page = max(1, min(page, self.total_pages))
+        self._rebuild()
+
+    @staticmethod
+    def _label(value):
+        label = " ".join(str(value).split())[:100]
+        return discord.utils.escape_mentions(discord.utils.escape_markdown(label))
+
+    def _rebuild(self):
+        self.clear_items()
+        player = self._label(self.nickname)
+        scope = f"{self.rank_type.upper()}:{self.dungeon_id} • Published leaderboard only"
+        heading = _ranking_title(self.rank_type, self.dungeon_id, self.rank_name, self.dungeon_label)
+        if self.snapshot.complete:
+            scanned = f"Checked all {self.snapshot.total_rows:,} published spots."
+        elif self.snapshot.pages_read:
+            scanned = (
+                f"Partial results: {self.snapshot.pages_read}/{self.snapshot.pages_reported} pages read; "
+                "some runs may not be shown."
+            )
+        else:
+            scanned = "Couldn't read the leaderboard right now. Try the command again in a moment."
+        count = len(self.runs)
+        count_label = f"**{count} {'run' if count == 1 else 'runs'} found**" if self.snapshot.pages_read else ""
+        body = "\n".join(x for x in (f"## {player}'s runs", f"-# {scope}", count_label, scanned) if x)
+        inner = _ranking_header(heading, self.banner)
+        inner.append(TextDisplay(body))
+        if self.runs:
+            first = (self.page - 1) * self.RUNS_PER_PAGE
+            for run in self.runs[first:first + self.RUNS_PER_PAGE]:
+                bits = [f"**#{run.rank}** · **{_format_rank_time(run.score)}**"]
+                if run.timestamp:
+                    bits.append(f"<t:{run.timestamp}:d>")
+                if run.captain:
+                    bits.append(f"Team: {self._label(run.captain)}")
+                button = Button(label=f"View Team #{run.rank}", style=discord.ButtonStyle.secondary,
+                                custom_id=f"ranking_runs_team_{run.rank}", disabled=not run.roster)
+                button.callback = self._make_team_callback(run)
+                inner.append(Section(TextDisplay(" · ".join(bits)), accessory=button))
+        elif self.snapshot.complete:
+            inner.append(TextDisplay("No published runs list this player on the team."))
+        elif self.snapshot.pages_read:
+            inner.append(TextDisplay("No matching runs on the pages we could check."))
+
+        nav = ActionRow()
+        if self.total_pages > 1:
+            prev = Button(label="Previous", style=discord.ButtonStyle.secondary,
+                          disabled=self.page == 1, custom_id="ranking_runs_prev")
+            prev.callback = self._make_page_callback(-1)
+            nav.add_item(prev)
+            nav.add_item(Button(label=f"{self.page}/{self.total_pages}", style=discord.ButtonStyle.secondary,
+                                disabled=True, custom_id="ranking_runs_page"))
+            next_button = Button(label="Next", style=discord.ButtonStyle.secondary,
+                                 disabled=self.page >= self.total_pages, custom_id="ranking_runs_next")
+            next_button.callback = self._make_page_callback(1)
+            nav.add_item(next_button)
+        full = Button(label="Full Leaderboard", style=discord.ButtonStyle.primary, custom_id="ranking_runs_full")
+        full.callback = self._handle_full
+        nav.add_item(full)
+        inner.append(Separator(spacing=discord.SeparatorSpacing.small))
+        inner.append(nav)
+        self.add_item(Container(*inner, accent_color=RANKING_ACCENT))
+
+    def _make_page_callback(self, direction):
+        # Capture the originating page; double-clicks must not skip a page.
+        origin = self.page
+
+        async def callback(interaction):
+            if not await ensure_owner(interaction, self):
+                return
+            if self.page != origin:
+                await interaction.response.defer()
+                return
+            self.page = max(1, min(origin + direction, self.total_pages))
+            self._rebuild()
+            await interaction.response.edit_message(view=self)
+
+        return callback
+
+    def _make_team_callback(self, run):
+        async def callback(interaction):
+            if not await ensure_owner(interaction, self):
+                return
+            await interaction.response.defer(ephemeral=True)
+            await _show_ranking_team(
+                self, interaction, run.as_detail_entry(), run.rank, back_label="Back to Player Runs",
+            )
+
+        return callback
+
+    async def _handle_full(self, interaction):
+        if not await ensure_owner(interaction, self):
+            return
+        await interaction.response.defer()
+        await self.cog.show_ranking_results(
+            interaction, self.rank_type, self.dungeon_id, dungeon_label=self.dungeon_label,
+            jump_to_target=False, runs_back=self,
+        )
+
+    async def on_timeout(self):
+        for item in self.walk_children():
+            if isinstance(item, Button):
+                item.disabled = True
+
+
 class TeamDetailView(LayoutView):
     """Shows one team's members with a per-member profile button."""
 
     def __init__(self, cog, rank_type: str, rank_name: str, rank_num: int, score,
-                 members: list, back_view, owner_id: Optional[int] = None):
+                 members: list, back_view, owner_id: Optional[int] = None, *, back_label=None):
         super().__init__(timeout=180)
         self.cog = cog
         self.rank_type = rank_type
@@ -951,7 +1189,7 @@ class TeamDetailView(LayoutView):
         back_row = ActionRow()
         back_btn = Button(
             style=discord.ButtonStyle.secondary,
-            label="🔙 Back to Leaderboard",
+            label=back_label or "🔙 Back to Leaderboard",
             custom_id="team_back",
         )
         back_btn.callback = self._handle_back
@@ -1153,6 +1391,9 @@ class RankingCog(commands.Cog):
         self._cache_loaded = False
         self._cache_lock = asyncio.Lock()
         self._add_times: Dict[int, List[float]] = {}
+        self._team_boards = TeamBoardCache(
+            lambda *args, **kwargs: get_rank_list(*args, **kwargs, native_wire_page=True),
+        )
 
     async def cog_load(self):
         await self._init_db()
@@ -1615,11 +1856,28 @@ class RankingCog(commands.Cog):
         else:
             await interaction.response.send_message(content, ephemeral=ephemeral)
 
+    async def show_player_runs(self, interaction, rank_type, dungeon_id, target_pid, nickname,
+                               *, page=1, dungeon_label=None):
+        """Show every published team run for an explicit player, on one board."""
+        rank_name = _build_rank_name(rank_type, dungeon_id)
+        canonical = next((entry["name"] for entry in self.dungeon_assets.entries()
+                          if entry["rank_type"] == rank_type and entry["dungeon_id"] == dungeon_id), None)
+        banner = self.dungeon_assets.get(rank_type, dungeon_id)
+        label = canonical or dungeon_label or (banner or {}).get("title")
+        waiting = PlayerRunsLoadingView(rank_type, dungeon_id, rank_name, label, banner, nickname)
+        await _edit_ranking_card(interaction, waiting)
+        snapshot = await self._team_boards.get(rank_name, player_pid=target_pid)
+        view = PlayerRunsView(
+            self, rank_type, dungeon_id, rank_name, label, nickname, snapshot,
+            snapshot.matches(target_pid), interaction.user.id, page=page, banner=waiting.banner,
+        )
+        await _edit_ranking_card(interaction, view, keep_attachments=True)
+
     async def show_ranking_results(self, interaction: discord.Interaction, rank_type: str,
                                    dungeon_id: Optional[int], page: int = 1,
                                    target_pid: Optional[str] = None,
                                    dungeon_label: Optional[str] = None,
-                                   jump_to_target: bool = True) -> None:
+                                   jump_to_target: bool = True, runs_back=None) -> None:
         """Fetch and render one leaderboard page.
 
         The caller must have deferred the interaction already — the result is
@@ -1727,6 +1985,7 @@ class RankingCog(commands.Cog):
                 dungeon_label=dungeon_label,
                 target_pid=target_pid,
                 owner_id=interaction.user.id,
+                runs_back=runs_back,
             )
             view.total_pages = total_pages
             view.total_entries = total_entries
@@ -1737,30 +1996,22 @@ class RankingCog(commands.Cog):
             view.last_place_score = last_place_score
             view.last_place_nickname = last_place_nickname
             view.target_nickname = target_nickname
+            if runs_back is not None:
+                # The Full Leaderboard control stays in the same message and board
+                # as the filtered results, including the text-only art fallback.
+                view.banner = runs_back.banner
             if not dungeon_label and view.banner:
                 view.dungeon_label = view.banner.get('title')
-            files = []
-            if _art_images(view.banner):
-                try:
-                    for index, image in enumerate(_art_images(view.banner)):
-                        files.append(discord.File(image['path'], filename=_art_filename(index)))
-                except OSError:
-                    logger.warning('Dungeon gallery unavailable; rendering text leaderboard')
-                    for file in files:
-                        file.close()
-                    files = []
-                    view.banner = None
-            view._rebuild()
-            try:
-                await interaction.edit_original_response(content=None, embed=None, attachments=files, view=view, allowed_mentions=discord.AllowedMentions.none())
-            finally:
-                for file in files:
-                    file.close()
+            await _edit_ranking_card(interaction, view, keep_attachments=runs_back is not None)
             try:
                 await self.record_usage(rank_type, dungeon_id)
             except Exception:
                 logger.warning('Leaderboard displayed but usage counter could not be updated', exc_info=True)
         except Exception as e:
+            if runs_back is not None:
+                logger.warning("Could not open the full board from player runs")
+                await self._respond(interaction, "Could not load the full leaderboard. Try again in a moment.")
+                return
             logger.error(f"Ranking results failed: {str(e)}", exc_info=True)
             try:
                 await interaction.edit_original_response(
@@ -1801,8 +2052,8 @@ class RankingCog(commands.Cog):
     )
     @app_commands.describe(
         dungeon="Search a dungeon/boss name; type abyss to browse trials. IDs: hr:26, st:26, abyss:3",
-        player="Optional: player's 10-digit Number ID or nickname, to jump to their rank",
-        page="Optional page number (20 entries per page)",
+        player="Player name or 10-digit Number ID: show all their team runs (ST/HR)",
+        page="Page of the leaderboard or matched runs",
         rank_type="Filter names and IDs: Hero's Realm, Sword Trial or Abyss Trial",
         abyss_mode="Abyss: fastest clears (default), no-hit dates (UTC), or the boss-specific Path Trial",
     )
@@ -1820,8 +2071,9 @@ class RankingCog(commands.Cog):
         await interaction.response.defer()
 
         target_pid = None
+        nickname = None
         if player and player.strip():
-            pid, _, _ = await self.resolve_player_identifier(player.strip())
+            pid, _, player_data = await self.resolve_player_identifier(player.strip())
             if not pid:
                 await interaction.edit_original_response(
                     content=f"❌ No player found matching `{player}`. "
@@ -1829,6 +2081,8 @@ class RankingCog(commands.Cog):
                 )
                 return
             target_pid = pid
+            matched_name = _extract_nickname(player_data)
+            nickname = matched_name if matched_name != "Unknown" else player.strip()
 
         entry = self.abyss_assets.resolve(dungeon)
         is_abyss = rank_type == "abyss" or dungeon.strip().casefold().startswith("abyss:") or (rank_type is None and entry and not dungeon.strip().isdigit())
@@ -1865,6 +2119,8 @@ class RankingCog(commands.Cog):
                 candidates=resolved["candidates"],
                 target_pid=target_pid,
                 owner_id=interaction.user.id,
+                runs_player=nickname,
+                page=max(1, int(page or 1)),
             )
             await interaction.edit_original_response(content=None, embed=None, view=view)
             return
@@ -1875,6 +2131,13 @@ class RankingCog(commands.Cog):
                 hint = "\n\nChoose an extracted name from autocomplete, or use `hr:26`, `st:26` or `abyss:3`. Type `abyss` to browse Abyss trials."
             await interaction.edit_original_response(
                 content=f"❌ {resolved.get('message', 'Not found.')}{hint}"
+            )
+            return
+
+        if target_pid and resolved["rank_type"] in ("hr", "st"):
+            await self.show_player_runs(
+                interaction, resolved["rank_type"], resolved["dungeon_id"], target_pid, nickname,
+                page=max(1, int(page or 1)), dungeon_label=(resolved.get("entry") or {}).get("name"),
             )
             return
 
